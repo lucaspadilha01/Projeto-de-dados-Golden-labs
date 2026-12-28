@@ -1,16 +1,80 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Este arquivo orienta o Claude Code (claude.ai/code) neste repositório. Leia-o inteiro antes de qualquer tarefa. É a única fonte das regras: o `AGENTS.md` só aponta para cá, para as ferramentas que procuram esse nome (GitHub Copilot, Codex e outras).
 
-## Projeto
+## O negócio
 
-Painel de gestão em Power BI para o **Golden Labs**, laboratório de análises clínicas fictício do Rio de Janeiro. O projeto é um **PBIP** (Power BI Project) versionado em Git: não há build, lint nem testes automatizados. O "build" é abrir `Golden_labs.pbip` no Power BI Desktop e atualizar os dados.
+O **Golden Labs** é um laboratório de análises clínicas (fictício) do Rio de Janeiro: 9 unidades (Centro, Copacabana, Botafogo, Tijuca, Barra da Tijuca, Méier, Campo Grande, Niterói - Icaraí e **Recreio**, inaugurada em 02/03/2026) mais a **Coleta Domiciliar**, cerca de 60 mil atendimentos por ano, pacientes particulares e de 16 convênios, incluindo o SUS.
 
-As regras de negócio vêm da reunião de diretoria em `Bronze/2026-12-14 Reunião diretoria - painel de gestão.md`. Essa transcrição é a fonte de verdade das definições abaixo: em caso de dúvida, consulte-a.
+**O projeto:** um painel de gestão único em Power BI, para que a diretoria pare de discutir qual planilha está certa.
+**Quem pediu:** Henrique Vasconcelos (CEO) e Patrícia Lemos (CFO). **Quem constrói:** Mariana Rocha (BI), com você.
+**Fonte das regras:** a reunião de 14/12/2026. A ata em `Silver/` é a versão aprovada; enquanto ela não existir, consulte a transcrição em `Bronze/`. Se este arquivo e um pedido entrarem em conflito, **pare e pergunte**.
+
+## Regras de ouro
+
+1. **A regra de negócio manda, não o nome da coluna.** Antes de criar qualquer medida, encontre a definição abaixo.
+2. **Termo sem definição ou sem qualificador: pergunte.** "Faturamento" sozinho não existe neste projeto. Nunca escolha um conceito por conta própria.
+3. **LGPD:** só dado agregado, com no mínimo 10 pacientes por grupo. Nunca liste paciente por linha, nem no relatório, nem nas consultas DAX que você rodar pelo MCP. Para conferir número, use totais.
+4. **Nada é "pronto" sem conferência.** Toda etapa termina com um humano conferindo (diff no Git ou número contra a referência).
+
+## Definições aprovadas
+
+| Termo | Regra | Nos dados |
+|---|---|---|
+| **Atendimento** | Uma visita | `DISTINCTCOUNT(f_atendimento[ID Atendimento])`. Nunca `COUNTROWS`: cada linha é um item |
+| **Exames Realizados** | Soma da quantidade, sem as taxas. Quantidade 0 = cancelado | `SUM([Qtde Item])` excluindo `d_procedimento[Setor] = "Atendimento"` |
+| **Faturamento Faturado** | Valor cobrado, pela data do atendimento | `SUM(f_atendimento[Valor])` pela data do atendimento. As taxas entram |
+| **Faturamento Recebido** | Valor cobrado, pela data do atendimento + prazo de pagamento do convênio | `d_convenio[Prazo de Pagamento (dias)]`. É previsão pelo contrato, não baixa real |
+| **Valor** | Sempre o valor cobrado no atendimento | **Nunca** `d_procedimento[Preço Particular (R$)]` × quantidade (+40%) |
+| **Ticket Médio** | Faturamento Faturado ÷ Atendimentos | Por visita, não por exame |
+| **Crescimento** | Mesmas unidades: só unidades com os dois períodos completos | Recreio fora do comparativo, mostrado como unidade nova. Faturamento ao lado de volume (reajuste de 6% em jan/2026) |
+| **Mês aberto** | Comparado até o mesmo dia do mês anterior (e do ano anterior) | Os dados vão até 10/12/2026 |
+| **Meta** | Grão mês × unidade. Meta de atendimentos = visitas. Meta de faturamento = faturado | `f_meta` não responde a dia, convênio ou exame. Mês aberto: meta proporcional aos dias úteis decorridos |
+| **Unidade** | Onde o atendimento aconteceu | `f_atendimento[ID Unidade]`. A unidade da recepcionista é lotação (volantes no Centro) |
+| **Pacientes** | Três conceitos: cadastrados, atendidos, novos | Se o pedido disser só "pacientes", pergunte qual |
+| **Paciente Novo** | Data de cadastro no período **e** pelo menos um atendimento no período | Nunca "primeiro atendimento": a base começa em jan/2025 |
+| **Faixa Etária** | Idade na data do atendimento: 0-17, 18-39, 40-59, 60+ | Nunca a idade de hoje |
+| **Localização** | Sempre Cidade → Bairro | "Centro" existe em 3 cidades |
+| **Laudo no Prazo** | Dias úteis entre atendimento e liberação ≤ prazo do exame | Dia útil = seg a sex, fora de `feriados_rj.csv`. Sábado não conta. Pendentes (liberação em branco) fora do %, mas mostrados à parte. Taxas e cancelados não têm laudo. Separar Interno x Apoio |
+| **Status do convênio** | Serve para a lista de contratos vigentes | Nunca filtre o histórico por `Status = "Ativo"` (Sol Nascente teve faturamento em 2025) |
+
+### Detalhes complementares
+
+Não alteram as definições acima; em caso de dúvida, a tabela prevalece.
+
+- **Taxas:** IDs 101 (coleta domiciliar, R$ 60) e 102 (urgência, R$ 40) de `d_procedimento`.
+- **Prazo do SUS:** 120 dias.
+- **Preço Particular:** é a tabela particular de 2026, já com o reajuste de 6%.
+- **Crescimento total da empresa:** a reunião aprovou mostrá-lo ao lado do crescimento mesmas unidades, sempre com esse nome. "Crescimento" sem qualificador é o de mesmas unidades.
+- **Meses fechados:** comparam com a meta cheia.
+- **Feriados:** `feriados_rj` inclui os pontos facultativos, e todos contam como dia não útil.
+- **Coleta Domiciliar** (ID 10) é uma unidade própria.
+- **`Data de Cadastro`** vem como `yyyyMMdd` no CSV.
+
+## O painel
+
+| Página | Para quem | Conteúdo |
+|---|---|---|
+| Visão Geral | CEO | Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos e Novos, % da meta; vs mês e ano anterior; tendência mês a mês |
+| Financeiro | CFO (só diretoria) | Faturado x Recebido, por convênio e prazo, SUS, taxas, recebíveis futuros |
+| Unidades e Metas | Diretoria e gerentes | Realizado x meta, crescimento mesmas unidades |
+| Pacientes | Diretoria e marketing | Cadastrados, atendidos, novos, faixa etária, Cidade → Bairro |
+| Laudos | Diretoria e operação | % no prazo por setor, Interno x Apoio, pendentes |
+
+Filtros em todas as páginas: período, unidade e convênio. Em todo título, o faturamento aparece com o qualificador (Faturado ou Recebido).
+
+**Fora do escopo:** bot de WhatsApp (fase 2) e acesso por unidade para os gerentes. Se alguém pedir, registre e não construa.
+
+## Critério de aceite
+
+- Faturamento Faturado de 2025 = **R$ 4.237.874,85** (fechamento contábil da CFO). Se não bater, o modelo está errado.
+- % de laudos no prazo conferido à mão numa amostra.
 
 ## Arquitetura
 
-- `02.Dataset/*.csv` — fonte de dados (UTF-8 com BOM, separador `,`, decimais com vírgula entre aspas, ex. `"8,92"`). Dados de jan/2025 até **10/12/2026**.
+O projeto é um **PBIP** (Power BI Project) versionado em Git: não há build, lint nem testes automatizados. O "build" é abrir `Golden_labs.pbip` no Power BI Desktop e atualizar os dados.
+
+- `02.Dataset/*.csv` — fonte de dados (UTF-8 com BOM, separador `,`, decimais com vírgula entre aspas, ex. `"8,92"`).
 - `Golden_labs.SemanticModel/definition/` — modelo semântico em **TMDL**, um arquivo por tabela em `tables/`. Cada tabela tem uma partição M que lê o CSV via `Csv.Document(File.Contents(Pasta_Dataset & "<arquivo>.csv"))` e tipa as colunas com cultura `pt-BR`.
 - `expressions.tmdl` — parâmetro `Pasta_Dataset` com o **caminho absoluto** local da pasta `02.Dataset\`. Em outra máquina, ajuste esse parâmetro.
 - `relationships.tmdl` — esquema estrela: `f_atendimento` → `d_paciente`, `d_unidade`, `d_recepcionista`, `d_convenio`, `d_procedimento`; `f_meta` → `d_unidade`. `feriados_rj` está isolada e ainda não há tabela calendário nem medidas.
@@ -21,31 +85,11 @@ Convenções: tabelas fato com prefixo `f_`, dimensões com `d_`; nomes de colun
 
 Edições nos arquivos só aparecem no Power BI Desktop após fechar e reabrir o projeto.
 
-## Regras de negócio (aprovadas pela diretoria)
+## Onde está cada coisa
 
-**Granularidade de `f_atendimento`:** cada linha é um item (exame ou taxa); as linhas de uma visita repetem o `ID Atendimento`.
-
-- **Atendimentos** = `DISTINCTCOUNT('ID Atendimento')` (visitas), nunca contagem de linhas.
-- **Exames realizados** = soma de `Qtde Item`, **excluindo** o setor `Atendimento` de `d_procedimento` (taxa de coleta domiciliar R$ 60 e taxa de urgência R$ 40, IDs 101 e 102). `Qtde Item = 0` é exame cancelado (sai naturalmente da soma).
-- **Faturamento Faturado** = soma de `Valor` (inclui taxas), pela data do atendimento. Nunca usar `Preço Particular (R$)` do catálogo — é só tabela particular de 2026 (houve reajuste de 6% em jan/2026).
-- **Faturamento Recebido** = mesmo `Valor`, pela data do atendimento + `Prazo de Pagamento (dias)` do convênio (SUS = 120). É previsão, não baixa real.
-- "Faturamento" sem qualificador: **perguntar qual** (faturado ou recebido). No painel, nunca escrever "Faturamento" sozinho.
-- **Ticket Médio** = Faturamento Faturado ÷ Atendimentos (≈ R$ 80).
-- **Mês aberto** (dezembro/2026): comparações com mês anterior e ano anterior usam o **mesmo intervalo de dias** (1–10 vs 1–10).
-- **Crescimento**: mostrar o total da empresa e o **crescimento mesmas unidades** (só unidades com os dois períodos completos). Recreio (inaugurado 02/03/2026) aparece como unidade nova, sem % de crescimento. Mostrar crescimento de faturamento ao lado do de atendimentos e exames (preço vs. volume).
-- **Unidade** é sempre a do atendimento (`f_atendimento[ID Unidade]`), nunca a lotação da recepcionista (há volantes lotadas no Centro). "Coleta Domiciliar" (ID 10) é uma unidade própria.
-- **Metas** (`f_meta`): só por mês × unidade. Meta de atendimentos = visitas; meta de faturamento = faturado. A meta não responde a filtros de dia, convênio ou exame. No mês aberto, comparar com a meta **proporcional aos dias úteis** decorridos; meses fechados usam a meta cheia.
-- **Dia útil**: segunda a sexta, excluindo todos os feriados de `feriados_rj` (inclui pontos facultativos). Sábado não é dia útil.
-- **Pacientes**: cadastrados (base toda), atendidos (≥ 1 atendimento no período) e **novos** = `Data de Cadastro` no período **e** ≥ 1 atendimento no mesmo período (não usar "primeiro atendimento nos dados"). `Data de Cadastro` vem como `yyyyMMdd` no CSV.
-- **Faixa etária** pela idade **na data do atendimento**: 0–17, 18–39, 40–59, 60+.
-- **Geografia**: sempre Cidade → Bairro (há "Centro" em várias cidades).
-- **Laudo no prazo**: de data do atendimento até `Data/Hora Liberação`, em dias úteis, comparado com `Prazo (dias úteis)`. Considera só laudos liberados; pendentes (liberação em branco) ficam fora do % e aparecem como contagem separada. Taxas e cancelados não entram. Separar por `Realização` (Interno vs Apoio).
-- **Convênios**: `Status` serve só para listar contratos vigentes, nunca para filtrar histórico (ex. Sol Nascente, encerrado em jun/2025).
-
-**LGPD (inegociável):** nada de paciente individual no painel nem em respostas de consultas — sem listas, sem "top N pacientes", só agregados com mínimo de 10 pacientes por grupo.
-
-**Validação:** Faturamento Faturado de 2025 deve dar exatamente **R$ 4.237.874,85**.
-
-## Escopo do painel (v1)
-
-Cinco páginas, com filtros de período, unidade e convênio em todas: **Visão Geral** (KPIs vs. mês anterior e ano anterior + tendência), **Financeiro** (faturado vs. recebido, incluindo recebíveis futuros, por convênio, participação do SUS e taxas — só diretoria), **Unidades e Metas**, **Pacientes** e **Laudos**. Assistente via WhatsApp é fase 2.
+| Pasta | O que tem |
+|---|---|
+| `02.Dataset/` | Dados extraídos em 11/12/2026, período 02/01/2025 a 10/12/2026 |
+| `Bronze/` | Transcrições cruas das reuniões (bronze) |
+| `Silver/` | Atas e regras aprovadas (silver). Ainda não existe: é criada pela skill `transcricao-para-ata` |
+| `.claude/skills/` | Como fazer: `transcricao-para-ata`, `modelagem-de-dados`, `tabela-calendario`, `bus-matrix`, `medidas-dax`, `tema-relatorio`, `auditoria-modelo`, `documentacao-modelo` |
