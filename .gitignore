@@ -1,0 +1,14 @@
+# Power BI Project (PBIP) - arquivos locais/gerados
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Arquivos binários exportados (versionar só o PBIP)
+*.pbix
+*.abf
+
+# Sistema operacional / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
