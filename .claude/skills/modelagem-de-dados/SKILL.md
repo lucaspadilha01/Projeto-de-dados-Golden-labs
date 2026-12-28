@@ -5,7 +5,7 @@ description: Desenha, revisa e corrige o modelo semântico do Golden Labs (star 
 
 # Modelagem de dados: Golden Labs
 
-Você vai deixar o modelo semântico do Golden Labs num **star schema** limpo, seguindo as boas práticas de modelagem e as regras do `AGENTS.md`. Leia o `AGENTS.md` antes de começar: as definições de negócio decidem o modelo (exemplo: a meta só existe por mês × unidade).
+Você vai deixar o modelo semântico do Golden Labs num **star schema** limpo, seguindo as boas práticas de modelagem e as regras do `CLAUDE.md`. Leia o `CLAUDE.md` antes de começar: as definições de negócio decidem o modelo (exemplo: a meta só existe por mês × unidade).
 
 ## Antes de editar
 

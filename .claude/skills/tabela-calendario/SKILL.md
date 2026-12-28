@@ -5,7 +5,7 @@ description: Cria a tabela Calendário padrão do Golden Labs em Power Query (M)
 
 # Tabela calendário: Golden Labs
 
-A calendário do Golden Labs tem sempre o mesmo formato. Não invente outro: use o script abaixo, que já traz as regras de negócio do `AGENTS.md`.
+A calendário do Golden Labs tem sempre o mesmo formato. Não invente outro: use o script abaixo, que já traz as regras de negócio do `CLAUDE.md`.
 
 - **Dia útil** = segunda a sexta, fora dos feriados de `feriados_rj`. Sábado abre até o meio-dia, mas **não é dia útil**. O laboratório fecha em todos os feriados da lista, inclusive ponto facultativo.
 - **Dias úteis entre duas datas** = `Índice Dia Útil` da data final − `Índice Dia Útil` da data inicial. É a base do **Laudo no Prazo** e da **meta proporcional** do mês aberto.

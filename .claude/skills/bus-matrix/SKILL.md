@@ -1,6 +1,6 @@
 ---
 name: bus-matrix
-description: Monta e atualiza o bus matrix e o catálogo de medidas do Golden Labs (a "base de métricas": CSV para o Git e um Excel formatado para o negócio ler), a partir do AGENTS.md, das atas e do modelo semântico. Para cada medida registra definição de negócio, cálculo, tabelas, colunas, grão, dimensões válidas, formato, página do painel e status. Use antes de criar medidas DAX, ou quando o pedido falar em bus matrix, catálogo de medidas, dicionário de métricas, base de métricas, KPIs ou rastreabilidade.
+description: Monta e atualiza o bus matrix e o catálogo de medidas do Golden Labs (a "base de métricas": CSV para o Git e um Excel formatado para o negócio ler), a partir do CLAUDE.md, das atas e do modelo semântico. Para cada medida registra definição de negócio, cálculo, tabelas, colunas, grão, dimensões válidas, formato, página do painel e status. Use antes de criar medidas DAX, ou quando o pedido falar em bus matrix, catálogo de medidas, dicionário de métricas, base de métricas, KPIs ou rastreabilidade.
 ---
 
 # Bus matrix e catálogo de medidas: Golden Labs
@@ -17,7 +17,7 @@ O CSV é a fonte da verdade pelo mesmo motivo que o PBIP substitui o PBIX: **tex
 
 ## Fontes, nesta ordem
 
-1. `AGENTS.md`: as definições aprovadas, o painel e o critério de aceite.
+1. `CLAUDE.md`: as definições aprovadas, o painel e o critério de aceite.
 2. As atas em `Silver/`: o detalhe e quem pediu o quê.
 3. O modelo em `*.SemanticModel/definition/`: os nomes **reais** de tabelas, colunas e relacionamentos.
 4. Se `catalogo-de-medidas.csv` já existir: leia antes. Você vai **atualizar**, não recriar.
@@ -60,11 +60,11 @@ Embaixo da matriz, liste as notas: cada **—** e cada exceção com o motivo.
 
 ## Passo 3: as medidas
 
-Comece pelas **medidas base** (somam ou contam direto da fato) e depois as **derivadas** (usam outras medidas). Use os nomes do glossário do `AGENTS.md`, sem abreviação.
+Comece pelas **medidas base** (somam ou contam direto da fato) e depois as **derivadas** (usam outras medidas). Use os nomes do glossário do `CLAUDE.md`, sem abreviação.
 
 Para encontrar as medidas, percorra:
 
-1. Cada definição aprovada no `AGENTS.md`.
+1. Cada definição aprovada no `CLAUDE.md`.
 2. Cada página do painel: todo número que aparece numa página precisa de uma medida.
 3. As comparações pedidas: vs mês anterior (até o mesmo dia), vs ano anterior, crescimento mesmas unidades, % da meta.
 
@@ -150,7 +150,7 @@ Antes de entregar, confira nos dois sentidos:
 
 - **Página → medida:** toda página do painel tem as medidas de que precisa?
 - **Medida → página:** toda medida aparece em alguma página? Medida sem página é pergunta para a diretoria ou sobra.
-- **Definição → medida:** toda definição do `AGENTS.md` virou pelo menos uma medida?
+- **Definição → medida:** toda definição do `CLAUDE.md` virou pelo menos uma medida?
 
 ## Gate: como entregar
 

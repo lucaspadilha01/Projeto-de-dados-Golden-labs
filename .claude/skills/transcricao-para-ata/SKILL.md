@@ -1,21 +1,21 @@
 ---
 name: transcricao-para-ata
-description: Transforma a transcrição crua de uma reunião (camada bronze, `Bronze/`) numa ata estruturada e rastreável (camada silver, `Silver/`) no padrão do Golden Labs: definições aprovadas, decisões, páginas do painel, fora do escopo, critério de aceite, próximos passos e o que ficou em aberto. Cada regra aponta para o minuto da fala de onde veio. Depois propõe, com aprovação, a atualização do AGENTS.md. Use quando o pedido envolver transcrição, ata, resumo de reunião, "o que foi decidido", levar a reunião para a knowledge base, bronze para silver, ou uma nova transcrição em `Bronze/`.
+description: Transforma a transcrição crua de uma reunião (camada bronze, `Bronze/`) numa ata estruturada e rastreável (camada silver, `Silver/`) no padrão do Golden Labs: definições aprovadas, decisões, páginas do painel, fora do escopo, critério de aceite, próximos passos e o que ficou em aberto. Cada regra aponta para o minuto da fala de onde veio. Depois propõe, com aprovação, a atualização do CLAUDE.md. Use quando o pedido envolver transcrição, ata, resumo de reunião, "o que foi decidido", levar a reunião para a knowledge base, bronze para silver, ou uma nova transcrição em `Bronze/`.
 ---
 
 # Da transcrição à ata: Golden Labs
 
-A transcrição é o **bronze**: tudo o que foi dito, na ordem em que foi dito, com conversa fora do assunto, ideias abandonadas e opiniões que perderam a discussão. A ata é o **silver**: só o que foi **decidido**, organizado para ser usado. É da ata que saem o `AGENTS.md`, o catálogo de medidas e, no fim, o DAX.
+A transcrição é o **bronze**: tudo o que foi dito, na ordem em que foi dito, com conversa fora do assunto, ideias abandonadas e opiniões que perderam a discussão. A ata é o **silver**: só o que foi **decidido**, organizado para ser usado. É da ata que saem o `CLAUDE.md`, o catálogo de medidas e, no fim, o DAX.
 
 Por isso esta skill tem uma regra acima de todas: **a ata não inventa.** Toda linha da ata aponta para a fala de onde veio. O que não foi dito na reunião não entra, por mais óbvio que pareça.
 
-Leia o `AGENTS.md` antes de começar.
+Leia o `CLAUDE.md` antes de começar.
 
 ## Fontes
 
 1. A transcrição em `Bronze/` que o pedido indicar. Se houver mais de uma e o pedido não disser qual, pergunte.
 2. As atas que já existem em `Silver/`: para usar o mesmo formato e para achar o que a reunião nova **muda** em relação às anteriores.
-3. O `AGENTS.md`: para achar conflitos entre o que foi decidido agora e as regras em vigor.
+3. O `CLAUDE.md`: para achar conflitos entre o que foi decidido agora e as regras em vigor.
 
 A transcrição **não se edita.** O bronze fica como chegou: se ela tiver erro, a correção vai na ata, com uma nota.
 
@@ -87,13 +87,13 @@ source:
 
 ## 6. O que muda em relação ao que já existia
 
-<Só se já houver atas anteriores ou um AGENTS.md: regra nova, regra alterada, regra que caiu. Na primeira reunião, escreva "Primeira ata do projeto.">
+<Só se já houver atas anteriores ou um CLAUDE.md: regra nova, regra alterada, regra que caiu. Na primeira reunião, escreva "Primeira ata do projeto.">
 ```
 
 Regras de escrita:
 
 - **A coluna "Fonte" é obrigatória.** O minuto da fala que fecha a definição (`00:01:19`). Se a regra junta duas falas, coloque as duas. Sem fonte, a linha não entra.
-- **Use as palavras do negócio, não as da tabela.** "Uma visita = ID de atendimento distinto", e não `DISTINCTCOUNT`. A tradução para colunas é trabalho do `AGENTS.md` e do catálogo.
+- **Use as palavras do negócio, não as da tabela.** "Uma visita = ID de atendimento distinto", e não `DISTINCTCOUNT`. A tradução para colunas é trabalho do `CLAUDE.md` e do catálogo.
 - **Toda palavra de negócio ganha sobrenome.** Se a reunião separou "faturamento" em Faturado e Recebido, a ata nunca usa "faturamento" sozinho, exceto na linha que diz que ele não existe.
 - **Definição testável.** "Paciente novo = cadastro no período **e** pelo menos um atendimento no período" dá para conferir nos dados. "Paciente novo = quem chegou agora" não dá: volte à transcrição ou mande para Em aberto.
 - **Números exatos.** Copie valores, datas e prazos como foram ditos (R$ 4.237.874,85, 120 dias, 12/01). Não arredonde.
@@ -107,15 +107,15 @@ Regras de escrita:
 3. A ata nasce com `status: rascunho`. Ela só vira `status: aprovada` quando quem decidiu aprovar (no Golden Labs, o "aguardo o resumo" da CFO). A skill **nunca** muda o status para aprovada sozinha: peça a confirmação.
 4. Commit: `conhecimento: ata da reunião de AAAA-MM-DD`.
 
-## Passo 4: levar para o AGENTS.md (com aprovação)
+## Passo 4: levar para o CLAUDE.md (com aprovação)
 
-A ata é o registro da reunião. O `AGENTS.md` é a regra que a IA segue em toda conversa. Depois que a ata estiver aprovada:
+A ata é o registro da reunião. O `CLAUDE.md` é a regra que a IA segue em toda conversa. Depois que a ata estiver aprovada:
 
-1. Compare a ata com o `AGENTS.md` e liste:
-   - **Regra nova:** está na ata e não no `AGENTS.md`.
+1. Compare a ata com o `CLAUDE.md` e liste:
+   - **Regra nova:** está na ata e não no `CLAUDE.md`.
    - **Regra alterada:** está nos dois, com conteúdo diferente.
    - **Conflito:** a ata contradiz uma regra em vigor. **Pare e pergunte**: não decida qual vale.
-2. Mostre a proposta como diff do `AGENTS.md`. Na coluna "Nos dados", traduza a regra para tabelas e colunas **reais** do modelo (leia o TMDL). Se a coluna não existir, escreva isso, e não um nome inventado.
+2. Mostre a proposta como diff do `CLAUDE.md`. Na coluna "Nos dados", traduza a regra para tabelas e colunas **reais** do modelo (leia o TMDL). Se a coluna não existir, escreva isso, e não um nome inventado.
 3. Só altere com aprovação. Commit separado: `agents: regras da reunião de AAAA-MM-DD`.
 4. Se a reunião mudou alguma medida, avise que o catálogo precisa ser atualizado pela skill `bus-matrix`, e as medidas depois pela `medidas-dax`. Esta skill não mexe em catálogo nem em modelo.
 
@@ -125,4 +125,4 @@ A ata é o registro da reunião. O `AGENTS.md` é a regra que a IA segue em toda
 - **Não resuma a discussão, registre o resultado.** "Discutiram o que é faturamento" não ajuda ninguém. "Faturamento sozinho não existe; o painel sempre diz Faturado ou Recebido (decisão da CFO, 00:03:36)" ajuda.
 - **Fora do escopo também é decisão.** Um pedido que ficou para a fase 2 entra na ata, com o que ele vai precisar. Não registrar faz o pedido voltar como surpresa.
 - **Uma transcrição, uma ata.** Duas reuniões sobre o mesmo assunto geram duas atas. A segunda mostra, na seção 6, o que mudou.
-- **Transcrição automática erra nomes e números.** Se um valor parecer estranho (um prazo de 1.200 dias, um nome de unidade que não existe no `AGENTS.md`), não corrija em silêncio: registre em Em aberto como "conferir: a transcrição diz X".
+- **Transcrição automática erra nomes e números.** Se um valor parecer estranho (um prazo de 1.200 dias, um nome de unidade que não existe no `CLAUDE.md`), não corrija em silêncio: registre em Em aberto como "conferir: a transcrição diz X".

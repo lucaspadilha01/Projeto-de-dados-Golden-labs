@@ -7,7 +7,7 @@ description: Cria as colunas calculadas, as medidas DAX e o grupo de cálculo do
 
 O catálogo de medidas é a **fonte da verdade**. Esta skill não inventa medida, não muda regra de negócio e não "melhora" o cálculo por conta própria: ela pega cada linha aprovada do catálogo, valida o DAX no modelo e cria o objeto pelo MCP, com nome, pasta, formato e descrição vindos do catálogo.
 
-Leia o `AGENTS.md` antes de começar. Se o catálogo e o `AGENTS.md` discordarem, **pare e pergunte**.
+Leia o `CLAUDE.md` antes de começar. Se o catálogo e o `CLAUDE.md` discordarem, **pare e pergunte**.
 
 ## Antes de criar
 

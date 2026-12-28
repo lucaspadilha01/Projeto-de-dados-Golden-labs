@@ -1,19 +1,19 @@
 ---
 name: auditoria-modelo
-description: Audita o modelo semântico e o relatório do Golden Labs contra boas práticas (no estilo do Best Practice Analyzer do Tabular Editor) e contra as regras de negócio do AGENTS.md, lendo o TMDL e o PBIR. Gera um relatório de achados com severidade, objeto, arquivo e correção sugerida, e não corrige nada sem aprovação. Use quando o pedido envolver auditoria, revisão, boas práticas, BPA, Best Practice Analyzer, checklist de qualidade, "o modelo está pronto?", "revise o modelo" ou antes de publicar.
+description: Audita o modelo semântico e o relatório do Golden Labs contra boas práticas (no estilo do Best Practice Analyzer do Tabular Editor) e contra as regras de negócio do CLAUDE.md, lendo o TMDL e o PBIR. Gera um relatório de achados com severidade, objeto, arquivo e correção sugerida, e não corrige nada sem aprovação. Use quando o pedido envolver auditoria, revisão, boas práticas, BPA, Best Practice Analyzer, checklist de qualidade, "o modelo está pronto?", "revise o modelo" ou antes de publicar.
 ---
 
 # Auditoria do modelo e do relatório: Golden Labs
 
 A IA diz "pronto" cedo demais. Esta skill é a etapa **Verificar**: ela lê o projeto inteiro, compara com as regras abaixo e entrega uma lista de achados. **Ela não corrige nada por conta própria.** Cada correção vai para a skill dona do assunto, com a sua aprovação.
 
-Leia o `AGENTS.md` antes de começar. As regras de negócio de lá também são regras de auditoria.
+Leia o `CLAUDE.md` antes de começar. As regras de negócio de lá também são regras de auditoria.
 
 ## Antes de auditar
 
 1. **Sem MCP:** feche o Power BI Desktop ou salve antes (Ctrl+S). A auditoria lê os arquivos; o que não foi salvo não existe para ela.
 2. **Com MCP (opcional):** com o Desktop aberto, use o MCP só para **ler** (`List`, `Get`) e para as consultas da seção "Conferir números". Nada de `Create`, `Update` ou `Delete`.
-3. Leia, nesta ordem: `AGENTS.md`, `Silver/catalogo-de-medidas.csv`, `*.SemanticModel/definition/` (`model.tmdl`, `relationships.tmdl`, `tables/*.tmdl`) e `*.Report/definition/` (`report.json`, `pages/*/page.json`, `pages/*/visuals/*/visual.json`).
+3. Leia, nesta ordem: `CLAUDE.md`, `Silver/catalogo-de-medidas.csv`, `*.SemanticModel/definition/` (`model.tmdl`, `relationships.tmdl`, `tables/*.tmdl`) e `*.Report/definition/` (`report.json`, `pages/*/page.json`, `pages/*/visuals/*/visual.json`).
 
 ## As regras
 
@@ -80,7 +80,7 @@ Cada regra tem um ID, uma severidade e quem corrige.
 
 ## Conferir números (só com MCP)
 
-Rode, nesta ordem, só consultas **agregadas** (regra 3 do `AGENTS.md`):
+Rode, nesta ordem, só consultas **agregadas** (regra 3 do `CLAUDE.md`):
 
 | Conferência | Esperado |
 |---|---|

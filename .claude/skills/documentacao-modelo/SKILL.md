@@ -1,19 +1,19 @@
 ---
 name: documentacao-modelo
-description: Gera a documentação do projeto Golden Labs em Markdown a partir do próprio projeto (TMDL, PBIR, catálogo de medidas e AGENTS.md): visão geral, diagrama do modelo, tabelas e grão, relacionamentos, dicionário de medidas, páginas do relatório e pendências. Use quando o pedido envolver documentação, documentar o modelo, dicionário de dados, dicionário de medidas, README do modelo, "explique o modelo", handover ou entrega para o cliente.
+description: Gera a documentação do projeto Golden Labs em Markdown a partir do próprio projeto (TMDL, PBIR, catálogo de medidas e CLAUDE.md): visão geral, diagrama do modelo, tabelas e grão, relacionamentos, dicionário de medidas, páginas do relatório e pendências. Use quando o pedido envolver documentação, documentar o modelo, dicionário de dados, dicionário de medidas, README do modelo, "explique o modelo", handover ou entrega para o cliente.
 ---
 
 # Documentação do modelo: Golden Labs
 
-A documentação **sai do projeto, não da memória.** Tudo o que está aqui vem do TMDL, do PBIR, do catálogo de medidas e do `AGENTS.md`. A skill não escreve nada que não consiga apontar de qual arquivo veio, e não se edita a documentação à mão: mudou o modelo, gera de novo.
+A documentação **sai do projeto, não da memória.** Tudo o que está aqui vem do TMDL, do PBIR, do catálogo de medidas e do `CLAUDE.md`. A skill não escreve nada que não consiga apontar de qual arquivo veio, e não se edita a documentação à mão: mudou o modelo, gera de novo.
 
-Leia o `AGENTS.md` antes de começar.
+Leia o `CLAUDE.md` antes de começar.
 
 ## Antes de documentar
 
 1. **Salve no Desktop** (Ctrl+S) ou feche o Desktop. A skill lê os arquivos.
 2. **Rode a auditoria antes** (skill `auditoria-modelo`), se houver tempo. Documentar um modelo com erro é documentar o erro.
-3. Leia: `AGENTS.md`, `Silver/` (ata, `bus-matrix.md`, `catalogo-de-medidas.csv`), `*.SemanticModel/definition/` e `*.Report/definition/`.
+3. Leia: `CLAUDE.md`, `Silver/` (ata, `bus-matrix.md`, `catalogo-de-medidas.csv`), `*.SemanticModel/definition/` e `*.Report/definition/`.
 
 ## O que gerar
 
@@ -35,11 +35,11 @@ Todo arquivo começa com:
 
 ### `README.md`
 
-- **O projeto:** um parágrafo, a partir do `AGENTS.md` (o negócio, quem pediu, para que serve).
+- **O projeto:** um parágrafo, a partir do `CLAUDE.md` (o negócio, quem pediu, para que serve).
 - **Os números de confiança:** o critério de aceite (Faturado 2025 = R$ 4.237.874,85) e onde ele foi conferido.
-- **Período dos dados:** de/até, do `AGENTS.md`.
+- **Período dos dados:** de/até, do `CLAUDE.md`.
 - **Índice** dos outros três arquivos.
-- **Pendências:** medidas com `Status = Pendente` no catálogo, com a dúvida, e o que está fora do escopo (do `AGENTS.md`).
+- **Pendências:** medidas com `Status = Pendente` no catálogo, com a dúvida, e o que está fora do escopo (do `CLAUDE.md`).
 
 ### `modelo.md`
 
@@ -78,7 +78,7 @@ Uma seção por pasta do catálogo (Volume, Faturamento, Pacientes, Metas, Laudo
 
 Uma seção por página, na ordem do `pages.json`:
 
-- Para quem é a página (do `AGENTS.md`, tabela "O painel").
+- Para quem é a página (do `CLAUDE.md`, tabela "O painel").
 - Os filtros (segmentações) da página.
 - Os visuais: tipo, título e campos usados, em linguagem de gente ("Linha: Faturamento Faturado por mês").
 - Medida da bus matrix prevista para a página e que ainda não tem visual: liste como "falta".
@@ -92,6 +92,6 @@ Uma seção por página, na ordem do `pages.json`:
 ## Cuidados
 
 - **Sem dado de paciente.** Nada de linhas, exemplos ou valores por paciente. Contagens e totais só se forem agregados.
-- **Não copie o `AGENTS.md` inteiro.** Resuma e aponte para ele. Duas cópias da mesma regra ficam diferentes na primeira mudança.
+- **Não copie o `CLAUDE.md` inteiro.** Resuma e aponte para ele. Duas cópias da mesma regra ficam diferentes na primeira mudança.
 - **DAX do TMDL, texto do catálogo.** Se os dois contarem histórias diferentes, isso é uma divergência, não um detalhe de redação.
 - **Documentação velha é pior que nenhuma.** Gere de novo a cada entrega, e o commit da documentação vai junto com o da mudança.
