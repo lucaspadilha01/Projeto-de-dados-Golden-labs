@@ -9,7 +9,17 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
+annotation PBI_QueryOrder = ["Pasta_Dataset","d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","f_atendimento","f_meta","feriados_rj"]
+
 annotation PBI_ProTooling = ["DevMode"]
 
 ref cultureInfo pt-BR
 
+ref table d_convenio
+ref table d_paciente
+ref table d_procedimento
+ref table d_recepcionista
+ref table d_unidade
+ref table f_atendimento
+ref table f_meta
+ref table feriados_rj

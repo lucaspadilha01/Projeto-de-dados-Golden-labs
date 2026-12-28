@@ -1,0 +1,82 @@
+table d_unidade
+	lineageTag: d98f4fe2-c0df-4123-b8e6-094d4755c686
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ddfd4d6-e32c-4858-bb3e-6988d484774a
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 520df33d-46a6-4ad6-8c54-471ba0a2af81
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 8bbb70b1-b637-4ca8-8c45-0abcb2a7609d
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 8106dd32-abb5-4380-9400-8075eece2b7b
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: b98138e8-5e69-4c21-a420-233608d1bd26
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 6bad178e-f47e-4a5e-8699-a27a1facee3b
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Inauguração'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: da0b3722-aadf-4da2-9f6b-312c4b9e6097
+		summarizeBy: none
+		sourceColumn: Data de Inauguração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 6e1bac1e-a58e-4bc5-a449-27da27c7dcfb
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_unidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "d_unidade.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
