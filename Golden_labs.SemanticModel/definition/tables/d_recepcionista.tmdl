@@ -92,3 +92,4 @@ table d_recepcionista
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

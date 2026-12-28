@@ -1,7 +1,7 @@
 table f_meta
 	lineageTag: bd1db616-d7a8-4eb0-8021-4cf4687eabd1
 
-	column 'Mês'
+	column Mês
 		dataType: dateTime
 		formatString: Short Date
 		lineageTag: 40fb801f-34d4-47dc-85fe-ac93f5bceef3
@@ -50,3 +50,4 @@ table f_meta
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

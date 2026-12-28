@@ -59,7 +59,7 @@ table d_procedimento
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Realização'
+	column Realização
 		dataType: string
 		lineageTag: 09bb8027-eb78-47fd-8a1f-6a87c1a72c95
 		summarizeBy: none
@@ -103,3 +103,4 @@ table d_procedimento
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

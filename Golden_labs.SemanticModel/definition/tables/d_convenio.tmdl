@@ -10,7 +10,7 @@ table d_convenio
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Convênio'
+	column Convênio
 		dataType: string
 		lineageTag: 103e6fdb-d28a-43d0-b656-6b6b4f438baa
 		summarizeBy: none
@@ -42,7 +42,7 @@ table d_convenio
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Abrangência'
+	column Abrangência
 		dataType: string
 		lineageTag: 59424e9a-36cd-49e4-9fc9-054e904d52cf
 		summarizeBy: none
@@ -108,3 +108,4 @@ table d_convenio
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

@@ -100,3 +100,4 @@ table f_atendimento
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

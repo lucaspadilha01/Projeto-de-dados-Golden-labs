@@ -7,7 +7,112 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 925.40447415326344,
+            "y": 386.31598058411487
+          },
+          "nodeIndex": "d_convenio",
+          "nodeLineageTag": "c9f00e28-0e0d-49ce-9a4f-dfd348fa6b3b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 178.70675952872546,
+            "y": 579.922940840031
+          },
+          "nodeIndex": "d_paciente",
+          "nodeLineageTag": "3022c999-ce9c-4650-a150-754fa773b243",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 489.3557268320447,
+            "y": 732.9229304128387
+          },
+          "nodeIndex": "d_procedimento",
+          "nodeLineageTag": "6eb83944-845d-4bdf-869f-e24c7568effe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 126.93803406109305
+          },
+          "nodeIndex": "d_recepcionista",
+          "nodeLineageTag": "b1772aee-d7e4-4af9-88ee-32ebfee72f11",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.83026386080542,
+            "y": 53.543468957879213
+          },
+          "nodeIndex": "d_unidade",
+          "nodeLineageTag": "d98f4fe2-c0df-4123-b8e6-094d4755c686",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 465.76522790623324,
+            "y": 379.17938172017352
+          },
+          "nodeIndex": "f_atendimento",
+          "nodeLineageTag": "eda901b6-3043-43f0-b743-1fef021621e2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.27747201698,
+            "y": -50
+          },
+          "nodeIndex": "f_meta",
+          "nodeLineageTag": "bd1db616-d7a8-4eb0-8021-4cf4687eabd1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1217.4044741532634,
+            "y": 319.46146520641935
+          },
+          "nodeIndex": "feriados_rj",
+          "nodeLineageTag": "19a4bda4-19a5-4a81-a864-ea30846179b3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "Todas as tabelas",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,

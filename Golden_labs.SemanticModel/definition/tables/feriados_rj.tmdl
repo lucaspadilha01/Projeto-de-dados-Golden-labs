@@ -20,7 +20,7 @@ table feriados_rj
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Abrangência'
+	column Abrangência
 		dataType: string
 		lineageTag: e03a5ad2-71d5-48b9-90dc-47a3e413fc08
 		summarizeBy: none
@@ -39,3 +39,4 @@ table feriados_rj
 				    Tipos
 
 	annotation PBI_ResultType = Table
+
