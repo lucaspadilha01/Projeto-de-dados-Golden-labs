@@ -92,6 +92,7 @@ table f_atendimento
 	column 'Data Atendimento'
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		lineageTag: be6a5085-a057-4ea7-9e5d-3985141ec437
 		summarizeBy: none
 		sourceColumn: Data Atendimento
 
@@ -102,6 +103,7 @@ table f_atendimento
 	column 'Data Liberação'
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		lineageTag: 4d7f1492-9d53-46f1-9b51-640e6dbc9f0e
 		summarizeBy: none
 		sourceColumn: Data Liberação
 
