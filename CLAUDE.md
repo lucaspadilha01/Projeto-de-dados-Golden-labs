@@ -77,7 +77,7 @@ O projeto é um **PBIP** (Power BI Project) versionado em Git: não há build, l
 - `02.Dataset/*.csv` — fonte de dados (UTF-8 com BOM, separador `,`, decimais com vírgula entre aspas, ex. `"8,92"`).
 - `Golden_labs.SemanticModel/definition/` — modelo semântico em **TMDL**, um arquivo por tabela em `tables/`. Cada tabela tem uma partição M que lê o CSV via `Csv.Document(File.Contents(Pasta_Dataset & "<arquivo>.csv"))` e tipa as colunas com cultura `pt-BR`.
 - `expressions.tmdl` — parâmetro `Pasta_Dataset` com o **caminho absoluto** local da pasta `02.Dataset\`. Em outra máquina, ajuste esse parâmetro.
-- `relationships.tmdl` — esquema estrela: `f_atendimento` → `d_paciente`, `d_unidade`, `d_recepcionista`, `d_convenio`, `d_procedimento`; `f_meta` → `d_unidade`. `feriados_rj` está isolada e ainda não há tabela calendário nem medidas.
+- `relationships.tmdl` — esquema estrela: `f_atendimento` → `d_paciente`, `d_unidade`, `d_recepcionista`, `d_convenio`, `d_procedimento`; `f_meta` → `d_unidade`. `Calendário` (tabela de datas, 2025 a 2027) filtra `f_atendimento[Data Atendimento]` (ativo), `f_atendimento[Data Liberação]` (inativo, só com `USERELATIONSHIP`) e `f_meta[Mês]`. `feriados_rj` é uma consulta não carregada em `expressions.tmdl`, que só alimenta a `Calendário`. Ainda não há medidas.
 - `Golden_labs.Report/` — relatório em formato **PBIR** (JSON), ligado ao modelo por `definition.pbir` (`byPath: ../Golden_labs.SemanticModel`). Um `visual.json` por visual em `definition/pages/<id>/visuals/<id>/`.
 - `.pbi/` contém cache/configurações locais e fica fora do Git (ver `.gitignore`); não versionar `*.pbix` nem `*.abf`.
 

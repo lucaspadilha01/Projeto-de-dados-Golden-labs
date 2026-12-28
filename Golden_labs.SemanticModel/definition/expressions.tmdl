@@ -3,3 +3,13 @@ expression Pasta_Dataset = "C:\Users\lucas\OneDrive\Área de Trabalho\Analise_da
 
 	annotation PBI_ResultType = Text
 
+expression feriados_rj =
+		let
+		    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "feriados_rj.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}}, "pt-BR")
+		in
+		    Tipos
+
+	annotation PBI_ResultType = Table
+

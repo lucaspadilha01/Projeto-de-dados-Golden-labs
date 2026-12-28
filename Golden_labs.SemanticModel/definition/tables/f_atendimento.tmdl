@@ -89,15 +89,37 @@ table f_atendimento
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Data Atendimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Liberação'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data Liberação
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition f_atendimento = m
 		mode: import
 		source =
 				let
 				    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "f_atendimento.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Currency.Type}, {"Data/Hora Liberação", type datetime}}, "pt-BR")
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Currency.Type}, {"Data/Hora Liberação", type datetime}}, "pt-BR"),
+				    DataAtendimento = Table.AddColumn(Tipos, "Data Atendimento", each DateTime.Date([#"Data/Hora Atendimento"]), type date),
+				    DataLiberacao = Table.AddColumn(DataAtendimento, "Data Liberação", each if [#"Data/Hora Liberação"] = null then null else DateTime.Date([#"Data/Hora Liberação"]), type nullable date)
 				in
-				    Tipos
+				    DataLiberacao
 
 	annotation PBI_ResultType = Table
 
