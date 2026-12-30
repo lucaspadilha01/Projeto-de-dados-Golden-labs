@@ -11,14 +11,14 @@ Leia o `CLAUDE.md` antes de começar. Se o catálogo e o `CLAUDE.md` discordarem
 
 ## Antes de criar
 
-1. **Com MCP, o Power BI Desktop tem que estar aberto**, com o `Golden_labs_gabarito.pbip` carregado e atualizado. O MCP escreve no modelo do Desktop; os arquivos TMDL só mudam quando a pessoa **salva** (Ctrl+S). Não edite os `.tmdl` à mão enquanto o Desktop estiver aberto.
+1. **Com MCP, o Power BI Desktop tem que estar aberto**, com o `Golden_labs.pbip` carregado e atualizado. O MCP escreve no modelo do Desktop; os arquivos TMDL só mudam quando a pessoa **salva** (Ctrl+S). Não edite os `.tmdl` à mão enquanto o Desktop estiver aberto.
 2. **Trabalhe numa branch** (`medidas`, por exemplo), nunca direto na `main`.
-3. **Conecte no modelo certo.** `connection_operations` → `ListLocalInstances` e depois `Connect` na instância do `Golden_labs_gabarito`. Se houver mais de um Desktop aberto (o `Gold_labs` dos alunos, por exemplo), confirme com a pessoa qual é o certo. Nunca crie medida no modelo errado.
+3. **Conecte no modelo certo.** `connection_operations` → `ListLocalInstances` e depois `Connect` na instância do `Golden_labs`. Se houver mais de um Desktop aberto, confirme com a pessoa qual é o certo. Nunca crie medida no modelo errado.
 4. **Leia o catálogo inteiro:** `Silver/catalogo-de-medidas.csv` (separador `;`, UTF-8 com BOM, aspas duplas dobradas dentro dos campos: `""Atendimento""` é `"Atendimento"`). Nunca leia o `.xlsx`: ele é só a versão de leitura.
 5. **Confira o modelo contra o catálogo** pelo MCP (`table_operations`, `column_operations` e `measure_operations` com `List`):
    - toda tabela e coluna de `Colunas usadas` existe com o nome exato (`Calendário` com acento, `'Índice Dia Útil'`, `'Prazo de Pagamento (dias)'`, `'Data de Inauguração'`);
    - o relacionamento `f_atendimento[Data Liberação]` → `Calendário[Data]` existe e está **inativo**;
-   - a `Calendário` vai de **01/01/2025 a 31/12/2027** (1.095 linhas). Esse período cobre os recebimentos previstos, que vão até ~09/04/2027, então M04 e M23 funcionam sem estender nada. Confira com uma consulta (`MIN` e `MAX` de `'Calendário'[Data]`). Se não bater, pare: a correção é na skill `tabela-calendario`. As observações de M04 e M23 no catálogo ainda dizem "a Calendário vai até 31/12/2026": estão desatualizadas. Avise a pessoa para corrigir pela skill `bus-matrix`, sem bloquear a criação;
+   - a `Calendário` vai de **01/01/2025 a 31/12/2027** (1.095 linhas). Esse período cobre os recebimentos previstos, que vão até ~09/04/2027, então M04 e M23 funcionam sem estender nada. Confira com uma consulta (`MIN` e `MAX` de `'Calendário'[Data]`). Se não bater, pare: a correção é na skill `tabela-calendario`.
    - quais medidas e colunas do catálogo **já existem**. Você vai **atualizar**, não duplicar.
 
    Faltou tabela, coluna ou relacionamento: **pare**. A correção é na skill `modelagem-de-dados` ou `tabela-calendario`, não aqui.
@@ -32,7 +32,7 @@ Leia o `CLAUDE.md` antes de começar. Se o catálogo e o `CLAUDE.md` discordarem
 | Medida aprovada que depende de uma pendente | Também espera, e diga por quê |
 | Item que não está no catálogo (um "Atual" no grupo de cálculo, uma medida "que seria útil") | Não cria. Sugira incluir no catálogo pela skill `bus-matrix` |
 
-Hoje estão pendentes: **M06** Pacientes Cadastrados, **M17** % Meta Faturamento, **M18** % Meta Atendimentos, **M21** % Taxas no Faturamento Faturado e **M22** % SUS no Faturamento Faturado. Confira no CSV: o status pode ter mudado.
+Em 30/12/2026, as 42 linhas do catálogo estavam aprovadas e já criadas no modelo. Confira no CSV: o status pode ter mudado.
 
 ## Passo 2: a tabela de medidas `_Medidas`
 
@@ -99,10 +99,10 @@ Crie uma fase por vez, com `options.useTransaction: true` (se uma falhar, nada d
 |---|---|---|
 | 0. Tabela de medidas | `_Medidas` (Passo 2), se ainda não existir | Aparece no topo da lista de campos, com a coluna `Medidas` oculta e sem relacionamento |
 | 1. Colunas calculadas | C01 → C02 e C03 → C04 (a ordem importa) | Distribuição de `Faixa Etária` com contagem de atendimentos (4 faixas, sem vazio fora de pacientes sem nascimento). Quantidade de itens com `Laudo no Prazo` `"Sim"`, `"Não"` e vazio |
-| 2. Medidas base | M01, M02, M03, M04, M05, M07, M08, M09, M10, M11, M12, M13 | **M03 de 2025 = R$ 4.237.874,85** (critério de aceite: se não bater, pare). M13 = 10/12/2026. M01 por ano na casa de ~60 mil. M02 maior que M01 |
-| 3. Derivadas simples | M14, M19, M20, M23 | M14 na casa de ~R$ 80. M19 entre 0% e 100%. M23 só tem valor depois de 10/12/2026 |
-| 4. Metas proporcionais | M15, M16 | Mês fechado: igual à meta cheia (M08, M09). Dezembro/2026: menor que a meta cheia. Por dia: vazio |
-| 5. Mesmas unidades | M24, M25, M26, M27, M28, M29, M30, M31, M32, M33 | Em 2026 a Recreio fica fora de M24 e M26 aparece vazio para ela (não infinito). M33 = "Unidade nova" só para a Recreio |
+| 2. Medidas base | M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13 | **M03 de 2025 = R$ 4.237.874,85** (critério de aceite: se não bater, pare). M13 = 10/12/2026. M01 por ano na casa de ~60 mil. M02 maior que M01 |
+| 3. Derivadas simples | M14, M19, M20, M21, M22, M23 | M14 na casa de ~R$ 80. M19 entre 0% e 100%. M23 só tem valor depois de 10/12/2026 |
+| 4. Metas proporcionais | M15, M16, M17, M18 | Mês fechado: igual à meta cheia (M08, M09). Dezembro/2026: menor que a meta cheia. Por dia: vazio |
+| 5. Mesmas unidades | M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34 | Em 2026 a Recreio fica fora de M24 e M26 aparece vazio para ela (não infinito). M33 = "Unidade nova" só para a Recreio |
 | 6. Grupo de cálculo | T01 a T04 (Passo 6) | Dezembro/2026 compara 1 a 10/12 com 1 a 10/11, não com novembro inteiro |
 
 As faixas "~60 mil" e "~R$ 80" são ordens de grandeza citadas pelo CEO, **não** valores de aceite. Só o M03 de 2025 é aceite.
@@ -115,7 +115,7 @@ T01 a T04 usam `SELECTEDMEASURE()`: são itens de um grupo de cálculo, não med
 2. **Formato:** T02 e T04 levam `formatStringExpression` = `"0.0%"`. T01 e T03 ficam sem formato: herdam o da medida.
 3. A descrição de cada item é a `Definição de negócio`; registre o `ID` na anotação `CatalogoID`.
 4. Grupo de cálculo liga `discourageImplicitMeasures` no modelo: o painel deixa de somar colunas sozinho. É o comportamento certo para este projeto (o faturamento é medida, não soma automática); avise a pessoa.
-5. O catálogo diz que o grupo se aplica a M01, M03, M05, M07, M14, M17 e M18. O grupo não restringe sozinho: aplicado a outra medida, ele calcula do mesmo jeito. Registre a restrição na descrição do grupo e avise que M17 e M18 ainda estão pendentes.
+5. O catálogo diz que o grupo se aplica a M01, M03, M05, M07, M14, M17 e M18. O grupo não restringe sozinho: aplicado a outra medida, ele calcula do mesmo jeito. Registre a restrição na descrição do grupo.
 
 ## Regras de conferência (LGPD)
 

@@ -3,6 +3,7 @@ table d_convenio
 
 	column 'ID Convênio'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: f12ec796-8b8b-48d9-ac44-4e69fabf2002
 		summarizeBy: none

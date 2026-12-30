@@ -8,7 +8,7 @@ O **Golden Labs** é um laboratório de análises clínicas (fictício) do Rio d
 
 **O projeto:** um painel de gestão único em Power BI, para que a diretoria pare de discutir qual planilha está certa.
 **Quem pediu:** Henrique Vasconcelos (CEO) e Patrícia Lemos (CFO). **Quem constrói:** Mariana Rocha (BI), com você.
-**Fonte das regras:** a reunião de 14/12/2026. A ata em `Silver/` é a versão aprovada; enquanto ela não existir, consulte a transcrição em `Bronze/`. Se este arquivo e um pedido entrarem em conflito, **pare e pergunte**.
+**Fonte das regras:** a reunião de 14/12/2026. A ata em `Silver/` é a versão aprovada; a transcrição em `Bronze/` serve só para tirar dúvida sobre a ata. Se este arquivo e um pedido entrarem em conflito, **pare e pergunte**.
 
 ## Regras de ouro
 
@@ -77,7 +77,8 @@ O projeto é um **PBIP** (Power BI Project) versionado em Git: não há build, l
 - `02.Dataset/*.csv` — fonte de dados (UTF-8 com BOM, separador `,`, decimais com vírgula entre aspas, ex. `"8,92"`).
 - `Golden_labs.SemanticModel/definition/` — modelo semântico em **TMDL**, um arquivo por tabela em `tables/`. Cada tabela tem uma partição M que lê o CSV via `Csv.Document(File.Contents(Pasta_Dataset & "<arquivo>.csv"))` e tipa as colunas com cultura `pt-BR`.
 - `expressions.tmdl` — parâmetro `Pasta_Dataset` com o **caminho absoluto** local da pasta `02.Dataset\`. Em outra máquina, ajuste esse parâmetro.
-- `relationships.tmdl` — esquema estrela: `f_atendimento` → `d_paciente`, `d_unidade`, `d_recepcionista`, `d_convenio`, `d_procedimento`; `f_meta` → `d_unidade`. `Calendário` (tabela de datas, 2025 a 2027) filtra `f_atendimento[Data Atendimento]` (ativo), `f_atendimento[Data Liberação]` (inativo, só com `USERELATIONSHIP`) e `f_meta[Mês]`. `feriados_rj` é uma consulta não carregada em `expressions.tmdl`, que só alimenta a `Calendário`. Ainda não há medidas.
+- `relationships.tmdl` — esquema estrela: `f_atendimento` → `d_paciente`, `d_unidade`, `d_recepcionista`, `d_convenio`, `d_procedimento`; `f_meta` → `d_unidade`. `Calendário` (tabela de datas, 2025 a 2027) filtra `f_atendimento[Data Atendimento]` (ativo), `f_atendimento[Data Liberação]` (inativo, só com `USERELATIONSHIP`) e `f_meta[Mês]`. `feriados_rj` é uma consulta não carregada em `expressions.tmdl`, que só alimenta a `Calendário`.
+- **Medidas:** as 34 medidas ficam em `_Medidas`, as 4 colunas calculadas em `f_atendimento` e as comparações com mês e ano anterior no grupo de cálculo `Comparação de Período`. A fonte da verdade é `Silver/catalogo-de-medidas.csv`: mude o catálogo antes do modelo. O modelo não soma colunas sozinho (`discourageImplicitMeasures`): use sempre as medidas.
 - `Golden_labs.Report/` — relatório em formato **PBIR** (JSON), ligado ao modelo por `definition.pbir` (`byPath: ../Golden_labs.SemanticModel`). Um `visual.json` por visual em `definition/pages/<id>/visuals/<id>/`.
 - `.pbi/` contém cache/configurações locais e fica fora do Git (ver `.gitignore`); não versionar `*.pbix` nem `*.abf`.
 
@@ -91,5 +92,5 @@ Edições nos arquivos só aparecem no Power BI Desktop após fechar e reabrir o
 |---|---|
 | `02.Dataset/` | Dados extraídos em 11/12/2026, período 02/01/2025 a 10/12/2026 |
 | `Bronze/` | Transcrições cruas das reuniões (bronze) |
-| `Silver/` | Atas e regras aprovadas (silver). Ainda não existe: é criada pela skill `transcricao-para-ata` |
+| `Silver/` | Ata aprovada, bus matrix, catálogo de medidas (`.csv` é a fonte; `.xlsx` é só para leitura) e, em `auditoria/`, os relatórios de auditoria |
 | `.claude/skills/` | Como fazer: `transcricao-para-ata`, `modelagem-de-dados`, `tabela-calendario`, `bus-matrix`, `medidas-dax`, `tema-relatorio`, `auditoria-modelo`, `documentacao-modelo` |

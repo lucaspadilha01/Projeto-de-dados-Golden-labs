@@ -3,6 +3,7 @@ table d_procedimento
 
 	column 'ID Procedimento'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 7f71254d-9994-4c00-9fe7-eb404413f4c6
 		summarizeBy: none
@@ -79,10 +80,10 @@ table d_procedimento
 		dataType: decimal
 		formatString: R$ #,0.00
 		lineageTag: 1d599c18-3820-460f-bfb9-60a9472ecd94
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Preço Particular (R$)
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Status
 		dataType: string

@@ -3,6 +3,7 @@ table d_unidade
 
 	column 'ID Unidade'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 9ddfd4d6-e32c-4858-bb3e-6988d484774a
 		summarizeBy: none

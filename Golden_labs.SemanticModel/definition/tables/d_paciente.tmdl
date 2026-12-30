@@ -3,6 +3,7 @@ table d_paciente
 
 	column 'ID Paciente'
 		dataType: string
+		isHidden
 		lineageTag: 6e5683a0-37c3-4f3d-977a-0dc84463af08
 		summarizeBy: none
 		sourceColumn: ID Paciente
@@ -11,6 +12,7 @@ table d_paciente
 
 	column 'Data de Nascimento'
 		dataType: dateTime
+		isHidden
 		formatString: Short Date
 		lineageTag: 6c1af595-9658-4173-be46-7f60182bd86f
 		summarizeBy: none
@@ -62,6 +64,17 @@ table d_paciente
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Cidade > Bairro'
+		lineageTag: 9f7029bd-89b1-4464-97fc-c52dad558b27
+
+		level Cidade
+			lineageTag: d96c710d-c461-4720-9e3c-478a79bbd784
+			column: Cidade
+
+		level Bairro
+			lineageTag: 7460c8c4-822b-4c22-a13c-c392eda80a35
+			column: Bairro
 
 	partition d_paciente = m
 		mode: import

@@ -2,6 +2,7 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 **/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
 
 # Arquivos binários exportados (versionar só o PBIP)
 *.pbix

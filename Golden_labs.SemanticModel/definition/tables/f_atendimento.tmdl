@@ -12,6 +12,7 @@ table f_atendimento
 
 	column 'ID Atendimento'
 		dataType: string
+		isHidden
 		lineageTag: 8cedcf0b-6351-4664-abb5-d9b51bdf67da
 		summarizeBy: none
 		sourceColumn: ID Atendimento
@@ -20,6 +21,7 @@ table f_atendimento
 
 	column 'ID Paciente'
 		dataType: string
+		isHidden
 		lineageTag: c321e7ac-ab2d-4400-aec7-5cc6d87ac8b7
 		summarizeBy: none
 		sourceColumn: ID Paciente
@@ -28,6 +30,7 @@ table f_atendimento
 
 	column 'ID Unidade'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 15dbfd53-bea9-41d6-98bf-f953b98722e7
 		summarizeBy: none
@@ -37,6 +40,7 @@ table f_atendimento
 
 	column 'ID Recepcionista'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 2fc1e950-f585-4900-af94-50deb906c262
 		summarizeBy: none
@@ -46,6 +50,7 @@ table f_atendimento
 
 	column 'ID Convênio'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 3f82bbfb-b5c4-4aa3-9b26-9a348b39082d
 		summarizeBy: none
@@ -55,6 +60,7 @@ table f_atendimento
 
 	column 'ID Procedimento'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 90e894a3-8577-4293-9aa4-27dac14a9f22
 		summarizeBy: none

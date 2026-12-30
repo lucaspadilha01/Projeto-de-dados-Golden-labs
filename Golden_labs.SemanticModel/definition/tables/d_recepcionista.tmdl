@@ -3,6 +3,7 @@ table d_recepcionista
 
 	column 'ID Recepcionista'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 32f8a13a-0fb7-48b9-a9dd-8a6f48bc1b30
 		summarizeBy: none
@@ -36,6 +37,7 @@ table d_recepcionista
 
 	column 'ID Unidade'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: e5af9402-1b65-469b-a4c4-745524bd17d3
 		summarizeBy: none

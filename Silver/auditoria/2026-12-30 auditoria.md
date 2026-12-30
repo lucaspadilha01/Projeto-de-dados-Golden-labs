@@ -26,6 +26,17 @@ tags:
 | X05 | Info (fora das regras) | Página Financeiro | – | É só para a diretoria, e o modelo não tem nenhuma regra de acesso. Não é problema na primeira versão, que sai só para a diretoria | Definir o acesso antes de abrir o painel aos gerentes | segunda entrega |
 | X06 | Info (fora das regras) | `editorSettings.json` | `Golden_labs.SemanticModel/.pbi/editorSettings.json` | Está versionado, mas o `CLAUDE.md` diz que `.pbi/` fica fora do Git | Tirar do Git ou ajustar o texto do `CLAUDE.md` | pessoa responsável pelo projeto |
 
+## Decisões depois da auditoria
+
+Tomadas pelo responsável pelo projeto em 30/12/2026.
+
+| ID | Decisão |
+|---|---|
+| COL01, COL02, COL05, X02, X06 | Corrigidos na branch `auditoria` |
+| X01 | As medidas ficam como estão, sem corte adicional |
+| X03 | Textos atualizados na branch `auditoria` |
+| X04 | Descartado |
+
 ## Conferência dos números
 
 Recalculado direto dos CSVs, sem passar pelo Power BI, e comparado com as medidas consultadas pelo MCP em 29/12/2026. O modelo não mudou desde então.
