@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "254660da80f987f5ca64",
+  "displayName": "Financeiro",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "dd10748bff351c2d4d48",
+      "target": "6d11f7866900c41598da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dd10748bff351c2d4d48",
+      "target": "a8ee80af13caa207b4af",
+      "type": "NoFilter"
+    },
+    {
+      "source": "41c02e61f0c6d8ae9cc1",
+      "target": "6d11f7866900c41598da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "41c02e61f0c6d8ae9cc1",
+      "target": "a8ee80af13caa207b4af",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36af598204c5957d137f",
+      "target": "6d11f7866900c41598da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36af598204c5957d137f",
+      "target": "a8ee80af13caa207b4af",
+      "type": "NoFilter"
+    }
+  ]
+}
