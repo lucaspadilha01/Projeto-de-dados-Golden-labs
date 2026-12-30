@@ -1,6 +1,6 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `f93f52f`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
 
 **Situação:** as cinco páginas aprovadas estão montadas.
 
@@ -130,13 +130,14 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 - Liberados contam pela data de liberação. Pendentes contam pela data do atendimento.
 - Pendente não é atrasado: o painel não diz se o prazo dele já venceu.
 - Taxas e exames cancelados não têm laudo e ficam fora.
+- Grupos com menos de 10 pacientes ficam vazios. Por isso, a soma dos setores pode ser menor que o total.
 - Setores com poucos laudos variam muito de um mês para o outro.
 
 **Falta:** nada do que o catálogo prevê para esta página.
 
 ## Cuidados ao montar as páginas
 
-- **Privacidade:** no mínimo 10 pacientes por grupo. Só as três medidas de pacientes escondem grupos menores. Bairro cruzado com unidade gera grupos com menos de 10, inclusive quando a unidade vem do filtro da página.
+- **Privacidade:** no mínimo 10 pacientes por grupo. Só as medidas de pacientes e de laudos escondem grupos menores. Bairro cruzado com unidade gera grupos com menos de 10, inclusive quando a unidade vem do filtro da página.
 - **Meta:** fica vazia com filtro de convênio, exame, paciente, recepcionista ou dia. Avise no visual.
 - **Pacientes Cadastrados:** não responde aos filtros de unidade e convênio. Avise no visual.
 - **Títulos:** sempre "Faturamento Faturado" ou "Faturamento Recebido", nunca só "Faturamento".
