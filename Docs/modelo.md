@@ -1,6 +1,6 @@
 # Modelo semântico
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `864192e`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
 
 ## Diagrama
 

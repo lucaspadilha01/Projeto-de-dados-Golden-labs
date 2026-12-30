@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `864192e`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 

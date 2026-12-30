@@ -1,42 +1,45 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `864192e`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
 
-**Situação:** o relatório tem uma página só, vazia. As cinco páginas aprovadas ainda não foram montadas.
+**Situação:** a página Visão Geral está montada. Faltam as outras quatro páginas aprovadas.
 
 O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e não de cada visual.
 
 ## Páginas que existem
 
-### Início
-
-- **Para quem:** não está prevista na tabela de páginas do `CLAUDE.md`
-- **Filtros:** nenhum
-- **Visuais:** nenhum
-
-## Páginas previstas que faltam
-
-Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
-
 ### Visão Geral
 
 **Para quem:** CEO
 
-| Falta | Pergunta que responde |
-|---|---|
-| Atendimentos (M01) | Quantas visitas o laboratório recebeu? |
-| Faturamento Faturado (M03) | Quanto o laboratório faturou? |
-| Pacientes Atendidos (M05) | Quantas pessoas diferentes foram atendidas? |
-| Pacientes Novos (M07) | Quantos pacientes novos conquistamos? |
-| Ticket Médio (M14) | Quanto vale uma visita? |
-| % Meta Faturamento (M17) | Quem está batendo a meta? |
-| % Meta Atendimentos (M18) | Quem está batendo a meta? |
-| % Crescimento Mesmas Unidades Faturamento Faturado (M26) | Quanto as unidades antigas cresceram? |
-| % Crescimento Mesmas Unidades Atendimentos (M29) | Quanto do crescimento é volume, e não preço? |
-| Mês Anterior (T01) | Quanto foi no mês passado, até este mesmo dia? |
-| % vs Mês Anterior (T02) | Estamos melhor ou pior que no mês passado? |
-| Ano Anterior (T03) | Quanto foi no mesmo período do ano passado? |
-| % vs Ano Anterior (total) (T04) | Estamos melhor ou pior que no ano passado? |
+**Filtros:** Período (mês, abre em Dez/2026), Unidade e Convênio.
+
+| Visual | Título ou rótulo | O que mostra |
+|---|---|---|
+| Caixa de texto | O laboratório está no ritmo da meta e do ano passado? | Título e avisos de leitura |
+| Cartão | Última Data com Dados | Até que dia vão os dados |
+| Cartão | Faturamento Faturado | Faturamento Faturado no período |
+| Cartão | Atendimentos | Atendimentos no período |
+| Cartão | Ticket Médio | Ticket Médio no período |
+| Cartão | Pacientes Atendidos | Pacientes Atendidos no período |
+| Cartão | Pacientes Novos | Pacientes Novos no período |
+| Matriz | Comparação com o mês e o ano anteriores | Os cinco indicadores acima e os dois % da meta, com Mês Anterior, % vs Mês Anterior, Ano Anterior e % vs Ano Anterior (total) |
+| Cartão duplo | % Meta Faturamento Faturado, % Meta Atendimentos | % Meta Faturamento (M17) e % Meta Atendimentos (M18) |
+| Cartão duplo | % Cresc. Mesmas Unidades: Faturado, % Cresc. Mesmas Unidades: Atendimentos | Os dois crescimentos de mesmas unidades (M26 e M29) |
+| Linha | Faturamento Faturado por mês | Faturamento Faturado por mês |
+| Linha | Atendimentos por mês | Atendimentos por mês |
+
+**Como a página se comporta:**
+
+- O filtro de período não afeta as duas linhas, que mostram sempre todos os meses.
+- Clicar na matriz não filtra os outros visuais. Sem isso, os cartões mostrariam o valor do mês anterior sem aviso.
+- O período inicial é fixo: no mês seguinte, é preciso trocar a seleção e salvar.
+
+**Falta:** nada do que o catálogo prevê para esta página.
+
+## Páginas previstas que faltam
+
+Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
 
 ### Financeiro
 
