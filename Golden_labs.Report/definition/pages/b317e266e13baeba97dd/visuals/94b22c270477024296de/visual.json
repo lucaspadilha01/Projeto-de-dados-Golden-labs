@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "cecda1f2b63354160296",
+  "name": "94b22c270477024296de",
   "position": {
-    "x": 1536,
-    "y": 205.33,
-    "z": 9000,
-    "height": 149.33,
-    "width": 352,
-    "tabOrder": 9000
+    "x": 724,
+    "y": 32,
+    "z": 1000,
+    "height": 112,
+    "width": 276,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,15 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Pacientes Novos"
+                  "Property": "Última Data com Dados"
                 }
               },
-              "queryRef": "_Medidas.Pacientes Novos",
-              "nativeQueryRef": "Pacientes Novos"
+              "queryRef": "_Medidas.Última Data com Dados",
+              "nativeQueryRef": "Última Data com Dados"
             }
           ]
         }
       }
-    },
-    "objects": {
-      "value": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -71,7 +53,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pacientes Novos: quantos pacientes novos no período'"
+                  "Value": "'Última data com dados'"
                 }
               }
             }

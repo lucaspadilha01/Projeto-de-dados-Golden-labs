@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "8ae90ebf4f772725430c",
+  "name": "4f25e1283fb110d6dd93",
   "position": {
-    "x": 1128.67,
+    "x": 1024,
     "y": 32,
     "z": 2000,
-    "height": 149.33,
-    "width": 237.11,
+    "height": 112,
+    "width": 207,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "Ano Mês"
+                  "Property": "Ano"
                 }
               },
-              "queryRef": "Calendário.Ano Mês",
-              "nativeQueryRef": "Ano Mês",
+              "queryRef": "Calendário.Ano",
+              "nativeQueryRef": "Ano",
               "active": true
             }
           ]
@@ -54,7 +54,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período'"
+                  "Value": "'Ano'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -86,7 +99,7 @@
                                   "Source": "c"
                                 }
                               },
-                              "Property": "Ano Mês"
+                              "Property": "Ano"
                             }
                           }
                         ],
@@ -94,7 +107,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Dez/2026'"
+                                "Value": "2026L"
                               }
                             }
                           ]
@@ -116,7 +129,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtro de período, por mês'"
+                  "Value": "'Filtro de ano'"
                 }
               }
             }
@@ -129,7 +142,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter8c21c8b1561a0949fc5a79a4",
+        "name": "Filter038810b1356ff6ae40869967",
         "field": {
           "Measure": {
             "Expression": {

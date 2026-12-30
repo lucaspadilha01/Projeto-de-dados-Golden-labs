@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "375a6c719b2d1da093e6",
+  "name": "d55653f8c31796a08ffb",
   "position": {
-    "x": 32,
-    "y": 725.33,
-    "z": 13000,
-    "height": 322.67,
+    "x": 972,
+    "y": 600,
+    "z": 9000,
+    "height": 448,
     "width": 916,
-    "tabOrder": 13000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,11 +23,30 @@
                       "Entity": "Calendário"
                     }
                   },
-                  "Property": "Ano Mês"
+                  "Property": "Mês Abrev"
                 }
               },
-              "queryRef": "Calendário.Ano Mês",
-              "nativeQueryRef": "Ano Mês",
+              "queryRef": "Calendário.Mês Abrev",
+              "nativeQueryRef": "Mês Abrev",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendário"
+                    }
+                  },
+                  "Property": "Ano"
+                }
+              },
+              "queryRef": "Calendário.Ano",
+              "nativeQueryRef": "Ano",
               "active": true
             }
           ]
@@ -42,11 +61,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Faturamento Faturado"
+                  "Property": "Atendimentos"
                 }
               },
-              "queryRef": "_Medidas.Faturamento Faturado",
-              "nativeQueryRef": "Faturamento Faturado"
+              "queryRef": "_Medidas.Atendimentos",
+              "nativeQueryRef": "Atendimentos"
             }
           ]
         }
@@ -61,7 +80,7 @@
                     "Entity": "Calendário"
                   }
                 },
-                "Property": "Ano Mês"
+                "Property": "Mês Abrev"
               }
             },
             "direction": "Ascending"
@@ -77,7 +96,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Faturado por mês'"
+                  "Value": "'Atendimentos por mês'"
                 }
               }
             }
@@ -103,7 +122,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Faturado por mês, em todos os meses: como evolui o valor'"
+                  "Value": "'Atendimentos por mês, uma linha por ano, conforme os filtros da página'"
                 }
               }
             }

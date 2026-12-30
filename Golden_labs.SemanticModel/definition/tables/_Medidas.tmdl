@@ -529,6 +529,216 @@ table _Medidas
 
 		annotation CatalogoID = M34
 
+	/// Variação de Faturamento Faturado contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior Faturamento Faturado' =
+			CALCULATE (
+			    [Faturamento Faturado],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: ac3e3d8b-4c3e-4a55-a1cd-1753a00cbb4e
+
+		annotation CatalogoID = M35
+
+	/// Variação de Atendimentos contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior Atendimentos' =
+			CALCULATE (
+			    [Atendimentos],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 2e95ca35-4757-4b4a-a9a7-9132379f89fb
+
+		annotation CatalogoID = M36
+
+	/// Variação de Ticket Médio contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior Ticket Médio' =
+			CALCULATE (
+			    [Ticket Médio],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: c994b03f-bf58-4967-a01b-633fc253e589
+
+		annotation CatalogoID = M37
+
+	/// Variação de Pacientes Atendidos contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior Pacientes Atendidos' =
+			CALCULATE (
+			    [Pacientes Atendidos],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 607c453b-205b-4eb3-b8f0-432375b66872
+
+		annotation CatalogoID = M38
+
+	/// Variação de Pacientes Novos contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior Pacientes Novos' =
+			CALCULATE (
+			    [Pacientes Novos],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 17b3f4f9-57a4-4d99-8343-b79188261a14
+
+		annotation CatalogoID = M39
+
+	/// Variação de % Meta Faturamento contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior % Meta Faturamento' =
+			CALCULATE (
+			    [% Meta Faturamento],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: c6881437-13eb-42bf-933f-44e4499ddbcf
+
+		annotation CatalogoID = M40
+
+	/// Variação de % Meta Atendimentos contra o mês anterior, até o mesmo dia se o mês estiver aberto
+	measure '% vs Mês Anterior % Meta Atendimentos' =
+			CALCULATE (
+			    [% Meta Atendimentos],
+			    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 5fae3d32-134a-46a5-91a8-8166521fff50
+
+		annotation CatalogoID = M41
+
+	/// Variação de Faturamento Faturado contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) Faturamento Faturado' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Faturamento Faturado],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: ee16357e-1d9d-4cdb-ba44-4c0a1780ed5d
+
+		annotation CatalogoID = M42
+
+	/// Variação de Atendimentos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) Atendimentos' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Atendimentos],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 967670d4-bca8-4c79-9ef4-a313d5b03e01
+
+		annotation CatalogoID = M43
+
+	/// Variação de Ticket Médio contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) Ticket Médio' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Ticket Médio],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 58808b4a-daef-4bd2-8be3-8b2e03848b10
+
+		annotation CatalogoID = M44
+
+	/// Variação de Pacientes Atendidos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) Pacientes Atendidos' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Pacientes Atendidos],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 93b58de4-ec7e-416e-b995-34f007cf24fe
+
+		annotation CatalogoID = M45
+
+	/// Variação de Pacientes Novos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) Pacientes Novos' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Pacientes Novos],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: f069719c-3f48-4bb0-bbb9-7df2fa4b6693
+
+		annotation CatalogoID = M46
+
+	/// Variação de % Meta Faturamento contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) % Meta Faturamento' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [% Meta Faturamento],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 2e61d343-aeb3-4498-a39a-cf4d3c3665b9
+
+		annotation CatalogoID = M47
+
+	/// Variação de % Meta Atendimentos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto
+	measure '% vs Ano Anterior (total) % Meta Atendimentos' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [% Meta Atendimentos],
+			            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+			        )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: d7a04a38-809b-4531-b393-778fc94217e7
+
+		annotation CatalogoID = M48
+
 	column Medidas
 		isHidden
 		summarizeBy: none
