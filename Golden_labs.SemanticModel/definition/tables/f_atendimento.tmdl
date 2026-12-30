@@ -1,0 +1,214 @@
+table f_atendimento
+	lineageTag: eda901b6-3043-43f0-b743-1fef021621e2
+
+	column 'Data/Hora Atendimento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 430dc6d7-fc83-4dbd-ac17-65ca7559227b
+		summarizeBy: none
+		sourceColumn: Data/Hora Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Atendimento'
+		dataType: string
+		isHidden
+		lineageTag: 8cedcf0b-6351-4664-abb5-d9b51bdf67da
+		summarizeBy: none
+		sourceColumn: ID Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Paciente'
+		dataType: string
+		isHidden
+		lineageTag: c321e7ac-ab2d-4400-aec7-5cc6d87ac8b7
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Unidade'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15dbfd53-bea9-41d6-98bf-f953b98722e7
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Recepcionista'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fc1e950-f585-4900-af94-50deb906c262
+		summarizeBy: none
+		sourceColumn: ID Recepcionista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Convênio'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f82bbfb-b5c4-4aa3-9b26-9a348b39082d
+		summarizeBy: none
+		sourceColumn: ID Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Procedimento'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90e894a3-8577-4293-9aa4-27dac14a9f22
+		summarizeBy: none
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Item'
+		dataType: int64
+		formatString: #,0
+		lineageTag: eed42f8a-6e22-4e77-b50f-eaee41f65c17
+		summarizeBy: sum
+		sourceColumn: Qtde Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: decimal
+		formatString: R$ #,0.00
+		lineageTag: 57840101-3f90-49d4-8579-1ba42b06e23e
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data/Hora Liberação'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2326ceb7-9616-45eb-9092-9670a7985868
+		summarizeBy: none
+		sourceColumn: Data/Hora Liberação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Atendimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: be6a5085-a057-4ea7-9e5d-3985141ec437
+		summarizeBy: none
+		sourceColumn: Data Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Liberação'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4d7f1492-9d53-46f1-9b51-640e6dbc9f0e
+		summarizeBy: none
+		sourceColumn: Data Liberação
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// A idade do paciente no dia em que foi atendido
+	column 'Idade no Atendimento' =
+			VAR Nasc = RELATED ( d_paciente[Data de Nascimento] )
+			VAR Atend = f_atendimento[Data Atendimento]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Nasc ),
+			        YEAR ( Atend ) - YEAR ( Nasc )
+			            - IF (
+			                MONTH ( Atend ) * 100 + DAY ( Atend )
+			                    < MONTH ( Nasc ) * 100 + DAY ( Nasc ),
+			                1,
+			                0
+			            )
+			    )
+		dataType: int64
+		isHidden
+		formatString: #,0
+		displayFolder: Pacientes
+		lineageTag: 198445f9-d0cc-4a9e-987c-5516a0f8f48b
+		summarizeBy: none
+
+		annotation CatalogoID = C01
+
+	/// Faixa de idade na data do atendimento: 0-17, 18-39, 40-59 e 60+
+	column 'Faixa Etária' =
+			VAR Idade = f_atendimento[Idade no Atendimento]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Idade ), BLANK (),
+			        Idade <= 17, "0-17",
+			        Idade <= 39, "18-39",
+			        Idade <= 59, "40-59",
+			        "60+"
+			    )
+		dataType: string
+		displayFolder: Pacientes
+		lineageTag: 2e90d3a5-e074-4af4-a452-2f8cf1b805cb
+		summarizeBy: none
+
+		annotation CatalogoID = C02
+
+	/// Quantos dias úteis o laudo levou para sair, contados da data do atendimento
+	column 'Dias Úteis até a Liberação' =
+			VAR Atend = f_atendimento[Data Atendimento]
+			VAR Lib = f_atendimento[Data Liberação]
+			VAR TemLaudo =
+			    RELATED ( d_procedimento[Setor] ) <> "Atendimento"
+			        && f_atendimento[Qtde Item] > 0
+			        && NOT ISBLANK ( Lib )
+			RETURN
+			    IF (
+			        TemLaudo,
+			        LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], Lib )
+			            - LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], Atend )
+			    )
+		dataType: int64
+		formatString: #,0
+		displayFolder: Laudos
+		lineageTag: 23c983fd-6655-4c0d-883a-b37eff9e1d5f
+		summarizeBy: none
+
+		annotation CatalogoID = C03
+
+	/// Diz se o laudo saiu dentro do prazo do exame: Sim ou Não
+	column 'Laudo no Prazo' =
+			VAR Dias = f_atendimento[Dias Úteis até a Liberação]
+			RETURN
+			    IF (
+			        ISBLANK ( Dias ),
+			        BLANK (),
+			        IF ( Dias <= RELATED ( d_procedimento[Prazo (dias úteis)] ), "Sim", "Não" )
+			    )
+		dataType: string
+		displayFolder: Laudos
+		lineageTag: 8ad28f84-fc3d-4fa8-b6ed-ebc81351fef2
+		summarizeBy: none
+
+		annotation CatalogoID = C04
+
+	partition f_atendimento = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "f_atendimento.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Currency.Type}, {"Data/Hora Liberação", type datetime}}, "pt-BR"),
+				    DataAtendimento = Table.AddColumn(Tipos, "Data Atendimento", each DateTime.Date([#"Data/Hora Atendimento"]), type date),
+				    DataLiberacao = Table.AddColumn(DataAtendimento, "Data Liberação", each if [#"Data/Hora Liberação"] = null then null else DateTime.Date([#"Data/Hora Liberação"]), type nullable date)
+				in
+				    DataLiberacao
+
+	annotation PBI_ResultType = Table
+

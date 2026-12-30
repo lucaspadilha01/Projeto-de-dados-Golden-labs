@@ -1,0 +1,54 @@
+table f_meta
+	lineageTag: bd1db616-d7a8-4eb0-8021-4cf4687eabd1
+
+	column Mês
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 40fb801f-34d4-47dc-85fe-ac93f5bceef3
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13f9abb7-1f2c-4971-ac96-d56fd138b8ce
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: #,0
+		lineageTag: b5bbdf6a-7e1c-4480-a214-62d91f5cd5cf
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 49533879-6f7b-48d7-aef4-06bab34d3d09
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "f_meta.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

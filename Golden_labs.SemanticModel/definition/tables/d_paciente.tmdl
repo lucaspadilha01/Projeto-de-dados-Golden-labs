@@ -1,0 +1,91 @@
+table d_paciente
+	lineageTag: 3022c999-ce9c-4650-a150-754fa773b243
+
+	column 'ID Paciente'
+		dataType: string
+		isHidden
+		lineageTag: 6e5683a0-37c3-4f3d-977a-0dc84463af08
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Nascimento'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 6c1af595-9658-4173-be46-7f60182bd86f
+		summarizeBy: none
+		sourceColumn: Data de Nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sexo
+		dataType: string
+		lineageTag: 1db60d0a-daa7-44e5-9294-279fe9305cf0
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: d802a4d0-ad87-44f9-af65-4ad8abd447ed
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: ec1e5e91-bc23-4d4d-a42d-88a21836866f
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 9fb95149-3b4f-47be-9abd-92b95a90fb22
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Cadastro'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7ec7ef3b-ec10-453b-ab97-238192149b5a
+		summarizeBy: none
+		sourceColumn: Data de Cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Cidade > Bairro'
+		lineageTag: 9f7029bd-89b1-4464-97fc-c52dad558b27
+
+		level Cidade
+			lineageTag: d96c710d-c461-4720-9e3c-478a79bbd784
+			column: Cidade
+
+		level Bairro
+			lineageTag: 7460c8c4-822b-4c22-a13c-c392eda80a35
+			column: Bairro
+
+	partition d_paciente = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(Pasta_Dataset & "d_paciente.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}}, "pt-BR"),
+				    Converte1 = Table.TransformColumns(Tipos, {{"Data de Cadastro", each if _ = null or _ = "" then null else Date.FromText(Text.From(_), [Format="yyyyMMdd"]), type date}})
+				in
+				    Converte1
+
+	annotation PBI_ResultType = Table
+

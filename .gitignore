@@ -2,6 +2,7 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 **/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
 
 # Arquivos binários exportados (versionar só o PBIP)
 *.pbix
@@ -12,3 +13,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+
+# Claude Code - configurações locais (não versionar)
+.claude/settings.local.json

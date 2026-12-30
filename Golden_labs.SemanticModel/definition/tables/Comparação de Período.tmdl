@@ -1,0 +1,75 @@
+table 'Comparação de Período'
+
+	/// Compara a medida com o mês anterior e o ano anterior. Usar só com: Atendimentos, Faturamento Faturado, Pacientes Atendidos, Pacientes Novos, Ticket Médio, % Meta Faturamento e % Meta Atendimentos
+	calculationGroup
+
+		/// O mesmo número no mês anterior, até o mesmo dia se o mês estiver aberto
+		calculationItem 'Mês Anterior' =
+				VAR Ultima = [Última Data com Dados]
+				VAR Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+				VAR UmMes = HASONEVALUE ( 'Calendário'[Ano Mês Número] )
+				RETURN
+				    IF (
+				        UmMes,
+				        CALCULATE ( SELECTEDMEASURE (), DATEADD ( Datas, -1, MONTH ) )
+				    )
+
+		/// Variação contra o mês anterior, até o mesmo dia se o mês estiver aberto
+		calculationItem '% vs Mês Anterior' =
+				VAR Ultima = [Última Data com Dados]
+				VAR Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+				VAR UmMes = HASONEVALUE ( 'Calendário'[Ano Mês Número] )
+				VAR Atual = SELECTEDMEASURE ()
+				VAR Anterior =
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( Datas, -1, MONTH ) )
+				RETURN
+				    IF (
+				        UmMes && NOT ISBLANK ( Atual ),
+				        DIVIDE ( Atual - Anterior, Anterior )
+				    )
+
+			formatStringDefinition = "0.0%"
+
+		/// O mesmo número no mesmo período do ano anterior, até o mesmo dia se o mês estiver aberto
+		calculationItem 'Ano Anterior' =
+				VAR Ultima = [Última Data com Dados]
+				VAR Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+				RETURN
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( Datas, -1, YEAR ) )
+
+		/// Variação da empresa inteira contra o mesmo período do ano anterior, incluindo unidades novas
+		calculationItem '% vs Ano Anterior (total)' =
+				VAR Ultima = [Última Data com Dados]
+				VAR Datas =
+				    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+				VAR Atual = SELECTEDMEASURE ()
+				VAR Anterior =
+				    CALCULATE ( SELECTEDMEASURE (), DATEADD ( Datas, -1, YEAR ) )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( Atual ),
+				        DIVIDE ( Atual - Anterior, Anterior )
+				    )
+
+			formatStringDefinition = "0.0%"
+
+		annotation CatalogoID = T01, T02, T03, T04
+
+	column Comparação
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 5a234041-092b-4016-ac72-239d8283524d
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+	partition 'Partition_Comparação de Período' = calculationGroup
+

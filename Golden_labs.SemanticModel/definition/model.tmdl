@@ -1,15 +1,29 @@
 model Model
 	culture: pt-BR
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: pt-BR
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["Pasta_Dataset","d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","f_atendimento","f_meta","feriados_rj","Calendário"]
+
+ref table d_convenio
+ref table d_paciente
+ref table d_procedimento
+ref table d_recepcionista
+ref table d_unidade
+ref table f_atendimento
+ref table f_meta
+ref table Calendário
+ref table _Medidas
+ref table 'Comparação de Período'
 
 ref cultureInfo pt-BR
 

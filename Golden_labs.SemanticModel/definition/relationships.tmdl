@@ -1,0 +1,37 @@
+relationship 45936822-8774-4a41-8ce2-1c82aea5449a
+	fromColumn: f_atendimento.'ID Paciente'
+	toColumn: d_paciente.'ID Paciente'
+
+relationship d436320e-c285-4ec3-87aa-5f5093a55d1c
+	fromColumn: f_atendimento.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship c5078d9a-9cc1-45df-869f-07912733b06b
+	fromColumn: f_atendimento.'ID Recepcionista'
+	toColumn: d_recepcionista.'ID Recepcionista'
+
+relationship 34fa8d10-8652-4604-8415-e5bc8a8289d7
+	fromColumn: f_atendimento.'ID Convênio'
+	toColumn: d_convenio.'ID Convênio'
+
+relationship 2e112de0-1d9a-445a-8578-470d2860046d
+	fromColumn: f_atendimento.'ID Procedimento'
+	toColumn: d_procedimento.'ID Procedimento'
+
+relationship 38aa2500-ee85-4007-94bf-56d1924f7439
+	fromColumn: f_meta.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship f_atendimento_Calendario
+	fromColumn: f_atendimento.'Data Atendimento'
+	toColumn: Calendário.Data
+
+relationship f_atendimento_Calendario_Liberacao
+	isActive: false
+	fromColumn: f_atendimento.'Data Liberação'
+	toColumn: Calendário.Data
+
+relationship f_meta_Calendario
+	fromColumn: f_meta.Mês
+	toColumn: Calendário.Data
+
