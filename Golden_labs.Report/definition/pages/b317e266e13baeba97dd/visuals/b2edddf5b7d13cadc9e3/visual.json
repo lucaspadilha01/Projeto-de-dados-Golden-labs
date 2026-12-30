@@ -1,59 +1,75 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "ec455e3b0a2a28f83771",
+  "name": "b2edddf5b7d13cadc9e3",
   "position": {
-    "x": 32,
-    "y": 205.33,
-    "z": 5000,
-    "height": 149.33,
-    "width": 352,
-    "tabOrder": 5000
+    "x": 1462,
+    "y": 32,
+    "z": 4000,
+    "height": 112,
+    "width": 207,
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "slicer",
     "query": {
       "queryState": {
-        "Data": {
+        "Values": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "d_unidade"
                     }
                   },
-                  "Property": "Faturamento Faturado"
+                  "Property": "Unidade"
                 }
               },
-              "queryRef": "_Medidas.Faturamento Faturado",
-              "nativeQueryRef": "Faturamento Faturado"
+              "queryRef": "d_unidade.Unidade",
+              "nativeQueryRef": "Unidade",
+              "active": true
             }
           ]
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "data": [
         {
           "properties": {
-            "show": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Dropdown'"
                 }
               }
             }
           }
         }
       ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unidade'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Faturado: quanto o laboratório faturou'"
+                  "Value": "'Filtro de unidade do atendimento'"
                 }
               }
             }

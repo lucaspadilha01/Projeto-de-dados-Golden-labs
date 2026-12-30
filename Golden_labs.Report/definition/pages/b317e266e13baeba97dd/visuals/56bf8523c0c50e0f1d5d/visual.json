@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "1f43f21c25a6e73d9d08",
+  "name": "56bf8523c0c50e0f1d5d",
   "position": {
     "x": 32,
     "y": 32,
     "z": 0,
-    "height": 149.33,
-    "width": 759.33,
+    "height": 112,
+    "width": 668,
     "tabOrder": 0
   },
   "visual": {
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Selecione um único mês para comparar com o mês anterior. As metas não respondem ao filtro de convênio. As tendências mostram todos os meses, e o último pode estar incompleto.",
+                    "value": "Escolha um ano e um mês para ver todas as variações. As metas não respondem ao filtro de convênio. O último mês pode estar incompleto.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt"

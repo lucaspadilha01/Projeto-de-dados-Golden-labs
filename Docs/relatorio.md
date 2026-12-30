@@ -1,6 +1,6 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `eeaed43`. Não edite à mão: gere de novo.
 
 **Situação:** a página Visão Geral está montada. Faltam as outras quatro páginas aprovadas.
 
@@ -12,28 +12,23 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 **Para quem:** CEO
 
-**Filtros:** Período (mês, abre em Dez/2026), Unidade e Convênio.
+**Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
 
 | Visual | Título ou rótulo | O que mostra |
 |---|---|---|
 | Caixa de texto | O laboratório está no ritmo da meta e do ano passado? | Título e avisos de leitura |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão | Faturamento Faturado | Faturamento Faturado no período |
-| Cartão | Atendimentos | Atendimentos no período |
-| Cartão | Ticket Médio | Ticket Médio no período |
-| Cartão | Pacientes Atendidos | Pacientes Atendidos no período |
-| Cartão | Pacientes Novos | Pacientes Novos no período |
-| Matriz | Comparação com o mês e o ano anteriores | Os cinco indicadores acima e os dois % da meta, com Mês Anterior, % vs Mês Anterior, Ano Anterior e % vs Ano Anterior (total) |
-| Cartão duplo | % Meta Faturamento Faturado, % Meta Atendimentos | % Meta Faturamento (M17) e % Meta Atendimentos (M18) |
-| Cartão duplo | % Cresc. Mesmas Unidades: Faturado, % Cresc. Mesmas Unidades: Atendimentos | Os dois crescimentos de mesmas unidades (M26 e M29) |
-| Linha | Faturamento Faturado por mês | Faturamento Faturado por mês |
-| Linha | Atendimentos por mês | Atendimentos por mês |
+| Cartão com 5 indicadores | Faturamento Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos, Pacientes Novos | O valor do período e a variação contra o mês e o ano anteriores |
+| Cartão com 4 indicadores | % Meta Faturamento Faturado, % Meta Atendimentos, % Cresc. Mesmas Unidades: Faturado e Atendimentos | Os dois % da meta (M17 e M18), com variação, e os dois crescimentos (M26 e M29) |
+| Linha | Faturamento Faturado por mês | Uma linha por ano |
+| Linha | Atendimentos por mês | Uma linha por ano |
 
 **Como a página se comporta:**
 
-- O filtro de período não afeta as duas linhas, que mostram sempre todos os meses.
-- Clicar na matriz não filtra os outros visuais. Sem isso, os cartões mostrariam o valor do mês anterior sem aviso.
-- O período inicial é fixo: no mês seguinte, é preciso trocar a seleção e salvar.
+- Todos os visuais respeitam os quatro filtros. Com um único mês, os gráficos mostram um ponto por ano.
+- "vs mês anterior" exige um único ano e um único mês. Fora disso, aparece "--".
+- "vs ano anterior" aparece como "--" quando o período inclui 2025, porque não há dados de 2024.
+- O ano inicial é fixo: em 2027, é preciso trocar a seleção e salvar.
 
 **Falta:** nada do que o catálogo prevê para esta página.
 

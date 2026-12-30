@@ -1,6 +1,6 @@
 # Documentação do painel Golden Labs
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `eeaed43`. Não edite à mão: gere de novo.
 
 ## O projeto
 

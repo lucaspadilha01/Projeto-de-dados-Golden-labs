@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "c8c7e703b74c00866b86",
+  "name": "66826f18e6256a19eb90",
   "position": {
-    "x": 1389.78,
+    "x": 1681,
     "y": 32,
-    "z": 3000,
-    "height": 149.33,
-    "width": 237.11,
-    "tabOrder": 3000
+    "z": 5000,
+    "height": 112,
+    "width": 207,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "d_unidade"
+                      "Entity": "d_convenio"
                     }
                   },
-                  "Property": "Unidade"
+                  "Property": "Convênio"
                 }
               },
-              "queryRef": "d_unidade.Unidade",
-              "nativeQueryRef": "Unidade",
+              "queryRef": "d_convenio.Convênio",
+              "nativeQueryRef": "Convênio",
               "active": true
             }
           ]
@@ -54,7 +54,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidade'"
+                  "Value": "'Convênio'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtro de unidade do atendimento'"
+                  "Value": "'Filtro de convênio'"
                 }
               }
             }

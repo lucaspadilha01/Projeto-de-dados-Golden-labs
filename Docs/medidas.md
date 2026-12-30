@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `64c08b4`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `eeaed43`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -15,6 +15,7 @@ O modelo não soma colunas sozinho: use sempre as medidas.
 | Laudos | Laudos Liberados, Laudos Liberados no Prazo, Laudos Pendentes, % Laudos no Prazo |
 | Crescimento | Faturamento Faturado Mesmas Unidades, Faturamento Faturado Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Faturamento Faturado, Atendimentos Mesmas Unidades, Atendimentos Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Atendimentos, Exames Realizados Mesmas Unidades, Exames Realizados Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Exames Realizados, Situação da Unidade, % Crescimento Total Faturamento Faturado |
 | Auxiliar | Última Data com Dados |
+| Comparação | % vs Mês Anterior Faturamento Faturado, % vs Mês Anterior Atendimentos, % vs Mês Anterior Ticket Médio, % vs Mês Anterior Pacientes Atendidos, % vs Mês Anterior Pacientes Novos, % vs Mês Anterior % Meta Faturamento, % vs Mês Anterior % Meta Atendimentos, % vs Ano Anterior (total) Faturamento Faturado, % vs Ano Anterior (total) Atendimentos, % vs Ano Anterior (total) Ticket Médio, % vs Ano Anterior (total) Pacientes Atendidos, % vs Ano Anterior (total) Pacientes Novos, % vs Ano Anterior (total) % Meta Faturamento, % vs Ano Anterior (total) % Meta Atendimentos |
 | Comparação de Período | Mês Anterior, % vs Mês Anterior, Ano Anterior, % vs Ano Anterior (total) |
 
 ## Volume
@@ -646,6 +647,252 @@ CALCULATE (
 )
 ```
 
+## Comparação
+
+#### % vs Mês Anterior Faturamento Faturado (M35)
+
+**O que é:** Variação de Faturamento Faturado contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
+
+```dax
+CALCULATE (
+    [Faturamento Faturado],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior Atendimentos (M36)
+
+**O que é:** Variação de Atendimentos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
+
+```dax
+CALCULATE (
+    [Atendimentos],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior Ticket Médio (M37)
+
+**O que é:** Variação de Ticket Médio contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Procedimento: dividiria o valor de um exame pelas visitas, e deixaria de ser o ticket da visita<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
+
+```dax
+CALCULATE (
+    [Ticket Médio],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior Pacientes Atendidos (M38)
+
+**O que é:** Variação de Pacientes Atendidos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia. Fica vazia com menos de 10 pacientes no grupo (LGPD)
+
+```dax
+CALCULATE (
+    [Pacientes Atendidos],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior Pacientes Novos (M39)
+
+**O que é:** Variação de Pacientes Novos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia. Fica vazia com menos de 10 pacientes no grupo (LGPD)
+
+```dax
+CALCULATE (
+    [Pacientes Novos],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior % Meta Faturamento (M40)
+
+**O que é:** Variação de % Meta Faturamento contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Dia: a meta é mensal. Convênio, Procedimento, Paciente e Recepcionista: a meta só existe por mês e unidade<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
+
+```dax
+CALCULATE (
+    [% Meta Faturamento],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Mês Anterior % Meta Atendimentos (M41)
+
+**O que é:** Variação de % Meta Atendimentos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Dia: a meta é mensal. Convênio, Procedimento, Paciente e Recepcionista: a meta só existe por mês e unidade<br>
+**Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
+
+```dax
+CALCULATE (
+    [% Meta Atendimentos],
+    'Comparação de Período'[Comparação] = "% vs Mês Anterior"
+)
+```
+
+#### % vs Ano Anterior (total) Faturamento Faturado (M42)
+
+**O que é:** Variação de Faturamento Faturado contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [Faturamento Faturado],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) Atendimentos (M43)
+
+**O que é:** Variação de Atendimentos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [Atendimentos],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) Ticket Médio (M44)
+
+**O que é:** Variação de Ticket Médio contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Procedimento: dividiria o valor de um exame pelas visitas, e deixaria de ser o ticket da visita<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [Ticket Médio],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) Pacientes Atendidos (M45)
+
+**O que é:** Variação de Pacientes Atendidos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34). Fica vazia com menos de 10 pacientes no grupo (LGPD)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [Pacientes Atendidos],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) Pacientes Novos (M46)
+
+**O que é:** Variação de Pacientes Novos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34). Fica vazia com menos de 10 pacientes no grupo (LGPD)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [Pacientes Novos],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) % Meta Faturamento (M47)
+
+**O que é:** Variação de % Meta Faturamento contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Dia: a meta é mensal. Convênio, Procedimento, Paciente e Recepcionista: a meta só existe por mês e unidade<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [% Meta Faturamento],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
+#### % vs Ano Anterior (total) % Meta Atendimentos (M48)
+
+**O que é:** Variação de % Meta Atendimentos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
+**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Não corte por:** Dia: a meta é mensal. Convênio, Procedimento, Paciente e Recepcionista: a meta só existe por mês e unidade<br>
+**Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
+
+```dax
+VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+RETURN
+    IF (
+        InicioAnterior >= InicioBase,
+        CALCULATE (
+            [% Meta Atendimentos],
+            'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
+        )
+    )
+```
+
 ## Comparação de Período
 
 É um grupo de cálculo: cada item se aplica à medida que estiver no visual. Use só com Atendimentos, Faturamento Faturado, Pacientes Atendidos, Pacientes Novos, Ticket Médio, % Meta Faturamento e % Meta Atendimentos. O modelo não impede o uso com outras medidas.
@@ -733,4 +980,4 @@ RETURN
 
 ## Divergências entre catálogo e modelo
 
-Nenhuma. As 42 linhas do catálogo estão no modelo com o mesmo DAX, e o modelo não tem nada fora do catálogo.
+Nenhuma. As 56 linhas do catálogo estão no modelo com o mesmo DAX, e o modelo não tem nada fora do catálogo.
