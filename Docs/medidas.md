@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `33d8044`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -358,11 +358,14 @@ DIVIDE ( [Atendimentos], [Meta Atendimentos Proporcional] )
 **O que é:** Laudos que já saíram, pela data da liberação<br>
 **Pergunta que responde:** Quantos laudos foram liberados?<br>
 **Dono:** CEO · **Página:** Laudos · **Formato:** `#,0`<br>
-**Exceções:** Taxas, cancelados e pendentes ficam fora
+**Exceções:** Taxas, cancelados e pendentes ficam fora. Fica vazio com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
 CALCULATE (
-    COUNTROWS ( f_atendimento ),
+    IF (
+        DISTINCTCOUNT ( f_atendimento[ID Paciente] ) >= 10,
+        COUNTROWS ( f_atendimento )
+    ),
     USERELATIONSHIP ( f_atendimento[Data Liberação], 'Calendário'[Data] ),
     KEEPFILTERS ( NOT ISBLANK ( f_atendimento[Data Liberação] ) ),
     KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
@@ -375,7 +378,7 @@ CALCULATE (
 **O que é:** Laudos liberados dentro do prazo do exame<br>
 **Pergunta que responde:** Quantos laudos saíram no prazo?<br>
 **Dono:** CEO · **Página:** Laudos · **Formato:** `#,0`<br>
-**Exceções:** Taxas, cancelados e pendentes ficam fora
+**Exceções:** Taxas, cancelados e pendentes ficam fora. Fica vazio com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
 CALCULATE (
@@ -389,11 +392,14 @@ CALCULATE (
 **O que é:** Exames feitos cujo laudo ainda não saiu<br>
 **Pergunta que responde:** Quantos laudos ainda faltam sair?<br>
 **Dono:** CEO · **Página:** Laudos · **Formato:** `#,0`<br>
-**Exceções:** Pendente não é atrasado. Fica fora do % no prazo
+**Exceções:** Pendente não é atrasado. Fica fora do % no prazo. Fica vazio com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
 CALCULATE (
-    COUNTROWS ( f_atendimento ),
+    IF (
+        DISTINCTCOUNT ( f_atendimento[ID Paciente] ) >= 10,
+        COUNTROWS ( f_atendimento )
+    ),
     KEEPFILTERS ( ISBLANK ( f_atendimento[Data Liberação] ) ),
     KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
     KEEPFILTERS ( d_procedimento[Setor] <> "Atendimento" )
@@ -405,7 +411,7 @@ CALCULATE (
 **O que é:** Percentual dos laudos liberados que saíram dentro do prazo<br>
 **Pergunta que responde:** Estamos entregando os laudos no prazo?<br>
 **Dono:** CEO · **Página:** Laudos · **Formato:** `0.0%`<br>
-**Exceções:** Pendentes fora do cálculo. Separar Interno e Apoio (d_procedimento[Realização])
+**Exceções:** Pendentes fora do cálculo. Separar Interno e Apoio (d_procedimento[Realização]). Fica vazio com menos de 10 pacientes no grupo, nos liberados ou nos liberados no prazo (LGPD)
 
 ```dax
 DIVIDE ( [Laudos Liberados no Prazo], [Laudos Liberados] )

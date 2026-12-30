@@ -1,8 +1,8 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `33d8044`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
 
-**Situação:** as páginas Visão Geral, Financeiro, Unidades e Metas e Pacientes estão montadas. Falta Laudos.
+**Situação:** as cinco páginas aprovadas estão montadas.
 
 O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e não de cada visual.
 
@@ -108,26 +108,36 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 **Falta:** nada do que o catálogo prevê para esta página.
 
-## Páginas previstas que faltam
-
-Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
-
 ### Laudos
 
 **Para quem:** Diretoria e operação
 
-| Falta | Pergunta que responde |
-|---|---|
-| Dias Úteis até a Liberação (C03) | Quanto tempo leva para o laudo sair? |
-| Laudo no Prazo (C04) | Este laudo saiu no prazo? |
-| Laudos Liberados (M10) | Quantos laudos foram liberados? |
-| Laudos Liberados no Prazo (M11) | Quantos laudos saíram no prazo? |
-| Laudos Pendentes (M12) | Quantos laudos ainda faltam sair? |
-| % Laudos no Prazo (M19) | Estamos entregando os laudos no prazo? |
+**Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
+
+| Visual | Título ou rótulo | O que mostra |
+|---|---|---|
+| Caixa de texto | Os laudos saem no prazo? Onde atrasam? | Título e avisos de leitura |
+| Cartão | Última Data com Dados | Até que dia vão os dados |
+| Cartão com 3 indicadores | % Laudos no Prazo, Laudos Liberados, Laudos Liberados no Prazo | O resultado do período |
+| Cartão | Laudos Pendentes (fora do %) | Contados à parte |
+| Linha | % Laudos no Prazo por mês: Interno x Apoio | Uma linha para cada tipo de realização |
+| Coluna | % Laudos no Prazo: Interno x Apoio | O resultado do período |
+| Coluna | Laudos Pendentes por mês do atendimento | De quando são os pendentes |
+| Tabela | Prazo e pendências por setor | % no prazo com barra, liberados, liberados no prazo e pendentes, do menor % para o maior |
+
+**Como a página se comporta:**
+
+- Liberados contam pela data de liberação. Pendentes contam pela data do atendimento.
+- Pendente não é atrasado: o painel não diz se o prazo dele já venceu.
+- Taxas e exames cancelados não têm laudo e ficam fora.
+- Grupos com menos de 10 pacientes ficam vazios. Por isso, a soma dos setores pode ser menor que o total.
+- Setores com poucos laudos variam muito de um mês para o outro.
+
+**Falta:** nada do que o catálogo prevê para esta página.
 
 ## Cuidados ao montar as páginas
 
-- **Privacidade:** no mínimo 10 pacientes por grupo. Só as três medidas de pacientes escondem grupos menores. Bairro cruzado com unidade gera grupos com menos de 10, inclusive quando a unidade vem do filtro da página.
+- **Privacidade:** no mínimo 10 pacientes por grupo. Só as medidas de pacientes e de laudos escondem grupos menores. Bairro cruzado com unidade gera grupos com menos de 10, inclusive quando a unidade vem do filtro da página.
 - **Meta:** fica vazia com filtro de convênio, exame, paciente, recepcionista ou dia. Avise no visual.
 - **Pacientes Cadastrados:** não responde aos filtros de unidade e convênio. Avise no visual.
 - **Títulos:** sempre "Faturamento Faturado" ou "Faturamento Recebido", nunca só "Faturamento".

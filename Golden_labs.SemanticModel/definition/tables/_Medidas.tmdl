@@ -136,7 +136,10 @@ table _Medidas
 	/// Laudos que já saíram, pela data da liberação
 	measure 'Laudos Liberados' =
 			CALCULATE (
-			    COUNTROWS ( f_atendimento ),
+			    IF (
+			        DISTINCTCOUNT ( f_atendimento[ID Paciente] ) >= 10,
+			        COUNTROWS ( f_atendimento )
+			    ),
 			    USERELATIONSHIP ( f_atendimento[Data Liberação], 'Calendário'[Data] ),
 			    KEEPFILTERS ( NOT ISBLANK ( f_atendimento[Data Liberação] ) ),
 			    KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
@@ -163,7 +166,10 @@ table _Medidas
 	/// Exames feitos cujo laudo ainda não saiu
 	measure 'Laudos Pendentes' =
 			CALCULATE (
-			    COUNTROWS ( f_atendimento ),
+			    IF (
+			        DISTINCTCOUNT ( f_atendimento[ID Paciente] ) >= 10,
+			        COUNTROWS ( f_atendimento )
+			    ),
 			    KEEPFILTERS ( ISBLANK ( f_atendimento[Data Liberação] ) ),
 			    KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
 			    KEEPFILTERS ( d_procedimento[Setor] <> "Atendimento" )
