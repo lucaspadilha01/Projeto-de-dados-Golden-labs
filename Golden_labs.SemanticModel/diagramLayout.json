@@ -111,6 +111,31 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1393.4044741532634,
+            "y": 441.46146520641935
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "0a8ff277-480b-4b0f-a348-5c97d0a914cf",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1627.4044741532634,
+            "y": 489.46146520641935
+          },
+          "nodeIndex": "Comparação de Período",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas as tabelas",

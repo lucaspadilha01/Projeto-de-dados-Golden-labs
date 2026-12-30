@@ -1,0 +1,541 @@
+/// Tabela só de medidas. As medidas ficam nas pastas do catálogo de medidas
+table _Medidas
+	lineageTag: 0a8ff277-480b-4b0f-a348-5c97d0a914cf
+
+	/// Uma visita do paciente ao laboratório, não importa quantos exames fez
+	measure Atendimentos = DISTINCTCOUNT ( f_atendimento[ID Atendimento] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: e13f16f5-07ef-4120-8d74-7d50690a100d
+
+		annotation CatalogoID = M01
+
+	/// Quantidade de exames feitos, sem as taxas e sem os cancelados
+	measure 'Exames Realizados' =
+			CALCULATE (
+			    SUM ( f_atendimento[Qtde Item] ),
+			    KEEPFILTERS ( d_procedimento[Setor] <> "Atendimento" )
+			)
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: cedbce13-8c34-40ea-b687-06076059ff7f
+
+		annotation CatalogoID = M02
+
+	/// Valor cobrado, pela data do atendimento
+	measure 'Faturamento Faturado' = SUM ( f_atendimento[Valor] )
+		formatString: \R$ #,0.00
+		displayFolder: Faturamento
+		lineageTag: 204fded8-46e5-4ae7-9be5-42d6ff352140
+
+		annotation CatalogoID = M03
+
+	/// O dinheiro que entra no caixa, na data prevista pelo prazo de pagamento do convênio
+	measure 'Faturamento Recebido' =
+			VAR Datas = VALUES ( 'Calendário'[Data] )
+			RETURN
+			    SUMX (
+			        VALUES ( d_convenio[Prazo de Pagamento (dias)] ),
+			        VAR Prazo = d_convenio[Prazo de Pagamento (dias)]
+			        VAR DatasAtendimento =
+			            SELECTCOLUMNS ( Datas, "Data", 'Calendário'[Data] - Prazo )
+			        RETURN
+			            CALCULATE (
+			                SUM ( f_atendimento[Valor] ),
+			                REMOVEFILTERS ( 'Calendário' ),
+			                TREATAS ( DatasAtendimento, 'Calendário'[Data] )
+			            )
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Faturamento
+		lineageTag: 1216f811-5926-41aa-8718-04e0abf58e2e
+
+		annotation CatalogoID = M04
+
+	/// Pacientes que vieram pelo menos uma vez no período
+	measure 'Pacientes Atendidos' =
+			VAR Qtd = DISTINCTCOUNT ( f_atendimento[ID Paciente] )
+			RETURN
+			    IF ( Qtd >= 10, Qtd )
+		formatString: #,0
+		displayFolder: Pacientes
+		lineageTag: 68d330be-97eb-4181-919f-792a1be3aeb5
+
+		annotation CatalogoID = M05
+
+	/// A base inteira de pacientes com cadastro no laboratório
+	measure 'Pacientes Cadastrados' =
+			VAR Fim = MAX ( 'Calendário'[Data] )
+			VAR Qtd =
+			    CALCULATE (
+			        COUNTROWS ( d_paciente ),
+			        KEEPFILTERS ( d_paciente[Data de Cadastro] <= Fim )
+			    )
+			RETURN
+			    IF ( Qtd >= 10, Qtd )
+		formatString: #,0
+		displayFolder: Pacientes
+		lineageTag: da8fe2a0-41b5-4b70-8cf8-1efae7a5fb6b
+
+		annotation CatalogoID = M06
+
+	/// Pacientes com data de cadastro no período e pelo menos um atendimento no mesmo período
+	measure 'Pacientes Novos' =
+			VAR Inicio = MIN ( 'Calendário'[Data] )
+			VAR Fim = MAX ( 'Calendário'[Data] )
+			VAR Qtd =
+			    CALCULATE (
+			        DISTINCTCOUNT ( f_atendimento[ID Paciente] ),
+			        KEEPFILTERS (
+			            d_paciente[Data de Cadastro] >= Inicio
+			                && d_paciente[Data de Cadastro] <= Fim
+			        )
+			    )
+			RETURN
+			    IF ( Qtd >= 10, Qtd )
+		formatString: #,0
+		displayFolder: Pacientes
+		lineageTag: a31bd99d-2c8f-4c0f-bfc0-745372c028f9
+
+		annotation CatalogoID = M07
+
+	/// A meta mensal de Faturamento Faturado de cada unidade, com o mês cheio
+	measure 'Meta Faturamento' =
+			IF (
+			    HASONEVALUE ( 'Calendário'[Data] )
+			        || ISCROSSFILTERED ( d_convenio )
+			        || ISCROSSFILTERED ( d_procedimento )
+			        || ISCROSSFILTERED ( d_paciente )
+			        || ISCROSSFILTERED ( d_recepcionista ),
+			    BLANK (),
+			    SUM ( f_meta[Meta Faturamento] )
+			)
+		formatString: \R$ #,0.00
+		displayFolder: Metas
+		lineageTag: 6f65c032-2491-4d1f-b75f-cd0a9e3c71ba
+
+		annotation CatalogoID = M08
+
+	/// A meta mensal de atendimentos (visitas, não exames) de cada unidade, com o mês cheio
+	measure 'Meta Atendimentos' =
+			IF (
+			    HASONEVALUE ( 'Calendário'[Data] )
+			        || ISCROSSFILTERED ( d_convenio )
+			        || ISCROSSFILTERED ( d_procedimento )
+			        || ISCROSSFILTERED ( d_paciente )
+			        || ISCROSSFILTERED ( d_recepcionista ),
+			    BLANK (),
+			    SUM ( f_meta[Meta Atendimentos] )
+			)
+		formatString: #,0
+		displayFolder: Metas
+		lineageTag: c683ad1e-7718-41ba-bbf1-121e2e262189
+
+		annotation CatalogoID = M09
+
+	/// Laudos que já saíram, pela data da liberação
+	measure 'Laudos Liberados' =
+			CALCULATE (
+			    COUNTROWS ( f_atendimento ),
+			    USERELATIONSHIP ( f_atendimento[Data Liberação], 'Calendário'[Data] ),
+			    KEEPFILTERS ( NOT ISBLANK ( f_atendimento[Data Liberação] ) ),
+			    KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
+			    KEEPFILTERS ( d_procedimento[Setor] <> "Atendimento" )
+			)
+		formatString: #,0
+		displayFolder: Laudos
+		lineageTag: fd10e81e-d4ae-4c9f-9aca-9c9eb208a889
+
+		annotation CatalogoID = M10
+
+	/// Laudos liberados dentro do prazo do exame
+	measure 'Laudos Liberados no Prazo' =
+			CALCULATE (
+			    [Laudos Liberados],
+			    KEEPFILTERS ( f_atendimento[Laudo no Prazo] = "Sim" )
+			)
+		formatString: #,0
+		displayFolder: Laudos
+		lineageTag: 37c639bf-fa88-4a2a-ae3e-dd213cf68eac
+
+		annotation CatalogoID = M11
+
+	/// Exames feitos cujo laudo ainda não saiu
+	measure 'Laudos Pendentes' =
+			CALCULATE (
+			    COUNTROWS ( f_atendimento ),
+			    KEEPFILTERS ( ISBLANK ( f_atendimento[Data Liberação] ) ),
+			    KEEPFILTERS ( f_atendimento[Qtde Item] > 0 ),
+			    KEEPFILTERS ( d_procedimento[Setor] <> "Atendimento" )
+			)
+		formatString: #,0
+		displayFolder: Laudos
+		lineageTag: 868d1c97-cc83-43f8-a68e-9d02e9870ec1
+
+		annotation CatalogoID = M12
+
+	/// O último dia com atendimentos carregados no painel
+	measure 'Última Data com Dados' =
+			CALCULATE (
+			    MAX ( f_atendimento[Data Atendimento] ),
+			    REMOVEFILTERS ()
+			)
+		formatString: dd/mm/yyyy
+		displayFolder: Auxiliar
+		lineageTag: dac01c6d-2468-47c4-a84d-9f6ae1f869fb
+
+		annotation CatalogoID = M13
+
+	/// Quanto cada visita deixa no laboratório
+	measure 'Ticket Médio' = DIVIDE ( [Faturamento Faturado], [Atendimentos] )
+		formatString: \R$ #,0.00
+		displayFolder: Faturamento
+		lineageTag: 6bd60cc9-e6e8-4294-84b3-a81536d09058
+
+		annotation CatalogoID = M14
+
+	/// Percentual dos laudos liberados que saíram dentro do prazo
+	measure '% Laudos no Prazo' = DIVIDE ( [Laudos Liberados no Prazo], [Laudos Liberados] )
+		formatString: 0.0%
+		displayFolder: Laudos
+		lineageTag: ac390fef-dd63-4be1-8bda-1dbdccc626c7
+
+		annotation CatalogoID = M19
+
+	/// Valor das taxas de coleta domiciliar e de urgência
+	measure 'Taxas no Faturamento Faturado' =
+			CALCULATE (
+			    [Faturamento Faturado],
+			    KEEPFILTERS ( d_procedimento[Setor] = "Atendimento" )
+			)
+		formatString: \R$ #,0.00
+		displayFolder: Faturamento
+		lineageTag: 4ae52048-9c48-45d1-b242-ed4a113803f3
+
+		annotation CatalogoID = M20
+
+	/// Parte do Faturamento Faturado que vem das taxas
+	measure '% Taxas no Faturamento Faturado' =
+			DIVIDE (
+			    [Taxas no Faturamento Faturado],
+			    CALCULATE ( [Faturamento Faturado], REMOVEFILTERS ( d_procedimento ) )
+			)
+		formatString: 0.0%
+		displayFolder: Faturamento
+		lineageTag: d90aa2ca-fd6b-444a-8533-7ae55d7f167a
+
+		annotation CatalogoID = M21
+
+	/// Parte do Faturamento Faturado que vem do SUS
+	measure '% SUS no Faturamento Faturado' =
+			DIVIDE (
+			    CALCULATE (
+			        [Faturamento Faturado],
+			        REMOVEFILTERS ( d_convenio ),
+			        d_convenio[Modalidade ANS] = "Público (SUS)"
+			    ),
+			    CALCULATE ( [Faturamento Faturado], REMOVEFILTERS ( d_convenio ) )
+			)
+		formatString: 0.0%
+		displayFolder: Faturamento
+		lineageTag: 95da8b0f-c6ea-4341-8227-452ceb3acf9d
+
+		annotation CatalogoID = M22
+
+	/// O que ainda vai entrar no caixa, dos atendimentos já feitos
+	measure 'Faturamento Recebido Previsto' =
+			VAR Ultima = [Última Data com Dados]
+			VAR Futuras =
+			    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] > Ultima )
+			RETURN
+			    CALCULATE ( [Faturamento Recebido], Futuras )
+		formatString: \R$ #,0.00
+		displayFolder: Faturamento
+		lineageTag: a642f742-4dd9-4b6e-b84a-40128ba45701
+
+		annotation CatalogoID = M23
+
+	/// A Meta Faturamento ajustada aos dias úteis que já passaram no mês aberto. Mês fechado usa a meta cheia
+	measure 'Meta Faturamento Proporcional' =
+			VAR Ultima = [Última Data com Dados]
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( 'Calendário'[Data] )
+			            && DAY ( MIN ( 'Calendário'[Data] ) ) = 1,
+			        SUMX (
+			            VALUES ( 'Calendário'[Início do Mês] ),
+			            VAR InicioMes = 'Calendário'[Início do Mês]
+			            VAR UteisMes =
+			                CALCULATE (
+			                    COUNTROWS ( 'Calendário' ),
+			                    REMOVEFILTERS ( 'Calendário' ),
+			                    'Calendário'[Início do Mês] = InicioMes,
+			                    'Calendário'[Dia Útil] = TRUE ()
+			                )
+			            VAR UteisDecorridos =
+			                CALCULATE (
+			                    COUNTROWS ( 'Calendário' ),
+			                    KEEPFILTERS ( 'Calendário'[Data] <= Ultima ),
+			                    KEEPFILTERS ( 'Calendário'[Dia Útil] = TRUE () )
+			                )
+			            RETURN
+			                [Meta Faturamento] * DIVIDE ( UteisDecorridos, UteisMes )
+			        )
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Metas
+		lineageTag: 9ff2a949-a4e1-4b03-bdd9-a1b1c6720e08
+
+		annotation CatalogoID = M15
+
+	/// A Meta Atendimentos ajustada aos dias úteis que já passaram no mês aberto. Mês fechado usa a meta cheia
+	measure 'Meta Atendimentos Proporcional' =
+			VAR Ultima = [Última Data com Dados]
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( 'Calendário'[Data] )
+			            && DAY ( MIN ( 'Calendário'[Data] ) ) = 1,
+			        SUMX (
+			            VALUES ( 'Calendário'[Início do Mês] ),
+			            VAR InicioMes = 'Calendário'[Início do Mês]
+			            VAR UteisMes =
+			                CALCULATE (
+			                    COUNTROWS ( 'Calendário' ),
+			                    REMOVEFILTERS ( 'Calendário' ),
+			                    'Calendário'[Início do Mês] = InicioMes,
+			                    'Calendário'[Dia Útil] = TRUE ()
+			                )
+			            VAR UteisDecorridos =
+			                CALCULATE (
+			                    COUNTROWS ( 'Calendário' ),
+			                    KEEPFILTERS ( 'Calendário'[Data] <= Ultima ),
+			                    KEEPFILTERS ( 'Calendário'[Dia Útil] = TRUE () )
+			                )
+			            RETURN
+			                [Meta Atendimentos] * DIVIDE ( UteisDecorridos, UteisMes )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Metas
+		lineageTag: 961d182d-2c83-4a54-b98a-d569bdfba42f
+
+		annotation CatalogoID = M16
+
+	/// Quanto da meta foi atingido, comparando Faturamento Faturado com a meta do período
+	measure '% Meta Faturamento' = DIVIDE ( [Faturamento Faturado], [Meta Faturamento Proporcional] )
+		formatString: 0.0%
+		displayFolder: Metas
+		lineageTag: adef6848-4fa8-4885-904f-4fdf8b649673
+
+		annotation CatalogoID = M17
+
+	/// Quanto da meta foi atingido, comparando Atendimentos com a meta do período
+	measure '% Meta Atendimentos' = DIVIDE ( [Atendimentos], [Meta Atendimentos Proporcional] )
+		formatString: 0.0%
+		displayFolder: Metas
+		lineageTag: c2b38ea5-5eea-4348-8e91-0eaa8ac63cc4
+
+		annotation CatalogoID = M18
+
+	/// Faturamento Faturado só das unidades que têm os dois períodos completos
+	measure 'Faturamento Faturado Mesmas Unidades' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Faturamento Faturado],
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Crescimento
+		lineageTag: b7f9f959-31d8-4f34-bf66-d24fb09dc08c
+
+		annotation CatalogoID = M24
+
+	/// O mesmo número no mesmo período do ano anterior, com as mesmas unidades
+	measure 'Faturamento Faturado Mesmas Unidades Ano Anterior' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			VAR Ultima = [Última Data com Dados]
+			VAR Datas =
+			    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Faturamento Faturado],
+			            DATEADD ( Datas, -1, YEAR ),
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Crescimento
+		lineageTag: 8933aa6b-9830-4bc0-91f9-60bf2e69c4ea
+
+		annotation CatalogoID = M25
+
+	/// Quanto cresceu Faturamento Faturado, comparando só as mesmas unidades com o ano anterior
+	measure '% Crescimento Mesmas Unidades Faturamento Faturado' =
+			VAR Atual = [Faturamento Faturado Mesmas Unidades]
+			VAR Anterior = [Faturamento Faturado Mesmas Unidades Ano Anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+		formatString: 0.0%
+		displayFolder: Crescimento
+		lineageTag: 84a2f6eb-68a1-4d24-b378-4ef97bb4cfd8
+
+		annotation CatalogoID = M26
+
+	/// Atendimentos só das unidades que têm os dois períodos completos
+	measure 'Atendimentos Mesmas Unidades' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Atendimentos],
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Crescimento
+		lineageTag: 96fc2cd4-379a-4fb5-981b-ef29cf1d4cc9
+
+		annotation CatalogoID = M27
+
+	/// O mesmo número no mesmo período do ano anterior, com as mesmas unidades
+	measure 'Atendimentos Mesmas Unidades Ano Anterior' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			VAR Ultima = [Última Data com Dados]
+			VAR Datas =
+			    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Atendimentos],
+			            DATEADD ( Datas, -1, YEAR ),
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Crescimento
+		lineageTag: 2e5dbc62-6121-477d-a7b7-0180034be425
+
+		annotation CatalogoID = M28
+
+	/// Quanto cresceu Atendimentos, comparando só as mesmas unidades com o ano anterior
+	measure '% Crescimento Mesmas Unidades Atendimentos' =
+			VAR Atual = [Atendimentos Mesmas Unidades]
+			VAR Anterior = [Atendimentos Mesmas Unidades Ano Anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+		formatString: 0.0%
+		displayFolder: Crescimento
+		lineageTag: 2191bd76-c3c4-4524-bd75-5e73d36c2104
+
+		annotation CatalogoID = M29
+
+	/// Exames Realizados só das unidades que têm os dois períodos completos
+	measure 'Exames Realizados Mesmas Unidades' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Exames Realizados],
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Crescimento
+		lineageTag: a98545d5-2c29-4a8b-b077-02ebc831f59e
+
+		annotation CatalogoID = M30
+
+	/// O mesmo número no mesmo período do ano anterior, com as mesmas unidades
+	measure 'Exames Realizados Mesmas Unidades Ano Anterior' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			VAR Ultima = [Última Data com Dados]
+			VAR Datas =
+			    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase,
+			        CALCULATE (
+			            [Exames Realizados],
+			            DATEADD ( Datas, -1, YEAR ),
+			            KEEPFILTERS ( d_unidade[Data de Inauguração] <= InicioAnterior )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Crescimento
+		lineageTag: c74ca614-1f67-4dd3-8f42-dde1cccdf4d2
+
+		annotation CatalogoID = M31
+
+	/// Quanto cresceu Exames Realizados, comparando só as mesmas unidades com o ano anterior
+	measure '% Crescimento Mesmas Unidades Exames Realizados' =
+			VAR Atual = [Exames Realizados Mesmas Unidades]
+			VAR Anterior = [Exames Realizados Mesmas Unidades Ano Anterior]
+			RETURN
+			    IF ( NOT ISBLANK ( Atual ), DIVIDE ( Atual - Anterior, Anterior ) )
+		formatString: 0.0%
+		displayFolder: Crescimento
+		lineageTag: 6fa53b97-8691-4ab1-84fa-80fb1c7dad4d
+
+		annotation CatalogoID = M32
+
+	/// Marca a unidade que ainda não tem o ano anterior completo como Unidade nova
+	measure 'Situação da Unidade' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( d_unidade[ID Unidade] )
+			            && NOT ISBLANK ( [Faturamento Faturado] )
+			            && SELECTEDVALUE ( d_unidade[Data de Inauguração] ) > InicioAnterior,
+			        "Unidade nova"
+			    )
+		displayFolder: Crescimento
+		lineageTag: 10369541-6417-483f-a21a-4a5252968614
+
+		annotation CatalogoID = M33
+
+	/// Quanto cresceu a empresa inteira, incluindo as unidades novas
+	measure '% Crescimento Total Faturamento Faturado' =
+			VAR InicioAnterior = EDATE ( MIN ( 'Calendário'[Data] ), -12 )
+			VAR InicioBase = MINX ( ALL ( 'Calendário'[Data] ), 'Calendário'[Data] )
+			VAR Ultima = [Última Data com Dados]
+			VAR Datas =
+			    FILTER ( VALUES ( 'Calendário'[Data] ), 'Calendário'[Data] <= Ultima )
+			VAR Atual = [Faturamento Faturado]
+			VAR Anterior =
+			    CALCULATE ( [Faturamento Faturado], DATEADD ( Datas, -1, YEAR ) )
+			RETURN
+			    IF (
+			        InicioAnterior >= InicioBase && NOT ISBLANK ( Atual ),
+			        DIVIDE ( Atual - Anterior, Anterior )
+			    )
+		formatString: 0.0%
+		displayFolder: Crescimento
+		lineageTag: 17069f97-9e13-4632-b314-9129d49f761e
+
+		annotation CatalogoID = M34
+
+	column Medidas
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Medidas]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Medidas", BLANK () )
+

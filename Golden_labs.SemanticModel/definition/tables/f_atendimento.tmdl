@@ -111,6 +111,87 @@ table f_atendimento
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// A idade do paciente no dia em que foi atendido
+	column 'Idade no Atendimento' =
+			VAR Nasc = RELATED ( d_paciente[Data de Nascimento] )
+			VAR Atend = f_atendimento[Data Atendimento]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Nasc ),
+			        YEAR ( Atend ) - YEAR ( Nasc )
+			            - IF (
+			                MONTH ( Atend ) * 100 + DAY ( Atend )
+			                    < MONTH ( Nasc ) * 100 + DAY ( Nasc ),
+			                1,
+			                0
+			            )
+			    )
+		dataType: int64
+		isHidden
+		formatString: #,0
+		displayFolder: Pacientes
+		lineageTag: 198445f9-d0cc-4a9e-987c-5516a0f8f48b
+		summarizeBy: none
+
+		annotation CatalogoID = C01
+
+	/// Faixa de idade na data do atendimento: 0-17, 18-39, 40-59 e 60+
+	column 'Faixa Etária' =
+			VAR Idade = f_atendimento[Idade no Atendimento]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Idade ), BLANK (),
+			        Idade <= 17, "0-17",
+			        Idade <= 39, "18-39",
+			        Idade <= 59, "40-59",
+			        "60+"
+			    )
+		dataType: string
+		displayFolder: Pacientes
+		lineageTag: 2e90d3a5-e074-4af4-a452-2f8cf1b805cb
+		summarizeBy: none
+
+		annotation CatalogoID = C02
+
+	/// Quantos dias úteis o laudo levou para sair, contados da data do atendimento
+	column 'Dias Úteis até a Liberação' =
+			VAR Atend = f_atendimento[Data Atendimento]
+			VAR Lib = f_atendimento[Data Liberação]
+			VAR TemLaudo =
+			    RELATED ( d_procedimento[Setor] ) <> "Atendimento"
+			        && f_atendimento[Qtde Item] > 0
+			        && NOT ISBLANK ( Lib )
+			RETURN
+			    IF (
+			        TemLaudo,
+			        LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], Lib )
+			            - LOOKUPVALUE ( 'Calendário'[Índice Dia Útil], 'Calendário'[Data], Atend )
+			    )
+		dataType: int64
+		formatString: #,0
+		displayFolder: Laudos
+		lineageTag: 23c983fd-6655-4c0d-883a-b37eff9e1d5f
+		summarizeBy: none
+
+		annotation CatalogoID = C03
+
+	/// Diz se o laudo saiu dentro do prazo do exame: Sim ou Não
+	column 'Laudo no Prazo' =
+			VAR Dias = f_atendimento[Dias Úteis até a Liberação]
+			RETURN
+			    IF (
+			        ISBLANK ( Dias ),
+			        BLANK (),
+			        IF ( Dias <= RELATED ( d_procedimento[Prazo (dias úteis)] ), "Sim", "Não" )
+			    )
+		dataType: string
+		displayFolder: Laudos
+		lineageTag: 8ad28f84-fc3d-4fa8-b6ed-ebc81351fef2
+		summarizeBy: none
+
+		annotation CatalogoID = C04
+
 	partition f_atendimento = m
 		mode: import
 		source =
