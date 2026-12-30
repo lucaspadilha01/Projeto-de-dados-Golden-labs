@@ -1,8 +1,8 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `1659341`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `33d8044`. Não edite à mão: gere de novo.
 
-**Situação:** as páginas Visão Geral, Financeiro e Unidades e Metas estão montadas. Faltam Pacientes e Laudos.
+**Situação:** as páginas Visão Geral, Financeiro, Unidades e Metas e Pacientes estão montadas. Falta Laudos.
 
 O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e não de cada visual.
 
@@ -82,21 +82,35 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 **Falta:** nada do que o catálogo prevê para esta página.
 
-## Páginas previstas que faltam
-
-Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
-
 ### Pacientes
 
 **Para quem:** Diretoria e marketing
 
-| Falta | Pergunta que responde |
-|---|---|
-| Idade no Atendimento (C01) | Que idade o paciente tinha na visita? |
-| Faixa Etária (C02) | Qual o perfil de idade dos pacientes? Como evolui o 60+? |
-| Pacientes Atendidos (M05) | Quantas pessoas diferentes foram atendidas? |
-| Pacientes Cadastrados (M06) | Qual o tamanho da nossa base? |
-| Pacientes Novos (M07) | Quantos pacientes novos conquistamos? |
+**Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
+
+| Visual | Título ou rótulo | O que mostra |
+|---|---|---|
+| Caixa de texto | Quem atendemos e de onde vêm os novos? | Título e avisos de leitura |
+| Cartão | Última Data com Dados | Até que dia vão os dados |
+| Cartão com 3 indicadores | Pacientes Cadastrados, Pacientes Atendidos, Pacientes Novos | Atendidos e Novos trazem as variações contra o mês e o ano anteriores |
+| Linha | Pacientes Atendidos e Novos por mês | Uma linha para cada medida |
+| Linha | Pacientes Cadastrados por mês (acumulado) | O tamanho da base no fim de cada mês |
+| Coluna | Pacientes Atendidos por faixa etária | Pela idade na data do atendimento |
+| Linha | Pacientes Atendidos por mês e faixa etária | Uma linha por faixa |
+| Matriz | Pacientes Atendidos e Novos por cidade e bairro | Cidade e, dentro dela, bairro, com barras |
+
+**Como a página se comporta:**
+
+- Pacientes Cadastrados é a base acumulada até o fim do período e não responde a unidade nem a convênio.
+- Grupos com menos de 10 pacientes ficam vazios.
+- Não some os meses nem as faixas: a mesma pessoa pode ser atendida em vários meses e mudar de faixa no ano.
+- A ata pede um mapa por cidade e bairro. A página usa barras, por decisão do projeto em 30/12/2026. Falta a confirmação da diretoria.
+
+**Falta:** nada do que o catálogo prevê para esta página.
+
+## Páginas previstas que faltam
+
+Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
 
 ### Laudos
 
