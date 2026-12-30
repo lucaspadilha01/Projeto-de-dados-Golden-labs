@@ -1,12 +1,12 @@
 # Documentação do painel Golden Labs
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `3cac491`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `1659341`. Não edite à mão: gere de novo.
 
 ## O projeto
 
 O Golden Labs é um laboratório de análises clínicas (fictício) do Rio de Janeiro, com 9 unidades e coleta domiciliar. Este projeto é o painel de gestão único em Power BI, pedido por Henrique Vasconcelos (CEO) e Patrícia Lemos (CFO) para que a diretoria pare de discutir qual planilha está certa. As regras de negócio completas estão no [CLAUDE.md](../CLAUDE.md).
 
-**Situação em 30/12/2026:** o modelo e as medidas estão prontos. As páginas Visão Geral e Financeiro estão montadas. Faltam as outras três.
+**Situação em 30/12/2026:** o modelo e as medidas estão prontos. As páginas Visão Geral, Financeiro e Unidades e Metas estão montadas. Faltam Pacientes e Laudos.
 
 ## Os números de confiança
 
@@ -26,7 +26,7 @@ O Golden Labs é um laboratório de análises clínicas (fictício) do Rio de Ja
 
 - **Medidas pendentes no catálogo:** nenhuma.
 - **Laudos:** falta o registro da amostra do % Laudos no Prazo conferida à mão, que é critério de aceite.
-- **Páginas:** faltam Unidades e Metas, Pacientes e Laudos.
+- **Páginas:** faltam Pacientes e Laudos.
 - **Grupos com menos de 10 pacientes:** só as medidas de pacientes ficam vazias. Falta confirmar com a CFO se as outras também devem ficar.
 - **Ata desatualizada:** ela ainda lista como em aberto quatro dúvidas que o catálogo registra como decididas em 28/12/2026: sábado na meta, % da meta na Visão Geral, início da contagem do laudo e grupos com menos de 10 pacientes.
 - **Coleta Domiciliar:** a ata pergunta quem responde pela meta dela. Continua em aberto.

@@ -1,8 +1,8 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `3cac491`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `1659341`. Não edite à mão: gere de novo.
 
-**Situação:** as páginas Visão Geral e Financeiro estão montadas. Faltam as outras três páginas aprovadas.
+**Situação:** as páginas Visão Geral, Financeiro e Unidades e Metas estão montadas. Faltam Pacientes e Laudos.
 
 O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e não de cada visual.
 
@@ -58,36 +58,33 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 **Falta:** nada do que o catálogo prevê para esta página.
 
+### Unidades e Metas
+
+**Para quem:** Diretoria. Os gerentes entram na segunda entrega
+
+**Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
+
+| Visual | Título ou rótulo | O que mostra |
+|---|---|---|
+| Caixa de texto | Quais unidades batem a meta e quais crescem? | Título e avisos de leitura |
+| Cartão | Última Data com Dados | Até que dia vão os dados |
+| Cartão com 6 indicadores | % Meta Faturamento Faturado, % Meta Atendimentos, % Cresc. Mesmas Unidades (Faturado, Atend. e Exames), % Crescimento Total: Faturado | Os % da meta trazem o realizado e a meta do período. Os de mesmas unidades trazem o valor atual e o do ano anterior |
+| Coluna | % da meta de Faturamento Faturado por unidade | Da maior para a menor. Ao passar o mouse: realizado, meta do período e meta cheia |
+| Coluna | % da meta de Atendimentos por unidade | Da maior para a menor. Ao passar o mouse: realizado, meta do período e meta cheia |
+| Tabela | Realizado, meta e crescimento mesmas unidades por unidade | Situação, Faturado, Atendimentos, Exames, metas do período, % da meta e % de crescimento |
+
+**Como a página se comporta:**
+
+- As metas ficam vazias com filtro de convênio.
+- A meta do período é a cheia nos meses fechados e a proporcional aos dias úteis no mês aberto.
+- A unidade nova aparece com a situação "Unidade nova" e sem % de crescimento.
+- O crescimento fica vazio quando o período inclui 2025, porque não há dados de 2024.
+
+**Falta:** nada do que o catálogo prevê para esta página.
+
 ## Páginas previstas que faltam
 
 Todas devem ter filtros de período, unidade e convênio, e a medida Última Data com Dados no cabeçalho. O público vem do `CLAUDE.md`, e as medidas, do catálogo.
-
-### Unidades e Metas
-
-**Para quem:** Diretoria e gerentes
-
-| Falta | Pergunta que responde |
-|---|---|
-| Atendimentos (M01) | Quantas visitas o laboratório recebeu? |
-| Exames Realizados (M02) | Quantos exames foram feitos? |
-| Faturamento Faturado (M03) | Quanto o laboratório faturou? |
-| Meta Faturamento (M08) | Qual é a meta do mês? |
-| Meta Atendimentos (M09) | Qual é a meta do mês? |
-| Meta Faturamento Proporcional (M15) | Quanto da meta já deveria ter sido atingido até hoje? |
-| Meta Atendimentos Proporcional (M16) | Quanto da meta já deveria ter sido atingido até hoje? |
-| % Meta Faturamento (M17) | Quem está batendo a meta? |
-| % Meta Atendimentos (M18) | Quem está batendo a meta? |
-| Faturamento Faturado Mesmas Unidades (M24) | Quanto faturaram as unidades que já existiam no ano passado? |
-| Faturamento Faturado Mesmas Unidades Ano Anterior (M25) | Quanto faturaram as mesmas unidades um ano antes? |
-| % Crescimento Mesmas Unidades Faturamento Faturado (M26) | Quanto as unidades antigas cresceram? |
-| Atendimentos Mesmas Unidades (M27) | Quantas visitas receberam as unidades que já existiam no ano passado? |
-| Atendimentos Mesmas Unidades Ano Anterior (M28) | Quantas visitas receberam as mesmas unidades um ano antes? |
-| % Crescimento Mesmas Unidades Atendimentos (M29) | Quanto do crescimento é volume, e não preço? |
-| Exames Realizados Mesmas Unidades (M30) | Quantos exames fizeram as unidades que já existiam no ano passado? |
-| Exames Realizados Mesmas Unidades Ano Anterior (M31) | Quantos exames fizeram as mesmas unidades um ano antes? |
-| % Crescimento Mesmas Unidades Exames Realizados (M32) | Quanto do crescimento é volume, e não preço? |
-| Situação da Unidade (M33) | Quais unidades ainda não dá para comparar? |
-| % Crescimento Total Faturamento Faturado (M34) | Quanto a empresa cresceu no total? |
 
 ### Pacientes
 
