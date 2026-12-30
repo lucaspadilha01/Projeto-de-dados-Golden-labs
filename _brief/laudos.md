@@ -1,0 +1,25 @@
+# Plano da página Laudos
+
+Aprovado em 30/12/2026.
+
+- **Público:** Diretoria e operação.
+- **Pergunta:** Os laudos saem no prazo? Onde atrasam?
+- **Medidas:** só as do catálogo (M10, M11, M12, M13 e M19 (com C03 e C04)).
+- **Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
+
+## Decisões e avisos
+- Liberados contam pela data de liberação. Pendentes contam pela data do atendimento.
+- Pendente não é atrasado: o painel não diz se o prazo dele já venceu.
+- Taxas e exames cancelados não têm laudo e ficam fora.
+- Setores com poucos laudos variam muito de um mês para o outro.
+
+## Layout (1920 x 1080, margem 32, espaço 24)
+
+O cabeçalho é igual ao da Visão Geral.
+
+| Faixa | Posição (x, y, largura, altura) |
+|---|---|
+| Indicadores e Pendentes | 32 e 1436, 168, 1380 e 452, 160 |
+| Prazo por mês | 32, 352, 916, 336 |
+| Interno x Apoio, Pendentes por mês | 32 e 502, 712, 446, 336 |
+| Setores | 972, 352, 916, 696 |
