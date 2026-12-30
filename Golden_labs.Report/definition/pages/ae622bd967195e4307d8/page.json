@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "ae622bd967195e4307d8",
+  "displayName": "Unidades e Metas",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ef187c46c02c04371796",
+  "position": {
+    "x": 32,
+    "y": 642,
+    "z": 9000,
+    "height": 406,
+    "width": 1856,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_unidade"
+                    }
+                  },
+                  "Property": "Unidade"
+                }
+              },
+              "queryRef": "d_unidade.Unidade",
+              "nativeQueryRef": "Unidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Situação da Unidade"
+                }
+              },
+              "queryRef": "_Medidas.Situação da Unidade",
+              "nativeQueryRef": "Situação da Unidade",
+              "displayName": "Situação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Faturamento Faturado"
+                }
+              },
+              "queryRef": "_Medidas.Faturamento Faturado",
+              "nativeQueryRef": "Faturamento Faturado",
+              "displayName": "Faturado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Meta Faturamento Proporcional"
+                }
+              },
+              "queryRef": "_Medidas.Meta Faturamento Proporcional",
+              "nativeQueryRef": "Meta Faturamento Proporcional",
+              "displayName": "Meta Faturado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Meta Faturamento"
+                }
+              },
+              "queryRef": "_Medidas.% Meta Faturamento",
+              "nativeQueryRef": "% Meta Faturamento",
+              "displayName": "% Meta Faturado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Crescimento Mesmas Unidades Faturamento Faturado"
+                }
+              },
+              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
+              "nativeQueryRef": "% Crescimento Mesmas Unidades Faturamento Faturado",
+              "displayName": "% Cresc. Faturado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Atendimentos"
+                }
+              },
+              "queryRef": "_Medidas.Atendimentos",
+              "nativeQueryRef": "Atendimentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Meta Atendimentos Proporcional"
+                }
+              },
+              "queryRef": "_Medidas.Meta Atendimentos Proporcional",
+              "nativeQueryRef": "Meta Atendimentos Proporcional",
+              "displayName": "Meta Atend."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Meta Atendimentos"
+                }
+              },
+              "queryRef": "_Medidas.% Meta Atendimentos",
+              "nativeQueryRef": "% Meta Atendimentos",
+              "displayName": "% Meta Atend."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Crescimento Mesmas Unidades Atendimentos"
+                }
+              },
+              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
+              "nativeQueryRef": "% Crescimento Mesmas Unidades Atendimentos",
+              "displayName": "% Cresc. Atend."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Exames Realizados"
+                }
+              },
+              "queryRef": "_Medidas.Exames Realizados",
+              "nativeQueryRef": "Exames Realizados",
+              "displayName": "Exames"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Crescimento Mesmas Unidades Exames Realizados"
+                }
+              },
+              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
+              "nativeQueryRef": "% Crescimento Mesmas Unidades Exames Realizados",
+              "displayName": "% Cresc. Exames"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Faturamento Faturado"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Realizado, meta e crescimento mesmas unidades por unidade'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela por unidade com faturamento faturado, atendimentos, exames, metas, percentual da meta e crescimento mesmas unidades'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
