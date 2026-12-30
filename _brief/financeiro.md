@@ -26,3 +26,13 @@ Aprovado em 30/12/2026.
 - Recebido é previsão pelo contrato: não considera glosa nem atraso.
 - De janeiro a abril de 2025 o Recebido pode estar incompleto, porque não há atendimentos de 2024.
 - A restrição à diretoria depende do acesso na publicação: a página em si não bloqueia ninguém.
+
+## Revisão de 30/12/2026 (skill visuais-power-bi)
+
+Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-skill`.
+
+- **Título:** a pergunta deu lugar à conclusão, numa medida que muda com os filtros.
+- **Cor:** cinza como base e laranja só no item citado no título.
+- **Medidas novas:** aprovadas no catálogo, de M49 a M81.
+- **Tabela de convênios:** barras no Faturado.
+- **Cartões:** entrou o crescimento de mesmas unidades ao lado do total.

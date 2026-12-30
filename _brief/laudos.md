@@ -24,3 +24,14 @@ O cabeçalho é igual ao da Visão Geral.
 | Prazo por mês | 32, 352, 916, 336 |
 | Interno x Apoio, Pendentes por mês | 32 e 502, 712, 446, 336 |
 | Setores | 972, 352, 916, 696 |
+
+## Revisão de 30/12/2026 (skill visuais-power-bi)
+
+Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-skill`.
+
+- **Título:** a pergunta deu lugar à conclusão, numa medida que muda com os filtros.
+- **Cor:** cinza como base e laranja só no item citado no título.
+- **Medidas novas:** aprovadas no catálogo, de M49 a M81.
+- **Interno e Apoio** foram para o cartão; saiu o gráfico de colunas.
+- **Setores:** a tabela virou dois rankings, % no prazo e pendentes. Os liberados aparecem ao passar o mouse.
+- **Layout:** cartões 32, 168, 1856, 200; linhas e pendentes por mês 32, 392 e 732, 916, 316; setores 972 e 1442, 392, 446, 656.

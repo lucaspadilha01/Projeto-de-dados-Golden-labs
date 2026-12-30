@@ -3,9 +3,9 @@
   "name": "d6f1bd64b9f63f7b3597",
   "position": {
     "x": 972,
-    "y": 368,
+    "y": 392,
     "z": 8000,
-    "height": 250,
+    "height": 316,
     "width": 916,
     "tabOrder": 8000
   },
@@ -42,29 +42,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Meta Atendimentos"
+                  "Property": "% Crescimento Mesmas Unidades Faturamento Faturado"
                 }
               },
-              "queryRef": "_Medidas.% Meta Atendimentos",
-              "nativeQueryRef": "% Meta Atendimentos"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Atendimentos"
-                }
-              },
-              "queryRef": "_Medidas.Atendimentos",
-              "nativeQueryRef": "Atendimentos"
+              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
+              "nativeQueryRef": "% Crescimento Mesmas Unidades Faturamento Faturado",
+              "displayName": "Faturamento Faturado"
             },
             {
               "field": {
@@ -74,25 +57,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Meta Atendimentos Proporcional"
+                  "Property": "% Crescimento Mesmas Unidades Atendimentos"
                 }
               },
-              "queryRef": "_Medidas.Meta Atendimentos Proporcional",
-              "nativeQueryRef": "Meta Atendimentos Proporcional"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Meta Atendimentos"
-                }
-              },
-              "queryRef": "_Medidas.Meta Atendimentos",
-              "nativeQueryRef": "Meta Atendimentos"
+              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
+              "nativeQueryRef": "% Crescimento Mesmas Unidades Atendimentos",
+              "displayName": "Atendimentos"
             }
           ]
         }
@@ -107,7 +77,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "% Meta Atendimentos"
+                "Property": "% Crescimento Mesmas Unidades Faturamento Faturado"
               }
             },
             "direction": "Descending"
@@ -115,21 +85,8 @@
         ]
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'% da meta de Atendimentos por unidade'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
+    "objects": {
+      "valueAxis": [
         {
           "properties": {
             "show": {
@@ -142,13 +99,179 @@
           }
         }
       ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "15L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A7692'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BFC5CD'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Crescimento Mesmas Unidades Atendimentos"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Crescimento por Unidade"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contra o mesmo período do ano anterior. A diferença entre as colunas é preço e mix. Unidade nova fica fora.'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% da meta de Atendimentos por unidade, da maior para a menor'"
+                  "Value": "'Crescimento de Faturamento Faturado e de Atendimentos por unidade, nas mesmas unidades'"
                 }
               }
             }

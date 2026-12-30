@@ -4,10 +4,10 @@
   "position": {
     "x": 1436,
     "y": 168,
-    "z": 7000,
+    "z": 9000,
     "height": 200,
     "width": 452,
-    "tabOrder": 7000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -102,7 +102,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento recebido previsto depois da última data com dados. Ignora os filtros de ano e mês'"
+                  "Value": "'Faturamento Recebido Previsto depois da última data com dados. Ignora os filtros de ano e mês'"
                 }
               }
             }

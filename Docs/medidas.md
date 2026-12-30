@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -11,11 +11,12 @@ O modelo não soma colunas sozinho: use sempre as medidas.
 | Volume | Atendimentos, Exames Realizados |
 | Faturamento | Faturamento Faturado, Faturamento Recebido, Ticket Médio, Taxas no Faturamento Faturado, % Taxas no Faturamento Faturado, % SUS no Faturamento Faturado, Faturamento Recebido Previsto |
 | Pacientes | Pacientes Atendidos, Pacientes Cadastrados, Pacientes Novos |
-| Metas | Meta Faturamento, Meta Atendimentos, Meta Faturamento Proporcional, Meta Atendimentos Proporcional, % Meta Faturamento, % Meta Atendimentos |
-| Laudos | Laudos Liberados, Laudos Liberados no Prazo, Laudos Pendentes, % Laudos no Prazo |
+| Metas | Meta Faturamento, Meta Atendimentos, Meta Faturamento Proporcional, Meta Atendimentos Proporcional, % Meta Faturamento, % Meta Atendimentos, Falta para a Meta Faturamento |
+| Laudos | Laudos Liberados, Laudos Liberados no Prazo, Laudos Pendentes, % Laudos no Prazo, % Laudos no Prazo Interno, % Laudos no Prazo Apoio |
 | Crescimento | Faturamento Faturado Mesmas Unidades, Faturamento Faturado Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Faturamento Faturado, Atendimentos Mesmas Unidades, Atendimentos Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Atendimentos, Exames Realizados Mesmas Unidades, Exames Realizados Mesmas Unidades Ano Anterior, % Crescimento Mesmas Unidades Exames Realizados, Situação da Unidade, % Crescimento Total Faturamento Faturado |
 | Auxiliar | Última Data com Dados |
-| Comparação | % vs Mês Anterior Faturamento Faturado, % vs Mês Anterior Atendimentos, % vs Mês Anterior Ticket Médio, % vs Mês Anterior Pacientes Atendidos, % vs Mês Anterior Pacientes Novos, % vs Mês Anterior % Meta Faturamento, % vs Mês Anterior % Meta Atendimentos, % vs Ano Anterior (total) Faturamento Faturado, % vs Ano Anterior (total) Atendimentos, % vs Ano Anterior (total) Ticket Médio, % vs Ano Anterior (total) Pacientes Atendidos, % vs Ano Anterior (total) Pacientes Novos, % vs Ano Anterior (total) % Meta Faturamento, % vs Ano Anterior (total) % Meta Atendimentos |
+| Comparação | % vs Mês Anterior Faturamento Faturado, % vs Mês Anterior Atendimentos, % vs Mês Anterior Ticket Médio, % vs Mês Anterior Pacientes Atendidos, % vs Mês Anterior Pacientes Novos, % vs Mês Anterior % Meta Faturamento, % vs Mês Anterior % Meta Atendimentos, % vs Ano Anterior (total) Faturamento Faturado, % vs Ano Anterior (total) Atendimentos, % vs Ano Anterior (total) Ticket Médio, % vs Ano Anterior (total) Pacientes Atendidos, % vs Ano Anterior (total) Pacientes Novos, % vs Ano Anterior (total) % Meta Faturamento, % vs Ano Anterior (total) % Meta Atendimentos, Ano Anterior (total) Faturamento Faturado, Ano Anterior (total) Atendimentos, Meta Faturamento Proporcional no Gráfico, Ano Anterior (total) Faturamento Faturado no Gráfico, Meta Atendimentos Proporcional no Gráfico, Ano Anterior (total) Atendimentos no Gráfico |
+| Títulos e Cores | Título Visão Geral, Título Falta para a Meta, Cor Falta para a Meta, Título Faturamento Faturado por Mês, Título Atendimentos por Mês, Aviso Mês Aberto, Título Financeiro, Título Faturado x Recebido, Título Recebido Previsto, Título Convênios, Título Unidades e Metas, Título Crescimento por Unidade, Título Pacientes, Título Pacientes por Mês, Título Faixa Etária, Cor Faixa Etária, Título Bairros, Título Laudos, Título Laudos por Mês, Título Setores, Cor Setor no Prazo, Título Pendentes por Mês, Título Pendentes por Setor, Cor Setor Pendentes |
 | Comparação de Período | Mês Anterior, % vs Mês Anterior, Ano Anterior, % vs Ano Anterior (total) |
 
 ## Volume
@@ -351,6 +352,19 @@ DIVIDE ( [Faturamento Faturado], [Meta Faturamento Proporcional] )
 DIVIDE ( [Atendimentos], [Meta Atendimentos Proporcional] )
 ```
 
+#### Falta para a Meta Faturamento (M49)
+
+**O que é:** Quanto falta, em reais, para o Faturamento Faturado chegar à meta do período. Negativo: passou da meta<br>
+**Pergunta que responde:** Onde falta mais dinheiro para a meta?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral; Unidades e Metas · **Formato:** `\R$ #,0.00`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+VAR Meta = [Meta Faturamento Proporcional]
+RETURN
+    IF ( NOT ISBLANK ( Meta ), Meta - [Faturamento Faturado] )
+```
+
 ## Laudos
 
 #### Laudos Liberados (M10)
@@ -415,6 +429,34 @@ CALCULATE (
 
 ```dax
 DIVIDE ( [Laudos Liberados no Prazo], [Laudos Liberados] )
+```
+
+#### % Laudos no Prazo Interno (M67)
+
+**O que é:** Percentual no prazo dos exames feitos no próprio laboratório<br>
+**Pergunta que responde:** O nosso laboratório cumpre o prazo?<br>
+**Dono:** CEO e CFO · **Página:** Laudos · **Formato:** `0.0%`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+CALCULATE (
+    [% Laudos no Prazo],
+    KEEPFILTERS ( d_procedimento[Realização] = "Interno" )
+)
+```
+
+#### % Laudos no Prazo Apoio (M68)
+
+**O que é:** Percentual no prazo dos exames feitos pelo laboratório de apoio<br>
+**Pergunta que responde:** O parceiro cumpre o prazo?<br>
+**Dono:** CEO e CFO · **Página:** Laudos · **Formato:** `0.0%`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+CALCULATE (
+    [% Laudos no Prazo],
+    KEEPFILTERS ( d_procedimento[Realização] = "Apoio" )
+)
 ```
 
 ## Crescimento
@@ -897,6 +939,671 @@ RETURN
             'Comparação de Período'[Comparação] = "% vs Ano Anterior (total)"
         )
     )
+```
+
+#### Ano Anterior (total) Faturamento Faturado (M76)
+
+**O que é:** Faturamento Faturado no mesmo período do ano anterior, com a empresa inteira, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Quanto foi no mesmo período do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `\R$ #,0.00`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+CALCULATE (
+    [Faturamento Faturado],
+    'Comparação de Período'[Comparação] = "Ano Anterior"
+)
+```
+
+#### Ano Anterior (total) Atendimentos (M77)
+
+**O que é:** Atendimentos no mesmo período do ano anterior, com a empresa inteira, até o mesmo dia se o mês estiver aberto<br>
+**Pergunta que responde:** Quanto foi no mesmo período do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `#,0`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+CALCULATE (
+    [Atendimentos],
+    'Comparação de Período'[Comparação] = "Ano Anterior"
+)
+```
+
+#### Meta Faturamento Proporcional no Gráfico (M78)
+
+**O que é:** Meta Faturamento Proporcional, só quando a comparação escolhida é Meta ou Ambos<br>
+**Pergunta que responde:** Estamos acima da meta e do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `\R$ #,0.00`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Meta", "Ambos" }, [Meta Faturamento Proporcional] )
+```
+
+#### Ano Anterior (total) Faturamento Faturado no Gráfico (M79)
+
+**O que é:** Faturamento Faturado do ano anterior, só quando a comparação escolhida é Ano anterior ou Ambos<br>
+**Pergunta que responde:** Estamos acima da meta e do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `\R$ #,0.00`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Ano anterior", "Ambos" }, [Ano Anterior (total) Faturamento Faturado] )
+```
+
+#### Meta Atendimentos Proporcional no Gráfico (M80)
+
+**O que é:** Meta Atendimentos Proporcional, só quando a comparação escolhida é Meta ou Ambos<br>
+**Pergunta que responde:** Estamos acima da meta e do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `#,0`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Meta", "Ambos" }, [Meta Atendimentos Proporcional] )
+```
+
+#### Ano Anterior (total) Atendimentos no Gráfico (M81)
+
+**O que é:** Atendimentos do ano anterior, só quando a comparação escolhida é Ano anterior ou Ambos<br>
+**Pergunta que responde:** Estamos acima da meta e do ano passado?<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `#,0`<br>
+**Exceções:** As mesmas das medidas usadas
+
+```dax
+IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Ano anterior", "Ambos" }, [Ano Anterior (total) Atendimentos] )
+```
+
+## Títulos e Cores
+
+Textos e cores que mudam com os filtros. Não são números de negócio.
+
+#### Título Visão Geral (M50)
+
+**O que é:** Título da Visão Geral: % da meta e quantas unidades ficaram abaixo<br>
+**Pergunta que responde:** Estamos no ritmo da meta?<br>
+**Dono:** BI · **Página:** Visão Geral · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR P = [% Meta Faturamento]
+VAR Unidades =
+    FILTER ( VALUES ( d_unidade[Unidade] ), NOT ISBLANK ( [% Meta Faturamento] ) )
+VAR Total = COUNTROWS ( Unidades )
+VAR Abaixo = COUNTROWS ( FILTER ( Unidades, [% Meta Faturamento] < 1 ) ) + 0
+RETURN
+    IF (
+        ISBLANK ( P ),
+        "Sem meta para este filtro",
+        "Faturamento Faturado está em " & FORMAT ( P, "0.0%" ) & " da meta; "
+            & SWITCH (
+                TRUE (),
+                Total = 1 && Abaixo = 0, "a unidade bateu a meta",
+                Total = 1, "a unidade está abaixo",
+                Abaixo = 0, "nenhuma unidade abaixo",
+                Abaixo = Total, "nenhuma das " & Total & " unidades bateu a meta",
+                Abaixo & " de " & Total & " unidades abaixo"
+            )
+    )
+```
+
+#### Título Falta para a Meta (M51)
+
+**O que é:** Título do gráfico: a unidade onde falta mais dinheiro para a meta<br>
+**Pergunta que responde:** Onde falta mais dinheiro para a meta?<br>
+**Dono:** BI · **Página:** Visão Geral; Unidades e Metas · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Unidades =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( d_unidade[Unidade] ), "@Falta", [Falta para a Meta Faturamento] ),
+        NOT ISBLANK ( [@Falta] )
+    )
+VAR Valor = MAXX ( Unidades, [@Falta] )
+VAR Nome = MAXX ( FILTER ( Unidades, [@Falta] = Valor ), d_unidade[Unidade] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Valor ), "Sem meta para este filtro",
+        Valor <= 0, "Meta de Faturamento Faturado batida em todas as unidades",
+        COUNTROWS ( Unidades ) = 1, Nome & ": faltam R$ " & FORMAT ( Valor, "#,0" ) & " para a meta",
+        Nome & " é onde mais falta para a meta: R$ " & FORMAT ( Valor, "#,0" )
+    )
+```
+
+#### Cor Falta para a Meta (M52)
+
+**O que é:** Laranja na unidade com a maior falta; cinza nas demais<br>
+**Pergunta que responde:** Onde falta mais dinheiro para a meta?<br>
+**Dono:** BI · **Página:** Visão Geral; Unidades e Metas · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Valor = [Falta para a Meta Faturamento]
+VAR Extremo = MAXX ( ALLSELECTED ( d_unidade[Unidade] ), [Falta para a Meta Faturamento] )
+RETURN
+    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo && Valor > 0, "#E07A2E", "#BFC5CD" )
+```
+
+#### Título Faturamento Faturado por Mês (M53)
+
+**O que é:** Título do gráfico: em quantos meses o Faturamento Faturado ficou abaixo da meta e acima do ano anterior, conforme a comparação escolhida<br>
+**Pergunta que responde:** Em quantos meses ficamos abaixo da meta?<br>
+**Dono:** BI · **Página:** Visão Geral · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Escolha = SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" )
+VAR Meses = VALUES ( 'Calendário'[Início do Mês] )
+VAR MesesMeta = FILTER ( Meses, NOT ISBLANK ( [% Meta Faturamento] ) )
+VAR TotalMeta = COUNTROWS ( MesesMeta )
+VAR Abaixo = COUNTROWS ( FILTER ( MesesMeta, [% Meta Faturamento] < 1 ) ) + 0
+VAR MesesAno =
+    FILTER ( Meses, NOT ISBLANK ( [Ano Anterior (total) Faturamento Faturado] ) && NOT ISBLANK ( [Faturamento Faturado] ) )
+VAR TotalAno = COUNTROWS ( MesesAno )
+VAR Acima = COUNTROWS ( FILTER ( MesesAno, [Faturamento Faturado] > [Ano Anterior (total) Faturamento Faturado] ) ) + 0
+VAR TextoMeta =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( TotalMeta ), "sem meta para este filtro",
+        TotalMeta = 1, IF ( Abaixo = 1, "abaixo da meta no mês", "na meta ou acima dela no mês" ),
+        Abaixo = 0, "na meta ou acima dela em todos os " & TotalMeta & " meses",
+        Abaixo = TotalMeta, "abaixo da meta em todos os " & TotalMeta & " meses",
+        "abaixo da meta em " & Abaixo & " de " & TotalMeta & " meses"
+    )
+VAR TextoAno =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( TotalAno ), "sem ano anterior para comparar",
+        TotalAno = 1, IF ( Acima = 1, "acima do", "abaixo do" ) & " ano anterior (total) no mês",
+        Acima = TotalAno, "acima do ano anterior (total) em todos os " & TotalAno & " meses",
+        "acima do ano anterior (total) em " & Acima & " de " & TotalAno & " meses"
+    )
+RETURN
+    "Faturamento Faturado "
+        & SWITCH (
+            Escolha,
+            "Meta", TextoMeta,
+            "Ano anterior", TextoAno,
+            TextoMeta & " e " & TextoAno
+        )
+```
+
+#### Título Atendimentos por Mês (M54)
+
+**O que é:** Título do gráfico: em quantos meses os Atendimentos ficaram abaixo da meta e acima do ano anterior, conforme a comparação escolhida<br>
+**Pergunta que responde:** Em quantos meses ficamos abaixo da meta?<br>
+**Dono:** BI · **Página:** Visão Geral · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Escolha = SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" )
+VAR Meses = VALUES ( 'Calendário'[Início do Mês] )
+VAR MesesMeta = FILTER ( Meses, NOT ISBLANK ( [% Meta Atendimentos] ) )
+VAR TotalMeta = COUNTROWS ( MesesMeta )
+VAR Abaixo = COUNTROWS ( FILTER ( MesesMeta, [% Meta Atendimentos] < 1 ) ) + 0
+VAR MesesAno =
+    FILTER ( Meses, NOT ISBLANK ( [Ano Anterior (total) Atendimentos] ) && NOT ISBLANK ( [Atendimentos] ) )
+VAR TotalAno = COUNTROWS ( MesesAno )
+VAR Acima = COUNTROWS ( FILTER ( MesesAno, [Atendimentos] > [Ano Anterior (total) Atendimentos] ) ) + 0
+VAR TextoMeta =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( TotalMeta ), "sem meta para este filtro",
+        TotalMeta = 1, IF ( Abaixo = 1, "abaixo da meta no mês", "na meta ou acima dela no mês" ),
+        Abaixo = 0, "na meta ou acima dela em todos os " & TotalMeta & " meses",
+        Abaixo = TotalMeta, "abaixo da meta em todos os " & TotalMeta & " meses",
+        "abaixo da meta em " & Abaixo & " de " & TotalMeta & " meses"
+    )
+VAR TextoAno =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( TotalAno ), "sem ano anterior para comparar",
+        TotalAno = 1, IF ( Acima = 1, "acima do", "abaixo do" ) & " ano anterior (total) no mês",
+        Acima = TotalAno, "acima do ano anterior (total) em todos os " & TotalAno & " meses",
+        "acima do ano anterior (total) em " & Acima & " de " & TotalAno & " meses"
+    )
+RETURN
+    "Atendimentos "
+        & SWITCH (
+            Escolha,
+            "Meta", TextoMeta,
+            "Ano anterior", TextoAno,
+            TextoMeta & " e " & TextoAno
+        )
+```
+
+#### Aviso Mês Aberto (M55)
+
+**O que é:** Avisa até que dia vão os dados quando o período inclui o mês aberto<br>
+**Pergunta que responde:** O último mês está completo?<br>
+**Dono:** BI · **Página:** Visão Geral; Financeiro; Pacientes; Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Ultima = [Última Data com Dados]
+VAR NoPeriodo = Ultima IN VALUES ( 'Calendário'[Data] )
+RETURN
+    IF (
+        NoPeriodo && Ultima < EOMONTH ( Ultima, 0 ),
+        "Mês aberto: " & FORMAT ( Ultima, "mmm/yyyy" ) & " só tem dados até "
+            & FORMAT ( Ultima, "dd/mm" ),
+        "Só meses fechados no período"
+    )
+```
+
+#### Título Financeiro (M56)
+
+**O que é:** Título do Financeiro: crescimento nas mesmas unidades e quanto ainda vai entrar<br>
+**Pergunta que responde:** Quanto faturamos e quanto ainda entra?<br>
+**Dono:** BI · **Página:** Financeiro · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Cresc = [% Crescimento Mesmas Unidades Faturamento Faturado]
+VAR Previsto =
+    CALCULATE ( [Faturamento Recebido Previsto], REMOVEFILTERS ( 'Calendário' ) )
+VAR Parte1 =
+    IF (
+        ISBLANK ( Cresc ),
+        "Faturamento Faturado de R$ " & FORMAT ( [Faturamento Faturado] + 0, "#,0" ),
+        "Faturamento Faturado " & IF ( Cresc >= 0, "cresceu ", "caiu " )
+            & FORMAT ( ABS ( Cresc ), "0.0%" ) & " nas mesmas unidades"
+    )
+RETURN
+    Parte1
+        & IF (
+            ISBLANK ( Previsto ),
+            "; sem Recebido previsto",
+            "; R$ " & FORMAT ( Previsto, "#,0" ) & " ainda vão entrar"
+        )
+```
+
+#### Título Faturado x Recebido (M57)
+
+**O que é:** Título do gráfico: diferença entre Faturamento Recebido e Faturado no período<br>
+**Pergunta que responde:** O que entra acompanha o que faturamos?<br>
+**Dono:** BI · **Página:** Financeiro · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Dif = [Faturamento Recebido] - [Faturamento Faturado]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Faturamento Faturado] ) || ISBLANK ( [Faturamento Recebido] ),
+        "Faturamento Faturado x Recebido por mês",
+        ABS ( Dif ) < 1,
+        "Recebido igual ao Faturado no período",
+        "Recebido ficou R$ " & FORMAT ( ABS ( Dif ), "#,0" )
+            & IF ( Dif >= 0, " acima", " abaixo" ) & " do Faturado no período"
+    )
+```
+
+#### Título Recebido Previsto (M58)
+
+**O que é:** Título do gráfico: parte do previsto que entra até o fim do mês seguinte<br>
+**Pergunta que responde:** Quando o dinheiro entra?<br>
+**Dono:** BI · **Página:** Financeiro · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Ultima = [Última Data com Dados]
+VAR Limite = EOMONTH ( Ultima, 1 )
+VAR Total =
+    CALCULATE ( [Faturamento Recebido Previsto], REMOVEFILTERS ( 'Calendário' ) )
+VAR Perto =
+    CALCULATE (
+        [Faturamento Recebido Previsto],
+        REMOVEFILTERS ( 'Calendário' ),
+        'Calendário'[Data] <= Limite
+    )
+RETURN
+    IF (
+        ISBLANK ( Total ),
+        "Sem Recebido previsto para este filtro",
+        FORMAT ( DIVIDE ( Perto, Total, 0 ), "0%" ) & " do Recebido previsto entra até "
+            & FORMAT ( Limite, "mmm/yyyy" )
+    )
+```
+
+#### Título Convênios (M59)
+
+**O que é:** Título da tabela: o convênio com maior Faturamento Faturado e a parte dele no total<br>
+**Pergunta que responde:** De quem depende o faturamento?<br>
+**Dono:** BI · **Página:** Financeiro · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Lista =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( d_convenio[Convênio] ), "@Fat", [Faturamento Faturado] ),
+        [@Fat] > 0
+    )
+VAR Valor = MAXX ( Lista, [@Fat] )
+VAR Nome = MAXX ( FILTER ( Lista, [@Fat] = Valor ), d_convenio[Convênio] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Valor ), "Sem Faturamento Faturado para este filtro",
+        COUNTROWS ( Lista ) = 1, Nome & ": R$ " & FORMAT ( Valor, "#,0" ) & " de Faturamento Faturado",
+        Nome & " lidera, com " & FORMAT ( DIVIDE ( Valor, [Faturamento Faturado] ), "0.0%" )
+            & " do Faturamento Faturado"
+    )
+```
+
+#### Título Unidades e Metas (M60)
+
+**O que é:** Título de Unidades e Metas: quantas unidades bateram a meta e quanto cresceram as mesmas unidades<br>
+**Pergunta que responde:** Quais unidades batem a meta e quanto crescemos?<br>
+**Dono:** BI · **Página:** Unidades e Metas · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Unidades =
+    FILTER ( VALUES ( d_unidade[Unidade] ), NOT ISBLANK ( [% Meta Faturamento] ) )
+VAR Total = COUNTROWS ( Unidades )
+VAR Bateram = COUNTROWS ( FILTER ( Unidades, [% Meta Faturamento] >= 1 ) ) + 0
+VAR Cresc = [% Crescimento Mesmas Unidades Faturamento Faturado]
+VAR Parte1 =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Total ), "Sem meta para este filtro",
+        Total = 1, "A unidade está em " & FORMAT ( [% Meta Faturamento], "0.0%" ) & " da meta de Faturamento Faturado",
+        Bateram = 0, "Nenhuma das " & Total & " unidades bateu a meta de Faturamento Faturado",
+        Bateram & " de " & Total & IF ( Bateram = 1, " unidades bateu a meta", " unidades bateram a meta" ) & " de Faturamento Faturado"
+    )
+RETURN
+    Parte1
+        & IF (
+            NOT ISBLANK ( Cresc ),
+            "; mesmas unidades " & IF ( Cresc >= 0, "cresceram ", "caíram " )
+                & FORMAT ( ABS ( Cresc ), "0.0%" )
+        )
+```
+
+#### Título Crescimento por Unidade (M61)
+
+**O que é:** Título do gráfico: a unidade que menos cresceu em Faturamento Faturado<br>
+**Pergunta que responde:** Quem cresce menos?<br>
+**Dono:** BI · **Página:** Unidades e Metas · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Unidades =
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( d_unidade[Unidade] ),
+            "@Cresc", [% Crescimento Mesmas Unidades Faturamento Faturado]
+        ),
+        NOT ISBLANK ( [@Cresc] )
+    )
+VAR Valor = MINX ( Unidades, [@Cresc] )
+VAR Nome = MAXX ( FILTER ( Unidades, [@Cresc] = Valor ), d_unidade[Unidade] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Valor ), "Sem ano anterior completo para comparar",
+        COUNTROWS ( Unidades ) = 1, Nome & ": " & FORMAT ( Valor, "+0.0%;-0.0%" ) & " em Faturamento Faturado",
+        Nome & " teve o menor crescimento de Faturamento Faturado: " & FORMAT ( Valor, "+0.0%;-0.0%" )
+    )
+```
+
+#### Título Pacientes (M62)
+
+**O que é:** Título de Pacientes: atendidos no período e quantos deles são novos<br>
+**Pergunta que responde:** Quem atendemos e quantos são novos?<br>
+**Dono:** BI · **Página:** Pacientes · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Atendidos = [Pacientes Atendidos]
+VAR Novos = [Pacientes Novos]
+RETURN
+    IF (
+        ISBLANK ( Atendidos ),
+        "Menos de 10 pacientes neste filtro",
+        FORMAT ( Atendidos, "#,0" ) & " Pacientes Atendidos"
+            & IF ( NOT ISBLANK ( Novos ), ", dos quais " & FORMAT ( Novos, "#,0" ) & " são Novos" )
+    )
+```
+
+#### Título Pacientes por Mês (M63)
+
+**O que é:** Título do gráfico: o mês com mais Pacientes Atendidos<br>
+**Pergunta que responde:** Quando atendemos mais gente?<br>
+**Dono:** BI · **Página:** Pacientes · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Meses =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( 'Calendário'[Início do Mês] ), "@Qtd", [Pacientes Atendidos] ),
+        NOT ISBLANK ( [@Qtd] )
+    )
+VAR Valor = MAXX ( Meses, [@Qtd] )
+VAR Mes = MAXX ( FILTER ( Meses, [@Qtd] = Valor ), 'Calendário'[Início do Mês] )
+RETURN
+    IF (
+        COUNTROWS ( Meses ) > 1,
+        "Pico de Pacientes Atendidos em " & FORMAT ( Mes, "mmm/yyyy" ) & ": " & FORMAT ( Valor, "#,0" ),
+        "Pacientes Atendidos e Novos no mês"
+    )
+```
+
+#### Título Faixa Etária (M64)
+
+**O que é:** Título do gráfico: a faixa etária com mais Pacientes Atendidos<br>
+**Pergunta que responde:** Que idade tem quem atendemos?<br>
+**Dono:** BI · **Página:** Pacientes · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Faixas =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( f_atendimento[Faixa Etária] ), "@Qtd", [Pacientes Atendidos] ),
+        NOT ISBLANK ( [@Qtd] )
+    )
+VAR Valor = MAXX ( Faixas, [@Qtd] )
+VAR Nome = MAXX ( FILTER ( Faixas, [@Qtd] = Valor ), f_atendimento[Faixa Etária] )
+RETURN
+    IF (
+        ISBLANK ( Valor ),
+        "Menos de 10 pacientes por faixa etária",
+        "A faixa " & Nome & " tem mais atendidos: " & FORMAT ( Valor, "#,0" )
+    )
+```
+
+#### Cor Faixa Etária (M65)
+
+**O que é:** Laranja na faixa com mais Pacientes Atendidos; cinza nas demais<br>
+**Pergunta que responde:** Que idade tem quem atendemos?<br>
+**Dono:** BI · **Página:** Pacientes · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Valor = [Pacientes Atendidos]
+VAR Extremo = MAXX ( ALLSELECTED ( f_atendimento[Faixa Etária] ), [Pacientes Atendidos] )
+RETURN
+    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
+```
+
+#### Título Bairros (M66)
+
+**O que é:** Título da matriz: o bairro que traz mais Pacientes Novos, com a cidade<br>
+**Pergunta que responde:** De onde vêm os novos?<br>
+**Dono:** BI · **Página:** Pacientes · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Bairros =
+    FILTER (
+        ADDCOLUMNS (
+            SUMMARIZE ( d_paciente, d_paciente[Cidade], d_paciente[Bairro] ),
+            "@Novos", [Pacientes Novos]
+        ),
+        NOT ISBLANK ( [@Novos] )
+    )
+VAR Valor = MAXX ( Bairros, [@Novos] )
+VAR Nome =
+    MAXX (
+        FILTER ( Bairros, [@Novos] = Valor ),
+        d_paciente[Bairro] & " (" & d_paciente[Cidade] & ")"
+    )
+RETURN
+    IF (
+        ISBLANK ( Valor ),
+        "Menos de 10 Pacientes Novos por bairro",
+        Nome & " traz mais Pacientes Novos: " & FORMAT ( Valor, "#,0" )
+    )
+```
+
+#### Título Laudos (M69)
+
+**O que é:** Título de Laudos: % no prazo, total, Interno e Apoio<br>
+**Pergunta que responde:** Os laudos saem no prazo?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Total = [% Laudos no Prazo]
+VAR Interno = [% Laudos no Prazo Interno]
+VAR Apoio = [% Laudos no Prazo Apoio]
+RETURN
+    IF (
+        ISBLANK ( Total ),
+        "Sem laudos suficientes para este filtro",
+        FORMAT ( Total, "0.0%" ) & " dos laudos saíram no prazo"
+            & IF (
+                NOT ISBLANK ( Interno ) && NOT ISBLANK ( Apoio ),
+                ": Interno " & FORMAT ( Interno, "0.0%" ) & ", Apoio " & FORMAT ( Apoio, "0.0%" )
+            )
+    )
+```
+
+#### Título Laudos por Mês (M70)
+
+**O que é:** Título do gráfico: em quantos meses o Apoio ficou abaixo do Interno<br>
+**Pergunta que responde:** O atraso é nosso ou do parceiro?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Meses =
+    FILTER (
+        VALUES ( 'Calendário'[Início do Mês] ),
+        NOT ISBLANK ( [% Laudos no Prazo Interno] ) && NOT ISBLANK ( [% Laudos no Prazo Apoio] )
+    )
+VAR Total = COUNTROWS ( Meses )
+VAR Abaixo =
+    COUNTROWS ( FILTER ( Meses, [% Laudos no Prazo Apoio] < [% Laudos no Prazo Interno] ) ) + 0
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Total ) || Total = 1, "% Laudos no Prazo: Interno x Apoio",
+        Abaixo = Total, "Apoio cumpre menos o prazo que o Interno em todos os " & Total & " meses",
+        "Apoio cumpre menos o prazo que o Interno em " & Abaixo & " de " & Total & " meses"
+    )
+```
+
+#### Título Setores (M71)
+
+**O que é:** Título do gráfico: o setor com o menor % Laudos no Prazo<br>
+**Pergunta que responde:** Que setor mais atrasa?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Setores =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( d_procedimento[Setor] ), "@Pct", [% Laudos no Prazo] ),
+        NOT ISBLANK ( [@Pct] )
+    )
+VAR Valor = MINX ( Setores, [@Pct] )
+VAR Nome = MAXX ( FILTER ( Setores, [@Pct] = Valor ), d_procedimento[Setor] )
+RETURN
+    IF (
+        ISBLANK ( Valor ),
+        "Sem laudos suficientes por setor",
+        Nome & " tem o menor % no prazo: " & FORMAT ( Valor, "0.0%" )
+    )
+```
+
+#### Cor Setor no Prazo (M72)
+
+**O que é:** Laranja no setor com o menor % Laudos no Prazo; cinza nos demais<br>
+**Pergunta que responde:** Que setor mais atrasa?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Valor = [% Laudos no Prazo]
+VAR Extremo = MINX ( ALLSELECTED ( d_procedimento[Setor] ), [% Laudos no Prazo] )
+RETURN
+    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
+```
+
+#### Título Pendentes por Mês (M73)
+
+**O que é:** Título do gráfico: o mês do atendimento com mais Laudos Pendentes<br>
+**Pergunta que responde:** Os pendentes são antigos?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Meses =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( 'Calendário'[Início do Mês] ), "@Qtd", [Laudos Pendentes] ),
+        NOT ISBLANK ( [@Qtd] )
+    )
+VAR Valor = MAXX ( Meses, [@Qtd] )
+VAR Mes = MAXX ( FILTER ( Meses, [@Qtd] = Valor ), 'Calendário'[Início do Mês] )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Valor ), "Sem Laudos Pendentes para mostrar neste filtro",
+        Valor = [Laudos Pendentes],
+            "Os " & FORMAT ( Valor, "#,0" ) & " Laudos Pendentes são de atendimentos de " & FORMAT ( Mes, "mmm/yyyy" ),
+        FORMAT ( Valor, "#,0" ) & " de " & FORMAT ( [Laudos Pendentes], "#,0" )
+            & " Laudos Pendentes são de atendimentos de " & FORMAT ( Mes, "mmm/yyyy" )
+    )
+```
+
+#### Título Pendentes por Setor (M74)
+
+**O que é:** Título do gráfico: o setor com mais Laudos Pendentes<br>
+**Pergunta que responde:** Onde estão os pendentes?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Setores =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( d_procedimento[Setor] ), "@Qtd", [Laudos Pendentes] ),
+        NOT ISBLANK ( [@Qtd] )
+    )
+VAR Valor = MAXX ( Setores, [@Qtd] )
+VAR Nome = MAXX ( FILTER ( Setores, [@Qtd] = Valor ), d_procedimento[Setor] )
+RETURN
+    IF (
+        ISBLANK ( Valor ),
+        "Sem Laudos Pendentes para mostrar neste filtro",
+        Nome & " tem mais pendentes: " & FORMAT ( Valor, "#,0" )
+    )
+```
+
+#### Cor Setor Pendentes (M75)
+
+**O que é:** Laranja no setor com mais Laudos Pendentes; cinza nos demais<br>
+**Pergunta que responde:** Onde estão os pendentes?<br>
+**Dono:** BI · **Página:** Laudos · **Formato:** texto<br>
+**Exceções:** Texto ou cor de visual: não é um número de negócio
+
+```dax
+VAR Valor = [Laudos Pendentes]
+VAR Extremo = MAXX ( ALLSELECTED ( d_procedimento[Setor] ), [Laudos Pendentes] )
+RETURN
+    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
 ```
 
 ## Comparação de Período

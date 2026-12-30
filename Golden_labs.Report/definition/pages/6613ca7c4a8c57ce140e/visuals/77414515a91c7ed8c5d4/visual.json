@@ -19,21 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Os laudos saem no prazo? Onde atrasam?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "Prazo em dias úteis. Liberados contam pela data de liberação; pendentes, pela data do atendimento. Pendente não é atrasado e fica fora do %.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -44,13 +34,52 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Laudos"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Título da página e avisos de leitura'"
+                  "Value": "'Título com a conclusão da página e avisos de leitura'"
                 }
               }
             }

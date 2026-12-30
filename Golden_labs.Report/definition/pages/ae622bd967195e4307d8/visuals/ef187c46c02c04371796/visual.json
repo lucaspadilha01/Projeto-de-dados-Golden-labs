@@ -3,9 +3,9 @@
   "name": "ef187c46c02c04371796",
   "position": {
     "x": 32,
-    "y": 642,
+    "y": 732,
     "z": 9000,
-    "height": 406,
+    "height": 316,
     "width": 1856,
     "tabOrder": 9000
   },
@@ -97,21 +97,6 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Crescimento Mesmas Unidades Faturamento Faturado"
-                }
-              },
-              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
-              "nativeQueryRef": "% Crescimento Mesmas Unidades Faturamento Faturado",
-              "displayName": "% Cresc. Faturado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
                   "Property": "Atendimentos"
                 }
               },
@@ -156,27 +141,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Crescimento Mesmas Unidades Atendimentos"
-                }
-              },
-              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-              "nativeQueryRef": "% Crescimento Mesmas Unidades Atendimentos",
-              "displayName": "% Cresc. Atend."
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
                   "Property": "Exames Realizados"
                 }
               },
               "queryRef": "_Medidas.Exames Realizados",
-              "nativeQueryRef": "Exames Realizados",
-              "displayName": "Exames"
+              "nativeQueryRef": "Exames Realizados"
             },
             {
               "field": {
@@ -234,6 +203,19 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -243,7 +225,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Realizado, meta e crescimento mesmas unidades por unidade'"
+                  "Value": "'Realizado e meta por unidade'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -256,7 +258,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabela por unidade com faturamento faturado, atendimentos, exames, metas, percentual da meta e crescimento mesmas unidades'"
+                  "Value": "'Tabela por unidade com Faturamento Faturado, Atendimentos, metas e Exames Realizados'"
                 }
               }
             }

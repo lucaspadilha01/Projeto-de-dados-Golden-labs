@@ -19,21 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quais unidades batem a meta e quais crescem?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "As metas não respondem ao filtro de convênio. Mês aberto usa a meta proporcional aos dias úteis. Unidade nova fica fora do crescimento de mesmas unidades.",
+                    "value": "Metas não respondem a convênio. Mês aberto: meta proporcional aos dias úteis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -44,13 +34,52 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Unidades e Metas"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Título da página e avisos de leitura'"
+                  "Value": "'Título com a conclusão da página e avisos de leitura'"
                 }
               }
             }

@@ -35,6 +35,7 @@
     "*": {
       "*": {
         "title": [{ "show": true, "fontFamily": "Segoe UI Semibold", "fontSize": 12, "fontColor": { "solid": { "color": "#1F2937" } } }],
+        "subTitle": [{ "fontFamily": "Segoe UI", "fontSize": 10, "fontColor": { "solid": { "color": "#6B7280" } } }],
         "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
         "border": [{ "show": true, "color": { "solid": { "color": "#E5E7EB" } }, "radius": 10 }],
         "dropShadow": [{ "show": false }],
@@ -59,7 +60,9 @@
         "labels": [{ "show": false }],
         "valueAxis": [{ "show": true, "gridlineShow": true, "gridlineColor": { "solid": { "color": "#E5E7EB" } } }],
         "categoryAxis": [{ "show": true, "gridlineShow": false }],
-        "lineStyles": [{ "strokeWidth": 3 }]
+        "lineStyles": [{ "strokeWidth": 3, "lineChartType": "linear" }],
+        "legend": [{ "show": false }],
+        "seriesLabels": [{ "show": true, "seriesPosition": "Right", "enableBackground": false }]
       }
     },
     "clusteredColumnChart": {

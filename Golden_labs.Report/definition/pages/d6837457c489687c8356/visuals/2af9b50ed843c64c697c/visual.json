@@ -19,21 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quem atendemos e de onde vêm os novos?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Cadastrados é a base acumulada e não responde a unidade nem a convênio. Grupos com menos de 10 pacientes ficam vazios. A idade é a da data do atendimento.",
+                    "value": "Cadastrados é a base acumulada e não responde a unidade nem a convênio. Grupos com menos de 10 pacientes ficam vazios. \"vs mês anterior\" exige um único mês.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -44,13 +34,52 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Pacientes"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Título da página e avisos de leitura'"
+                  "Value": "'Título com a conclusão da página e avisos de leitura'"
                 }
               }
             }

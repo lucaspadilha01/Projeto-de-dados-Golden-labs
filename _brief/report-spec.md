@@ -38,3 +38,15 @@
 - As metas ficam vazias com filtro de convênio. O aviso está no cabeçalho.
 - Dezembro/2026 vai só até o dia 10 e aparece como queda nos gráficos.
 - Com unidade, convênio e mês filtrados juntos, pode haver menos de 10 pacientes. As medidas de pacientes ficam vazias, as demais não.
+
+## Revisão de 30/12/2026 (skill visuais-power-bi)
+
+Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-skill`.
+
+- **Título:** a pergunta deu lugar à conclusão, numa medida que muda com os filtros.
+- **Cor:** cinza como base e laranja só no item citado no título.
+- **Medidas novas:** aprovadas no catálogo, de M49 a M81.
+- **Ano anterior nos gráficos:** é o total da empresa, com o Recreio, e o mês aberto vai até o mesmo dia.
+- **Página nova:** "Visão Geral (skill)", ao lado da original, para comparação. Uma das duas sai antes da publicação.
+- **Conteúdo:** quatro cartões com % da meta e variações, duas linhas contra a meta, o ano anterior ou ambos (escolha por botões) e a falta para a meta por unidade em R$.
+- **Tema:** linhas retas e nome ao lado de cada linha, em todas as páginas.

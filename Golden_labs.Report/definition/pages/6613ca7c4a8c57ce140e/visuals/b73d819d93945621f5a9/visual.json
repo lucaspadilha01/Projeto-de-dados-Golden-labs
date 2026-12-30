@@ -5,8 +5,8 @@
     "x": 32,
     "y": 168,
     "z": 6000,
-    "height": 160,
-    "width": 1380,
+    "height": 200,
+    "width": 1856,
     "tabOrder": 6000
   },
   "visual": {
@@ -51,11 +51,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Laudos Liberados no Prazo"
+                  "Property": "Laudos Pendentes"
                 }
               },
-              "queryRef": "_Medidas.Laudos Liberados no Prazo",
-              "nativeQueryRef": "Laudos Liberados no Prazo"
+              "queryRef": "_Medidas.Laudos Pendentes",
+              "nativeQueryRef": "Laudos Pendentes",
+              "displayName": "Laudos Pendentes (fora do %)"
             }
           ]
         }
@@ -107,6 +108,203 @@
             "id": "default"
           }
         }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Laudos no Prazo Interno"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.% Laudos no Prazo",
+            "id": "field-0dcffc2e-1e3b-571f-aeff-5246303d1f4a",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Laudos no Prazo Apoio"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.% Laudos no Prazo",
+            "id": "field-ee9290da-344b-584c-b256-15a618510699",
+            "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Laudos Liberados no Prazo"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Laudos Liberados",
+            "id": "field-8895190a-d34d-50a3-9d84-288372881961",
+            "order": 0
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Interno'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Laudos no Prazo",
+            "id": "field-0dcffc2e-1e3b-571f-aeff-5246303d1f4a"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Apoio'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Laudos no Prazo",
+            "id": "field-ee9290da-344b-584c-b256-15a618510699"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'no prazo'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Laudos Liberados",
+            "id": "field-8895190a-d34d-50a3-9d84-288372881961"
+          }
+        }
+      ],
+      "referenceLabelLayout": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'below'"
+                }
+              }
+            },
+            "arrangement": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rows'"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -129,7 +327,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Percentual de laudos no prazo, laudos liberados e laudos liberados no prazo'"
+                  "Value": "'Percentual de laudos no prazo com Interno e Apoio, laudos liberados e laudos pendentes'"
                 }
               }
             }

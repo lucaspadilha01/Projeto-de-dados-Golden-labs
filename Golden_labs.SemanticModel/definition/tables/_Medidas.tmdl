@@ -745,6 +745,618 @@ table _Medidas
 
 		annotation CatalogoID = M48
 
+	/// Quanto falta, em reais, para o Faturamento Faturado chegar à meta do período. Negativo: passou da meta
+	measure 'Falta para a Meta Faturamento' =
+			VAR Meta = [Meta Faturamento Proporcional]
+			RETURN
+			    IF ( NOT ISBLANK ( Meta ), Meta - [Faturamento Faturado] )
+		formatString: \R$ #,0.00
+		displayFolder: Metas
+		lineageTag: 944feff3-e356-52b0-ae14-b2ee83ec9895
+
+		annotation CatalogoID = M49
+
+	/// Título da Visão Geral: % da meta e quantas unidades ficaram abaixo
+	measure 'Título Visão Geral' =
+			VAR P = [% Meta Faturamento]
+			VAR Unidades =
+			    FILTER ( VALUES ( d_unidade[Unidade] ), NOT ISBLANK ( [% Meta Faturamento] ) )
+			VAR Total = COUNTROWS ( Unidades )
+			VAR Abaixo = COUNTROWS ( FILTER ( Unidades, [% Meta Faturamento] < 1 ) ) + 0
+			RETURN
+			    IF (
+			        ISBLANK ( P ),
+			        "Sem meta para este filtro",
+			        "Faturamento Faturado está em " & FORMAT ( P, "0.0%" ) & " da meta; "
+			            & SWITCH (
+			                TRUE (),
+			                Total = 1 && Abaixo = 0, "a unidade bateu a meta",
+			                Total = 1, "a unidade está abaixo",
+			                Abaixo = 0, "nenhuma unidade abaixo",
+			                Abaixo = Total, "nenhuma das " & Total & " unidades bateu a meta",
+			                Abaixo & " de " & Total & " unidades abaixo"
+			            )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: df0a1321-0f78-569b-afaf-6838f9277fd3
+
+		annotation CatalogoID = M50
+
+	/// Título do gráfico: a unidade onde falta mais dinheiro para a meta
+	measure 'Título Falta para a Meta' =
+			VAR Unidades =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( d_unidade[Unidade] ), "@Falta", [Falta para a Meta Faturamento] ),
+			        NOT ISBLANK ( [@Falta] )
+			    )
+			VAR Valor = MAXX ( Unidades, [@Falta] )
+			VAR Nome = MAXX ( FILTER ( Unidades, [@Falta] = Valor ), d_unidade[Unidade] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Valor ), "Sem meta para este filtro",
+			        Valor <= 0, "Meta de Faturamento Faturado batida em todas as unidades",
+			        COUNTROWS ( Unidades ) = 1, Nome & ": faltam R$ " & FORMAT ( Valor, "#,0" ) & " para a meta",
+			        Nome & " é onde mais falta para a meta: R$ " & FORMAT ( Valor, "#,0" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 407224e8-05d4-512e-b63d-4bd46ee85fa4
+
+		annotation CatalogoID = M51
+
+	/// Laranja na unidade com a maior falta; cinza nas demais
+	measure 'Cor Falta para a Meta' =
+			VAR Valor = [Falta para a Meta Faturamento]
+			VAR Extremo = MAXX ( ALLSELECTED ( d_unidade[Unidade] ), [Falta para a Meta Faturamento] )
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo && Valor > 0, "#E07A2E", "#BFC5CD" )
+		displayFolder: Títulos e Cores
+		lineageTag: 7ec9fcb9-1c9d-5e20-a530-c4475d40bc8e
+
+		annotation CatalogoID = M52
+
+	/// Título do gráfico: em quantos meses o Faturamento Faturado ficou abaixo da meta e acima do ano anterior, conforme a comparação escolhida
+	measure 'Título Faturamento Faturado por Mês' =
+			VAR Escolha = SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" )
+			VAR Meses = VALUES ( 'Calendário'[Início do Mês] )
+			VAR MesesMeta = FILTER ( Meses, NOT ISBLANK ( [% Meta Faturamento] ) )
+			VAR TotalMeta = COUNTROWS ( MesesMeta )
+			VAR Abaixo = COUNTROWS ( FILTER ( MesesMeta, [% Meta Faturamento] < 1 ) ) + 0
+			VAR MesesAno =
+			    FILTER ( Meses, NOT ISBLANK ( [Ano Anterior (total) Faturamento Faturado] ) && NOT ISBLANK ( [Faturamento Faturado] ) )
+			VAR TotalAno = COUNTROWS ( MesesAno )
+			VAR Acima = COUNTROWS ( FILTER ( MesesAno, [Faturamento Faturado] > [Ano Anterior (total) Faturamento Faturado] ) ) + 0
+			VAR TextoMeta =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( TotalMeta ), "sem meta para este filtro",
+			        TotalMeta = 1, IF ( Abaixo = 1, "abaixo da meta no mês", "na meta ou acima dela no mês" ),
+			        Abaixo = 0, "na meta ou acima dela em todos os " & TotalMeta & " meses",
+			        Abaixo = TotalMeta, "abaixo da meta em todos os " & TotalMeta & " meses",
+			        "abaixo da meta em " & Abaixo & " de " & TotalMeta & " meses"
+			    )
+			VAR TextoAno =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( TotalAno ), "sem ano anterior para comparar",
+			        TotalAno = 1, IF ( Acima = 1, "acima do", "abaixo do" ) & " ano anterior (total) no mês",
+			        Acima = TotalAno, "acima do ano anterior (total) em todos os " & TotalAno & " meses",
+			        "acima do ano anterior (total) em " & Acima & " de " & TotalAno & " meses"
+			    )
+			RETURN
+			    "Faturamento Faturado "
+			        & SWITCH (
+			            Escolha,
+			            "Meta", TextoMeta,
+			            "Ano anterior", TextoAno,
+			            TextoMeta & " e " & TextoAno
+			        )
+		displayFolder: Títulos e Cores
+		lineageTag: f7de3732-3315-5d16-85f1-d30b9a60d593
+
+		annotation CatalogoID = M53
+
+	/// Título do gráfico: em quantos meses os Atendimentos ficaram abaixo da meta e acima do ano anterior, conforme a comparação escolhida
+	measure 'Título Atendimentos por Mês' =
+			VAR Escolha = SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" )
+			VAR Meses = VALUES ( 'Calendário'[Início do Mês] )
+			VAR MesesMeta = FILTER ( Meses, NOT ISBLANK ( [% Meta Atendimentos] ) )
+			VAR TotalMeta = COUNTROWS ( MesesMeta )
+			VAR Abaixo = COUNTROWS ( FILTER ( MesesMeta, [% Meta Atendimentos] < 1 ) ) + 0
+			VAR MesesAno =
+			    FILTER ( Meses, NOT ISBLANK ( [Ano Anterior (total) Atendimentos] ) && NOT ISBLANK ( [Atendimentos] ) )
+			VAR TotalAno = COUNTROWS ( MesesAno )
+			VAR Acima = COUNTROWS ( FILTER ( MesesAno, [Atendimentos] > [Ano Anterior (total) Atendimentos] ) ) + 0
+			VAR TextoMeta =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( TotalMeta ), "sem meta para este filtro",
+			        TotalMeta = 1, IF ( Abaixo = 1, "abaixo da meta no mês", "na meta ou acima dela no mês" ),
+			        Abaixo = 0, "na meta ou acima dela em todos os " & TotalMeta & " meses",
+			        Abaixo = TotalMeta, "abaixo da meta em todos os " & TotalMeta & " meses",
+			        "abaixo da meta em " & Abaixo & " de " & TotalMeta & " meses"
+			    )
+			VAR TextoAno =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( TotalAno ), "sem ano anterior para comparar",
+			        TotalAno = 1, IF ( Acima = 1, "acima do", "abaixo do" ) & " ano anterior (total) no mês",
+			        Acima = TotalAno, "acima do ano anterior (total) em todos os " & TotalAno & " meses",
+			        "acima do ano anterior (total) em " & Acima & " de " & TotalAno & " meses"
+			    )
+			RETURN
+			    "Atendimentos "
+			        & SWITCH (
+			            Escolha,
+			            "Meta", TextoMeta,
+			            "Ano anterior", TextoAno,
+			            TextoMeta & " e " & TextoAno
+			        )
+		displayFolder: Títulos e Cores
+		lineageTag: d8dde49c-1bf9-511c-a7be-e1617c8432d0
+
+		annotation CatalogoID = M54
+
+	/// Avisa até que dia vão os dados quando o período inclui o mês aberto
+	measure 'Aviso Mês Aberto' =
+			VAR Ultima = [Última Data com Dados]
+			VAR NoPeriodo = Ultima IN VALUES ( 'Calendário'[Data] )
+			RETURN
+			    IF (
+			        NoPeriodo && Ultima < EOMONTH ( Ultima, 0 ),
+			        "Mês aberto: " & FORMAT ( Ultima, "mmm/yyyy" ) & " só tem dados até "
+			            & FORMAT ( Ultima, "dd/mm" ),
+			        "Só meses fechados no período"
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 6db6f691-1164-5ac9-b6af-c65305f42ba1
+
+		annotation CatalogoID = M55
+
+	/// Título do Financeiro: crescimento nas mesmas unidades e quanto ainda vai entrar
+	measure 'Título Financeiro' =
+			VAR Cresc = [% Crescimento Mesmas Unidades Faturamento Faturado]
+			VAR Previsto =
+			    CALCULATE ( [Faturamento Recebido Previsto], REMOVEFILTERS ( 'Calendário' ) )
+			VAR Parte1 =
+			    IF (
+			        ISBLANK ( Cresc ),
+			        "Faturamento Faturado de R$ " & FORMAT ( [Faturamento Faturado] + 0, "#,0" ),
+			        "Faturamento Faturado " & IF ( Cresc >= 0, "cresceu ", "caiu " )
+			            & FORMAT ( ABS ( Cresc ), "0.0%" ) & " nas mesmas unidades"
+			    )
+			RETURN
+			    Parte1
+			        & IF (
+			            ISBLANK ( Previsto ),
+			            "; sem Recebido previsto",
+			            "; R$ " & FORMAT ( Previsto, "#,0" ) & " ainda vão entrar"
+			        )
+		displayFolder: Títulos e Cores
+		lineageTag: 31bf7dd3-e71e-5f8b-bb41-b245bed9c5fb
+
+		annotation CatalogoID = M56
+
+	/// Título do gráfico: diferença entre Faturamento Recebido e Faturado no período
+	measure 'Título Faturado x Recebido' =
+			VAR Dif = [Faturamento Recebido] - [Faturamento Faturado]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Faturamento Faturado] ) || ISBLANK ( [Faturamento Recebido] ),
+			        "Faturamento Faturado x Recebido por mês",
+			        ABS ( Dif ) < 1,
+			        "Recebido igual ao Faturado no período",
+			        "Recebido ficou R$ " & FORMAT ( ABS ( Dif ), "#,0" )
+			            & IF ( Dif >= 0, " acima", " abaixo" ) & " do Faturado no período"
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 7ead9f6b-ba16-518e-bd57-8db31c8abb78
+
+		annotation CatalogoID = M57
+
+	/// Título do gráfico: parte do previsto que entra até o fim do mês seguinte
+	measure 'Título Recebido Previsto' =
+			VAR Ultima = [Última Data com Dados]
+			VAR Limite = EOMONTH ( Ultima, 1 )
+			VAR Total =
+			    CALCULATE ( [Faturamento Recebido Previsto], REMOVEFILTERS ( 'Calendário' ) )
+			VAR Perto =
+			    CALCULATE (
+			        [Faturamento Recebido Previsto],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Data] <= Limite
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        "Sem Recebido previsto para este filtro",
+			        FORMAT ( DIVIDE ( Perto, Total, 0 ), "0%" ) & " do Recebido previsto entra até "
+			            & FORMAT ( Limite, "mmm/yyyy" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 2a558466-c8e8-5f9c-9371-f174ec2da1ed
+
+		annotation CatalogoID = M58
+
+	/// Título da tabela: o convênio com maior Faturamento Faturado e a parte dele no total
+	measure 'Título Convênios' =
+			VAR Lista =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( d_convenio[Convênio] ), "@Fat", [Faturamento Faturado] ),
+			        [@Fat] > 0
+			    )
+			VAR Valor = MAXX ( Lista, [@Fat] )
+			VAR Nome = MAXX ( FILTER ( Lista, [@Fat] = Valor ), d_convenio[Convênio] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Valor ), "Sem Faturamento Faturado para este filtro",
+			        COUNTROWS ( Lista ) = 1, Nome & ": R$ " & FORMAT ( Valor, "#,0" ) & " de Faturamento Faturado",
+			        Nome & " lidera, com " & FORMAT ( DIVIDE ( Valor, [Faturamento Faturado] ), "0.0%" )
+			            & " do Faturamento Faturado"
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 53b76265-439b-5ae2-854e-b7b0e68068df
+
+		annotation CatalogoID = M59
+
+	/// Título de Unidades e Metas: quantas unidades bateram a meta e quanto cresceram as mesmas unidades
+	measure 'Título Unidades e Metas' =
+			VAR Unidades =
+			    FILTER ( VALUES ( d_unidade[Unidade] ), NOT ISBLANK ( [% Meta Faturamento] ) )
+			VAR Total = COUNTROWS ( Unidades )
+			VAR Bateram = COUNTROWS ( FILTER ( Unidades, [% Meta Faturamento] >= 1 ) ) + 0
+			VAR Cresc = [% Crescimento Mesmas Unidades Faturamento Faturado]
+			VAR Parte1 =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Total ), "Sem meta para este filtro",
+			        Total = 1, "A unidade está em " & FORMAT ( [% Meta Faturamento], "0.0%" ) & " da meta de Faturamento Faturado",
+			        Bateram = 0, "Nenhuma das " & Total & " unidades bateu a meta de Faturamento Faturado",
+			        Bateram & " de " & Total & IF ( Bateram = 1, " unidades bateu a meta", " unidades bateram a meta" ) & " de Faturamento Faturado"
+			    )
+			RETURN
+			    Parte1
+			        & IF (
+			            NOT ISBLANK ( Cresc ),
+			            "; mesmas unidades " & IF ( Cresc >= 0, "cresceram ", "caíram " )
+			                & FORMAT ( ABS ( Cresc ), "0.0%" )
+			        )
+		displayFolder: Títulos e Cores
+		lineageTag: afcfe656-3fed-5791-910c-2836f4846d54
+
+		annotation CatalogoID = M60
+
+	/// Título do gráfico: a unidade que menos cresceu em Faturamento Faturado
+	measure 'Título Crescimento por Unidade' =
+			VAR Unidades =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( d_unidade[Unidade] ),
+			            "@Cresc", [% Crescimento Mesmas Unidades Faturamento Faturado]
+			        ),
+			        NOT ISBLANK ( [@Cresc] )
+			    )
+			VAR Valor = MINX ( Unidades, [@Cresc] )
+			VAR Nome = MAXX ( FILTER ( Unidades, [@Cresc] = Valor ), d_unidade[Unidade] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Valor ), "Sem ano anterior completo para comparar",
+			        COUNTROWS ( Unidades ) = 1, Nome & ": " & FORMAT ( Valor, "+0.0%;-0.0%" ) & " em Faturamento Faturado",
+			        Nome & " teve o menor crescimento de Faturamento Faturado: " & FORMAT ( Valor, "+0.0%;-0.0%" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 63abc9c6-1dc2-5d33-8ec6-10ffb74efcbd
+
+		annotation CatalogoID = M61
+
+	/// Título de Pacientes: atendidos no período e quantos deles são novos
+	measure 'Título Pacientes' =
+			VAR Atendidos = [Pacientes Atendidos]
+			VAR Novos = [Pacientes Novos]
+			RETURN
+			    IF (
+			        ISBLANK ( Atendidos ),
+			        "Menos de 10 pacientes neste filtro",
+			        FORMAT ( Atendidos, "#,0" ) & " Pacientes Atendidos"
+			            & IF ( NOT ISBLANK ( Novos ), ", dos quais " & FORMAT ( Novos, "#,0" ) & " são Novos" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 5eee9728-e8d0-5499-a574-ea8e33dc35b8
+
+		annotation CatalogoID = M62
+
+	/// Título do gráfico: o mês com mais Pacientes Atendidos
+	measure 'Título Pacientes por Mês' =
+			VAR Meses =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( 'Calendário'[Início do Mês] ), "@Qtd", [Pacientes Atendidos] ),
+			        NOT ISBLANK ( [@Qtd] )
+			    )
+			VAR Valor = MAXX ( Meses, [@Qtd] )
+			VAR Mes = MAXX ( FILTER ( Meses, [@Qtd] = Valor ), 'Calendário'[Início do Mês] )
+			RETURN
+			    IF (
+			        COUNTROWS ( Meses ) > 1,
+			        "Pico de Pacientes Atendidos em " & FORMAT ( Mes, "mmm/yyyy" ) & ": " & FORMAT ( Valor, "#,0" ),
+			        "Pacientes Atendidos e Novos no mês"
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 0e7ec7b0-8fe6-5f2c-a72c-5a5682248181
+
+		annotation CatalogoID = M63
+
+	/// Título do gráfico: a faixa etária com mais Pacientes Atendidos
+	measure 'Título Faixa Etária' =
+			VAR Faixas =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( f_atendimento[Faixa Etária] ), "@Qtd", [Pacientes Atendidos] ),
+			        NOT ISBLANK ( [@Qtd] )
+			    )
+			VAR Valor = MAXX ( Faixas, [@Qtd] )
+			VAR Nome = MAXX ( FILTER ( Faixas, [@Qtd] = Valor ), f_atendimento[Faixa Etária] )
+			RETURN
+			    IF (
+			        ISBLANK ( Valor ),
+			        "Menos de 10 pacientes por faixa etária",
+			        "A faixa " & Nome & " tem mais atendidos: " & FORMAT ( Valor, "#,0" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 8c7d17b5-0b7d-5c9d-a1c8-34b4a3c024b1
+
+		annotation CatalogoID = M64
+
+	/// Laranja na faixa com mais Pacientes Atendidos; cinza nas demais
+	measure 'Cor Faixa Etária' =
+			VAR Valor = [Pacientes Atendidos]
+			VAR Extremo = MAXX ( ALLSELECTED ( f_atendimento[Faixa Etária] ), [Pacientes Atendidos] )
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
+		displayFolder: Títulos e Cores
+		lineageTag: 6da1f8f0-4914-5fe8-8070-e2689711bfe2
+
+		annotation CatalogoID = M65
+
+	/// Título da matriz: o bairro que traz mais Pacientes Novos, com a cidade
+	measure 'Título Bairros' =
+			VAR Bairros =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( d_paciente, d_paciente[Cidade], d_paciente[Bairro] ),
+			            "@Novos", [Pacientes Novos]
+			        ),
+			        NOT ISBLANK ( [@Novos] )
+			    )
+			VAR Valor = MAXX ( Bairros, [@Novos] )
+			VAR Nome =
+			    MAXX (
+			        FILTER ( Bairros, [@Novos] = Valor ),
+			        d_paciente[Bairro] & " (" & d_paciente[Cidade] & ")"
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( Valor ),
+			        "Menos de 10 Pacientes Novos por bairro",
+			        Nome & " traz mais Pacientes Novos: " & FORMAT ( Valor, "#,0" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: e5fa67ef-66e9-576a-8da0-70576b4490b5
+
+		annotation CatalogoID = M66
+
+	/// Percentual no prazo dos exames feitos no próprio laboratório
+	measure '% Laudos no Prazo Interno' =
+			CALCULATE (
+			    [% Laudos no Prazo],
+			    KEEPFILTERS ( d_procedimento[Realização] = "Interno" )
+			)
+		formatString: 0.0%
+		displayFolder: Laudos
+		lineageTag: 97f60014-e3d2-590c-adbc-ff6d8a1cc7de
+
+		annotation CatalogoID = M67
+
+	/// Percentual no prazo dos exames feitos pelo laboratório de apoio
+	measure '% Laudos no Prazo Apoio' =
+			CALCULATE (
+			    [% Laudos no Prazo],
+			    KEEPFILTERS ( d_procedimento[Realização] = "Apoio" )
+			)
+		formatString: 0.0%
+		displayFolder: Laudos
+		lineageTag: b8280eca-51bb-5062-b11b-70d74fb17b19
+
+		annotation CatalogoID = M68
+
+	/// Título de Laudos: % no prazo, total, Interno e Apoio
+	measure 'Título Laudos' =
+			VAR Total = [% Laudos no Prazo]
+			VAR Interno = [% Laudos no Prazo Interno]
+			VAR Apoio = [% Laudos no Prazo Apoio]
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        "Sem laudos suficientes para este filtro",
+			        FORMAT ( Total, "0.0%" ) & " dos laudos saíram no prazo"
+			            & IF (
+			                NOT ISBLANK ( Interno ) && NOT ISBLANK ( Apoio ),
+			                ": Interno " & FORMAT ( Interno, "0.0%" ) & ", Apoio " & FORMAT ( Apoio, "0.0%" )
+			            )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: c3575213-b0f7-55ca-8031-3d6b3c0072ba
+
+		annotation CatalogoID = M69
+
+	/// Título do gráfico: em quantos meses o Apoio ficou abaixo do Interno
+	measure 'Título Laudos por Mês' =
+			VAR Meses =
+			    FILTER (
+			        VALUES ( 'Calendário'[Início do Mês] ),
+			        NOT ISBLANK ( [% Laudos no Prazo Interno] ) && NOT ISBLANK ( [% Laudos no Prazo Apoio] )
+			    )
+			VAR Total = COUNTROWS ( Meses )
+			VAR Abaixo =
+			    COUNTROWS ( FILTER ( Meses, [% Laudos no Prazo Apoio] < [% Laudos no Prazo Interno] ) ) + 0
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Total ) || Total = 1, "% Laudos no Prazo: Interno x Apoio",
+			        Abaixo = Total, "Apoio cumpre menos o prazo que o Interno em todos os " & Total & " meses",
+			        "Apoio cumpre menos o prazo que o Interno em " & Abaixo & " de " & Total & " meses"
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 0f30fac3-d516-5011-b64e-810108762a0e
+
+		annotation CatalogoID = M70
+
+	/// Título do gráfico: o setor com o menor % Laudos no Prazo
+	measure 'Título Setores' =
+			VAR Setores =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( d_procedimento[Setor] ), "@Pct", [% Laudos no Prazo] ),
+			        NOT ISBLANK ( [@Pct] )
+			    )
+			VAR Valor = MINX ( Setores, [@Pct] )
+			VAR Nome = MAXX ( FILTER ( Setores, [@Pct] = Valor ), d_procedimento[Setor] )
+			RETURN
+			    IF (
+			        ISBLANK ( Valor ),
+			        "Sem laudos suficientes por setor",
+			        Nome & " tem o menor % no prazo: " & FORMAT ( Valor, "0.0%" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: a3bb1073-fdbb-53e2-8218-160b3ca2fdec
+
+		annotation CatalogoID = M71
+
+	/// Laranja no setor com o menor % Laudos no Prazo; cinza nos demais
+	measure 'Cor Setor no Prazo' =
+			VAR Valor = [% Laudos no Prazo]
+			VAR Extremo = MINX ( ALLSELECTED ( d_procedimento[Setor] ), [% Laudos no Prazo] )
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
+		displayFolder: Títulos e Cores
+		lineageTag: f6e1a224-ca80-581f-af0b-51abfab41012
+
+		annotation CatalogoID = M72
+
+	/// Título do gráfico: o mês do atendimento com mais Laudos Pendentes
+	measure 'Título Pendentes por Mês' =
+			VAR Meses =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( 'Calendário'[Início do Mês] ), "@Qtd", [Laudos Pendentes] ),
+			        NOT ISBLANK ( [@Qtd] )
+			    )
+			VAR Valor = MAXX ( Meses, [@Qtd] )
+			VAR Mes = MAXX ( FILTER ( Meses, [@Qtd] = Valor ), 'Calendário'[Início do Mês] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Valor ), "Sem Laudos Pendentes para mostrar neste filtro",
+			        Valor = [Laudos Pendentes],
+			            "Os " & FORMAT ( Valor, "#,0" ) & " Laudos Pendentes são de atendimentos de " & FORMAT ( Mes, "mmm/yyyy" ),
+			        FORMAT ( Valor, "#,0" ) & " de " & FORMAT ( [Laudos Pendentes], "#,0" )
+			            & " Laudos Pendentes são de atendimentos de " & FORMAT ( Mes, "mmm/yyyy" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: 1d85ef4b-e841-52b2-ad92-ea454dae6bc0
+
+		annotation CatalogoID = M73
+
+	/// Título do gráfico: o setor com mais Laudos Pendentes
+	measure 'Título Pendentes por Setor' =
+			VAR Setores =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( d_procedimento[Setor] ), "@Qtd", [Laudos Pendentes] ),
+			        NOT ISBLANK ( [@Qtd] )
+			    )
+			VAR Valor = MAXX ( Setores, [@Qtd] )
+			VAR Nome = MAXX ( FILTER ( Setores, [@Qtd] = Valor ), d_procedimento[Setor] )
+			RETURN
+			    IF (
+			        ISBLANK ( Valor ),
+			        "Sem Laudos Pendentes para mostrar neste filtro",
+			        Nome & " tem mais pendentes: " & FORMAT ( Valor, "#,0" )
+			    )
+		displayFolder: Títulos e Cores
+		lineageTag: a66dc5a0-bf34-5c15-84f8-b7c080679763
+
+		annotation CatalogoID = M74
+
+	/// Laranja no setor com mais Laudos Pendentes; cinza nos demais
+	measure 'Cor Setor Pendentes' =
+			VAR Valor = [Laudos Pendentes]
+			VAR Extremo = MAXX ( ALLSELECTED ( d_procedimento[Setor] ), [Laudos Pendentes] )
+			RETURN
+			    IF ( NOT ISBLANK ( Valor ) && Valor = Extremo, "#E07A2E", "#BFC5CD" )
+		displayFolder: Títulos e Cores
+		lineageTag: 90f4712d-9481-5338-af58-0578884c9fa1
+
+		annotation CatalogoID = M75
+
+	/// Faturamento Faturado no mesmo período do ano anterior, com a empresa inteira, até o mesmo dia se o mês estiver aberto
+	measure 'Ano Anterior (total) Faturamento Faturado' =
+			CALCULATE (
+			    [Faturamento Faturado],
+			    'Comparação de Período'[Comparação] = "Ano Anterior"
+			)
+		formatString: \R$ #,0.00
+		displayFolder: Comparação
+		lineageTag: a8c78f1a-9803-5aff-a0ab-7ca4cf8ee059
+
+		annotation CatalogoID = M76
+
+	/// Atendimentos no mesmo período do ano anterior, com a empresa inteira, até o mesmo dia se o mês estiver aberto
+	measure 'Ano Anterior (total) Atendimentos' =
+			CALCULATE (
+			    [Atendimentos],
+			    'Comparação de Período'[Comparação] = "Ano Anterior"
+			)
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: 2de20476-46e6-5811-a724-d6fcc7653c32
+
+		annotation CatalogoID = M77
+
+	/// Meta Faturamento Proporcional, só quando a comparação escolhida é Meta ou Ambos
+	measure 'Meta Faturamento Proporcional no Gráfico' =
+			IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Meta", "Ambos" }, [Meta Faturamento Proporcional] )
+		formatString: \R$ #,0.00
+		displayFolder: Comparação
+		lineageTag: 366e4a47-78f1-5611-8933-2864ebfeff20
+
+		annotation CatalogoID = M78
+
+	/// Faturamento Faturado do ano anterior, só quando a comparação escolhida é Ano anterior ou Ambos
+	measure 'Ano Anterior (total) Faturamento Faturado no Gráfico' =
+			IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Ano anterior", "Ambos" }, [Ano Anterior (total) Faturamento Faturado] )
+		formatString: \R$ #,0.00
+		displayFolder: Comparação
+		lineageTag: 4817c6bd-dca2-5112-9a6b-0ffea113d67b
+
+		annotation CatalogoID = M79
+
+	/// Meta Atendimentos Proporcional, só quando a comparação escolhida é Meta ou Ambos
+	measure 'Meta Atendimentos Proporcional no Gráfico' =
+			IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Meta", "Ambos" }, [Meta Atendimentos Proporcional] )
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: 7233460d-fbac-54c9-aba4-f7d1ab67b432
+
+		annotation CatalogoID = M80
+
+	/// Atendimentos do ano anterior, só quando a comparação escolhida é Ano anterior ou Ambos
+	measure 'Ano Anterior (total) Atendimentos no Gráfico' =
+			IF ( SELECTEDVALUE ( 'Comparar Gráficos'[Comparar com], "Meta" ) IN { "Ano anterior", "Ambos" }, [Ano Anterior (total) Atendimentos] )
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: fdbfa449-9244-5d4b-b572-4186658724d8
+
+		annotation CatalogoID = M81
+
 	column Medidas
 		isHidden
 		summarizeBy: none

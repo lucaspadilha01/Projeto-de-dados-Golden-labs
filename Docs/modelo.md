@@ -1,6 +1,6 @@
 # Modelo semântico
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
 
 ## Diagrama
 
@@ -31,7 +31,8 @@ Linha pontilhada: relacionamento inativo. `_Medidas` e `Comparação de Período
 | `d_convenio` | Dimensão | 1 plano de convênio | – | `02.Dataset/d_convenio.csv` |
 | `d_procedimento` | Dimensão | 1 exame ou taxa | – | `02.Dataset/d_procedimento.csv` |
 | `Calendário` | Dimensão | 1 dia, de 01/01/2025 a 31/12/2027 | 1.095 | Power Query, com `02.Dataset/feriados_rj.csv` |
-| `_Medidas` | Medidas | Tabela técnica, só para guardar as 48 medidas | 1 | Calculada |
+| `_Medidas` | Medidas | Tabela técnica, só para guardar as 81 medidas | 1 | Calculada |
+| `Comparar Gráficos` | Apoio | 1 opção de comparação dos gráficos da Visão Geral, sem relacionamento | 3 | Calculada |
 | `Comparação de Período` | Grupo de cálculo | 1 tipo de comparação | 4 | Grupo de cálculo |
 
 O traço indica contagem não consultada no modelo. As outras foram lidas pelo MCP em 29/12/2026.

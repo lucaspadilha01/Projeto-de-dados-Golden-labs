@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "de0ff5484dac46d8dcfe",
   "position": {
-    "x": 1284,
+    "x": 972,
     "y": 392,
-    "z": 11000,
+    "z": 10000,
     "height": 656,
-    "width": 604,
-    "tabOrder": 11000
+    "width": 916,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -57,12 +57,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Pacientes Atendidos"
+                  "Property": "Pacientes Novos"
                 }
               },
-              "queryRef": "_Medidas.Pacientes Atendidos",
-              "nativeQueryRef": "Pacientes Atendidos",
-              "displayName": "Atendidos"
+              "queryRef": "_Medidas.Pacientes Novos",
+              "nativeQueryRef": "Pacientes Novos",
+              "displayName": "Novos"
             },
             {
               "field": {
@@ -72,12 +72,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Pacientes Novos"
+                  "Property": "Pacientes Atendidos"
                 }
               },
-              "queryRef": "_Medidas.Pacientes Novos",
-              "nativeQueryRef": "Pacientes Novos",
-              "displayName": "Novos"
+              "queryRef": "_Medidas.Pacientes Atendidos",
+              "nativeQueryRef": "Pacientes Atendidos",
+              "displayName": "Atendidos"
             }
           ]
         }
@@ -92,7 +92,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Pacientes Atendidos"
+                "Property": "Pacientes Novos"
               }
             },
             "direction": "Descending"
@@ -143,6 +143,19 @@
           }
         }
       ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnFormatting": [
         {
           "properties": {
@@ -151,9 +164,8 @@
                 "solid": {
                   "color": {
                     "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 2,
-                        "Percent": 0.6
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
                       }
                     }
                   }
@@ -163,9 +175,8 @@
                 "solid": {
                   "color": {
                     "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 2,
-                        "Percent": 0.6
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
                       }
                     }
                   }
@@ -175,68 +186,8 @@
                 "solid": {
                   "color": {
                     "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 0,
-                        "Percent": 0
-                      }
-                    }
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Pacientes Atendidos"
-          }
-        },
-        {
-          "properties": {
-            "dataBars": {
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 2,
-                        "Percent": 0.6
-                      }
-                    }
-                  }
-                }
-              },
-              "negativeColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 2,
-                        "Percent": 0.6
-                      }
-                    }
-                  }
-                }
-              },
-              "axisColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "ThemeDataColor": {
-                        "ColorId": 0,
-                        "Percent": 0
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
                       }
                     }
                   }
@@ -261,6 +212,62 @@
           "selector": {
             "metadata": "_Medidas.Pacientes Novos"
           }
+        },
+        {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pacientes Atendidos"
+          }
         }
       ]
     },
@@ -270,8 +277,20 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Bairros"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Pacientes Atendidos e Novos por cidade e bairro'"
+                  "Value": "true"
                 }
               }
             }
@@ -284,7 +303,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Por cidade e bairro de residência, dos que trazem mais novos'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -297,7 +330,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pacientes atendidos e novos por cidade e bairro de residência'"
+                  "Value": "'Pacientes novos e atendidos por cidade e bairro de residência'"
                 }
               }
             }

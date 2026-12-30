@@ -22,3 +22,15 @@ O cabeçalho é igual ao da Visão Geral.
 | Indicadores | 32, 168, 1856, 176 |
 | Colunas | 32 e 972, 368, 916, 250 |
 | Tabela por unidade | 32, 642, 1856, 406 |
+
+## Revisão de 30/12/2026 (skill visuais-power-bi)
+
+Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-skill`.
+
+- **Título:** a pergunta deu lugar à conclusão, numa medida que muda com os filtros.
+- **Cor:** cinza como base e laranja só no item citado no título.
+- **Medidas novas:** aprovadas no catálogo, de M49 a M81.
+- **Falta para a meta em R$** no lugar das colunas de % por unidade, que ficavam quase iguais.
+- **Crescimento por unidade:** Faturamento Faturado ao lado de Atendimentos.
+- **Saiu:** o gráfico de % da meta de Atendimentos (continua na tabela).
+- **Layout:** cartões 32, 168, 1856, 200; gráficos 32 e 972, 392, 916, 316; tabela 32, 732, 1856, 316.
