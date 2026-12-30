@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `eeaed43`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `3cac491`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -653,7 +653,7 @@ CALCULATE (
 
 **O que é:** Variação de Faturamento Faturado contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
-**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral; Financeiro · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Só com um único mês selecionado; com mais de um, fica vazia
 
 ```dax
@@ -754,7 +754,7 @@ CALCULATE (
 
 **O que é:** Variação de Faturamento Faturado contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
-**Dono:** CEO e CFO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO e CFO · **Página:** Visão Geral; Financeiro · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34)
 
 ```dax
