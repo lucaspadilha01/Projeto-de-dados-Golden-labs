@@ -39,7 +39,7 @@ O modelo semântico, as medidas e o tema estão prontos. As páginas estão em c
 | Financeiro | CFO (só diretoria) | Montada, em validação |
 | Unidades e Metas | Diretoria e gerentes | Montada, em validação |
 | Pacientes | Diretoria e marketing | Montada, em validação |
-| Laudos | Diretoria e operação | A fazer |
+| Laudos | Diretoria e operação | Montada, em validação |
 
 ## Números de confiança
 
@@ -121,7 +121,7 @@ Os arquivos ficam em `02.Dataset/`.
 
 ## Pendências
 
-- Montar a página que falta.
+- Conferir as cinco páginas com as áreas.
 - Conferir à mão uma amostra do % Laudos no Prazo, que é critério de aceite.
 - Confirmar com a CFO se todas as medidas devem ficar vazias em grupos com menos de 10 pacientes. Hoje, só as de pacientes ficam.
 - Definir quem responde pela meta da Coleta Domiciliar.
