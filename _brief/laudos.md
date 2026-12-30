@@ -11,6 +11,7 @@ Aprovado em 30/12/2026.
 - Liberados contam pela data de liberação. Pendentes contam pela data do atendimento.
 - Pendente não é atrasado: o painel não diz se o prazo dele já venceu.
 - Taxas e exames cancelados não têm laudo e ficam fora.
+- Grupos com menos de 10 pacientes ficam vazios (decisão de 30/12/2026). Por isso, a soma dos setores pode ser menor que o total.
 - Setores com poucos laudos variam muito de um mês para o outro.
 
 ## Layout (1920 x 1080, margem 32, espaço 24)
