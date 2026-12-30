@@ -19,21 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Quanto faturamos, quanto entra e quando?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Recebido é previsão pelo prazo do contrato, não baixa real. Os dados começam em jan/2025: o Recebido dos primeiros meses é parcial. O % SUS ignora o filtro de convênio.",
+                    "value": "Recebido é previsão pelo contrato, não baixa real. \"vs mês anterior\" exige um único mês.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]
@@ -44,13 +34,52 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Financeiro"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Título da página e avisos de leitura'"
+                  "Value": "'Título com a conclusão da página e avisos de leitura'"
                 }
               }
             }

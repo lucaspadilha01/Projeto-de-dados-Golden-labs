@@ -23,3 +23,14 @@ O cabeçalho é igual ao da Visão Geral.
 | Atendidos e Novos, Cadastrados | 32 e 658, 392, 602, 316 |
 | Faixa etária, no período e por mês | 32 e 658, 732, 602, 316 |
 | Cidade e bairro | 1284, 392, 604, 656 |
+
+## Revisão de 30/12/2026 (skill visuais-power-bi)
+
+Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-skill`.
+
+- **Título:** a pergunta deu lugar à conclusão, numa medida que muda com os filtros.
+- **Cor:** cinza como base e laranja só no item citado no título.
+- **Medidas novas:** aprovadas no catálogo, de M49 a M81.
+- **Bairros** ordenados por Pacientes Novos.
+- **Saiu:** a linha de faixa etária por mês, com linhas sobrepostas.
+- **Layout:** Atendidos e Novos 32, 392, 916, 316; faixa etária e Cadastrados 32 e 502, 732, 446, 316; bairros 972, 392, 916, 656.

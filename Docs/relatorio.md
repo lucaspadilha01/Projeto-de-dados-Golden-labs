@@ -1,8 +1,8 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
 
-**Situação:** as cinco páginas aprovadas estão montadas.
+**Situação:** as cinco páginas aprovadas estão montadas. A Visão Geral tem duas versões, para escolha.
 
 O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e não de cada visual.
 
@@ -32,6 +32,22 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 **Falta:** nada do que o catálogo prevê para esta página.
 
+### Visão Geral (skill)
+
+**Para quem:** CEO. É a proposta que substitui a Visão Geral; uma das duas sai antes da publicação.
+
+**Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
+
+| Visual | Título ou rótulo | O que mostra |
+|---|---|---|
+| Caixa de texto | Título Visão Geral (M50) | A conclusão da página, que muda com os filtros, e os avisos |
+| Cartão | Última Data com Dados | Até que dia vão os dados |
+| Cartão com 4 indicadores | Faturamento Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos | % da meta, variação contra o mês e o ano anteriores e Pacientes Novos |
+| Botões | Comparar os gráficos com | Meta, Ano anterior ou Ambos. Só mudam os dois gráficos de linha. Abre em Meta |
+| Linha | Título Faturamento Faturado por Mês (M53) | Faturado contra a meta do período, o ano anterior (total) ou os dois |
+| Linha | Título Atendimentos por Mês (M54) | Atendimentos contra a meta do período, o ano anterior (total) ou os dois |
+| Barra | Título Falta para a Meta (M51) | Quanto falta em R$ por unidade, com a maior falta em laranja |
+
 ### Financeiro
 
 **Para quem:** CFO (só diretoria)
@@ -40,13 +56,13 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 | Visual | Título ou rótulo | O que mostra |
 |---|---|---|
-| Caixa de texto | Quanto faturamos, quanto entra e quando? | Título e avisos de leitura |
+| Caixa de texto | Título Financeiro (M56) | A conclusão da página, que muda com os filtros, e os avisos |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão com 4 indicadores | Faturamento Faturado, Faturamento Recebido, % SUS no Faturado, Taxas no Faturado | O valor do período. O Faturado traz as variações, e as Taxas trazem o % do Faturado |
+| Cartão com 4 indicadores | Faturamento Faturado, Faturamento Recebido, Taxas no Faturado, % SUS no Faturado | O Faturado traz a variação contra o mês anterior e os crescimentos de mesmas unidades e total. As Taxas trazem o % do Faturado |
 | Cartão | Recebido Previsto (ignora Ano e Mês) | O que ainda vai entrar dos atendimentos já feitos |
-| Linha | Faturamento Faturado x Recebido por mês | Uma linha para cada medida |
-| Coluna | Faturamento Recebido Previsto por mês | Os meses depois da última data com dados |
-| Tabela | Faturamento Faturado e Recebido por convênio | Prazo de pagamento, status, Faturado e Recebido |
+| Linha | Título Faturado x Recebido (M57) | Faturado e Recebido por mês |
+| Coluna | Título Recebido Previsto (M58) | Os meses depois da última data com dados |
+| Tabela | Título Convênios (M59) | Prazo, status, Faturado (com barra) e Recebido por convênio |
 
 **Como a página se comporta:**
 
@@ -66,12 +82,12 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 | Visual | Título ou rótulo | O que mostra |
 |---|---|---|
-| Caixa de texto | Quais unidades batem a meta e quais crescem? | Título e avisos de leitura |
+| Caixa de texto | Título Unidades e Metas (M60) | A conclusão da página, que muda com os filtros, e os avisos |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão com 6 indicadores | % Meta Faturamento Faturado, % Meta Atendimentos, % Cresc. Mesmas Unidades (Faturado, Atend. e Exames), % Crescimento Total: Faturado | Os % da meta trazem o realizado e a meta do período. Os de mesmas unidades trazem o valor atual e o do ano anterior |
-| Coluna | % da meta de Faturamento Faturado por unidade | Da maior para a menor. Ao passar o mouse: realizado, meta do período e meta cheia |
-| Coluna | % da meta de Atendimentos por unidade | Da maior para a menor. Ao passar o mouse: realizado, meta do período e meta cheia |
-| Tabela | Realizado, meta e crescimento mesmas unidades por unidade | Situação, Faturado, Atendimentos, Exames, metas do período, % da meta e % de crescimento |
+| Cartão com 4 indicadores | % Meta Faturamento Faturado, % Meta Atendimentos, % Crescimento Mesmas Unidades: Faturado, % Crescimento Total: Faturado | Os % da meta trazem o realizado, a meta e a falta. O crescimento traz atendimentos e exames ao lado |
+| Barra | Título Falta para a Meta (M51) | Quanto falta em R$ por unidade, com a maior falta em laranja. Ao passar o mouse: % da meta, realizado e meta |
+| Coluna | Título Crescimento por Unidade (M61) | Crescimento de Faturamento Faturado ao lado do de Atendimentos, nas mesmas unidades |
+| Tabela | Realizado e meta por unidade | Situação, Faturado, Atendimentos, metas, % da meta, Exames Realizados e o crescimento deles |
 
 **Como a página se comporta:**
 
@@ -90,14 +106,13 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 | Visual | Título ou rótulo | O que mostra |
 |---|---|---|
-| Caixa de texto | Quem atendemos e de onde vêm os novos? | Título e avisos de leitura |
+| Caixa de texto | Título Pacientes (M62) | A conclusão da página, que muda com os filtros, e os avisos |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão com 3 indicadores | Pacientes Cadastrados, Pacientes Atendidos, Pacientes Novos | Atendidos e Novos trazem as variações contra o mês e o ano anteriores |
-| Linha | Pacientes Atendidos e Novos por mês | Uma linha para cada medida |
-| Linha | Pacientes Cadastrados por mês (acumulado) | O tamanho da base no fim de cada mês |
-| Coluna | Pacientes Atendidos por faixa etária | Pela idade na data do atendimento |
-| Linha | Pacientes Atendidos por mês e faixa etária | Uma linha por faixa |
-| Matriz | Pacientes Atendidos e Novos por cidade e bairro | Cidade e, dentro dela, bairro, com barras |
+| Cartão com 3 indicadores | Pacientes Atendidos, Pacientes Novos, Pacientes Cadastrados (acumulado) | Atendidos e Novos trazem as variações contra o mês e o ano anteriores |
+| Linha | Título Pacientes por Mês (M63) | Atendidos e Novos por mês |
+| Coluna | Título Faixa Etária (M64) | Atendidos pela idade na data do atendimento, com a maior faixa em laranja |
+| Linha | Pacientes Cadastrados por mês | O tamanho da base no fim de cada mês |
+| Matriz | Título Bairros (M66) | Novos e Atendidos por cidade e bairro, com barras, do bairro com mais novos para o com menos |
 
 **Como a página se comporta:**
 
@@ -116,14 +131,13 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 | Visual | Título ou rótulo | O que mostra |
 |---|---|---|
-| Caixa de texto | Os laudos saem no prazo? Onde atrasam? | Título e avisos de leitura |
+| Caixa de texto | Título Laudos (M69) | A conclusão da página, que muda com os filtros, e os avisos |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão com 3 indicadores | % Laudos no Prazo, Laudos Liberados, Laudos Liberados no Prazo | O resultado do período |
-| Cartão | Laudos Pendentes (fora do %) | Contados à parte |
-| Linha | % Laudos no Prazo por mês: Interno x Apoio | Uma linha para cada tipo de realização |
-| Coluna | % Laudos no Prazo: Interno x Apoio | O resultado do período |
-| Coluna | Laudos Pendentes por mês do atendimento | De quando são os pendentes |
-| Tabela | Prazo e pendências por setor | % no prazo com barra, liberados, liberados no prazo e pendentes, do menor % para o maior |
+| Cartão com 3 indicadores | % Laudos no Prazo, Laudos Liberados, Laudos Pendentes (fora do %) | O % traz Interno e Apoio separados. Liberados traz quantos saíram no prazo |
+| Linha | Título Laudos por Mês (M70) | % no prazo, Interno e Apoio. O eixo não começa em zero |
+| Coluna | Título Pendentes por Mês (M73) | De quando são os pendentes |
+| Barra | Título Setores (M71) | % no prazo por setor, do menor para o maior. Ao passar o mouse: liberados, no prazo, Interno e Apoio |
+| Barra | Título Pendentes por Setor (M74) | Pendentes por setor, do maior para o menor |
 
 **Como a página se comporta:**
 

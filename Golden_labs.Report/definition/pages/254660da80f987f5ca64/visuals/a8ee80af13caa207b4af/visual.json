@@ -4,10 +4,10 @@
   "position": {
     "x": 32,
     "y": 732,
-    "z": 9000,
+    "z": 8000,
     "height": 316,
     "width": 916,
-    "tabOrder": 9000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -66,14 +66,53 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
@@ -98,8 +137,20 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Recebido Previsto"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Recebido Previsto por mês (ignora os filtros de Ano e Mês)'"
+                  "Value": "true"
                 }
               }
             }
@@ -112,7 +163,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Faturamento Recebido Previsto por mês, em R$. Ignora os filtros de Ano e Mês.'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -125,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento recebido previsto por mês depois da última data com dados. Ignora os filtros de ano e mês'"
+                  "Value": "'Faturamento Recebido Previsto por mês. Ignora os filtros de ano e mês'"
                 }
               }
             }

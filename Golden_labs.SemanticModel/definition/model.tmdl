@@ -24,6 +24,7 @@ ref table f_meta
 ref table Calendário
 ref table _Medidas
 ref table 'Comparação de Período'
+ref table 'Comparar Gráficos'
 
 ref cultureInfo pt-BR
 

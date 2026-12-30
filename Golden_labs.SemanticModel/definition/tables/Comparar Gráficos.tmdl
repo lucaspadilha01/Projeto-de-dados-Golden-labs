@@ -1,0 +1,29 @@
+/// Opções dos botões que escolhem com o que os gráficos da Visão Geral são comparados. Não se relaciona com nenhuma tabela
+table 'Comparar Gráficos'
+	lineageTag: 6eef8fe3-e351-56ab-9b70-2c73e2d75c5f
+
+	/// Meta, Ano anterior ou Ambos
+	column 'Comparar com'
+		lineageTag: 19dbb950-fcdb-53c5-a185-7815b5cf617a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comparar com]
+		sortByColumn: Ordem
+
+	column Ordem
+		isHidden
+		formatString: 0
+		lineageTag: d68bdc6b-f0cf-5f8b-b9eb-8643217b25ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+	partition 'Comparar Gráficos' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Comparar com", STRING,
+				    "Ordem", INTEGER,
+				    { { "Meta", 1 }, { "Ano anterior", 2 }, { "Ambos", 3 } }
+				)
+

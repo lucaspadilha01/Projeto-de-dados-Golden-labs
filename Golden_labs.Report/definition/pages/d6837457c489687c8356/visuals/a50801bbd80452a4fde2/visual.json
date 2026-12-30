@@ -6,7 +6,7 @@
     "y": 392,
     "z": 7000,
     "height": 316,
-    "width": 602,
+    "width": 916,
     "tabOrder": 7000
   },
   "visual": {
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "_Medidas.Pacientes Atendidos",
-              "nativeQueryRef": "Pacientes Atendidos"
+              "nativeQueryRef": "Pacientes Atendidos",
+              "displayName": "Atendidos"
             },
             {
               "field": {
@@ -60,7 +61,8 @@
                 }
               },
               "queryRef": "_Medidas.Pacientes Novos",
-              "nativeQueryRef": "Pacientes Novos"
+              "nativeQueryRef": "Pacientes Novos",
+              "displayName": "Novos"
             }
           ]
         }
@@ -80,11 +82,48 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A7692'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pacientes Atendidos"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E07A2E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pacientes Novos"
+          }
+        }
+      ],
       "valueAxis": [
         {
           "properties": {
@@ -92,6 +131,33 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -105,8 +171,20 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Pacientes por Mês"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Pacientes Atendidos e Novos por mês'"
+                  "Value": "true"
                 }
               }
             }
@@ -119,7 +197,26 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Aviso Mês Aberto"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

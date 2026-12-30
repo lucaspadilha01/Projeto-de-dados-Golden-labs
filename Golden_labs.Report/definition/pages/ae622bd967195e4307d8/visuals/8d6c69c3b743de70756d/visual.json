@@ -3,14 +3,14 @@
   "name": "8d6c69c3b743de70756d",
   "position": {
     "x": 32,
-    "y": 368,
+    "y": 392,
     "z": 7000,
-    "height": 250,
+    "height": 316,
     "width": 916,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,16 +42,32 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Meta Faturamento"
+                  "Property": "Falta para a Meta Faturamento"
                 }
               },
-              "queryRef": "_Medidas.% Meta Faturamento",
-              "nativeQueryRef": "% Meta Faturamento"
+              "queryRef": "_Medidas.Falta para a Meta Faturamento",
+              "nativeQueryRef": "Falta para a Meta Faturamento",
+              "displayName": "Falta para a meta"
             }
           ]
         },
         "Tooltips": {
           "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Meta Faturamento"
+                }
+              },
+              "queryRef": "_Medidas.% Meta Faturamento",
+              "nativeQueryRef": "% Meta Faturamento",
+              "displayName": "% da meta"
+            },
             {
               "field": {
                 "Measure": {
@@ -78,21 +94,8 @@
                 }
               },
               "queryRef": "_Medidas.Meta Faturamento Proporcional",
-              "nativeQueryRef": "Meta Faturamento Proporcional"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Meta Faturamento"
-                }
-              },
-              "queryRef": "_Medidas.Meta Faturamento",
-              "nativeQueryRef": "Meta Faturamento"
+              "nativeQueryRef": "Meta Faturamento Proporcional",
+              "displayName": "Meta do período"
             }
           ]
         }
@@ -107,7 +110,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "% Meta Faturamento"
+                "Property": "Falta para a Meta Faturamento"
               }
             },
             "direction": "Descending"
@@ -115,14 +118,119 @@
         ]
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Cor Falta para a Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Falta para a Meta"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'% da meta de Faturamento Faturado por unidade'"
+                  "Value": "true"
                 }
               }
             }
@@ -135,7 +243,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quanto falta para a meta de Faturamento Faturado, em R$. Laranja: a maior falta.'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -148,7 +270,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% da meta de Faturamento Faturado por unidade, da maior para a menor'"
+                  "Value": "'Quanto falta para a meta por unidade, da maior falta para a menor'"
                 }
               }
             }

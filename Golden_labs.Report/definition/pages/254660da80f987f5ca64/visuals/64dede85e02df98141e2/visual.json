@@ -51,12 +51,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% SUS no Faturamento Faturado"
+                  "Property": "Taxas no Faturamento Faturado"
                 }
               },
-              "queryRef": "_Medidas.% SUS no Faturamento Faturado",
-              "nativeQueryRef": "% SUS no Faturamento Faturado",
-              "displayName": "% SUS no Faturado"
+              "queryRef": "_Medidas.Taxas no Faturamento Faturado",
+              "nativeQueryRef": "Taxas no Faturamento Faturado",
+              "displayName": "Taxas no Faturado"
             },
             {
               "field": {
@@ -66,12 +66,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Taxas no Faturamento Faturado"
+                  "Property": "% SUS no Faturamento Faturado"
                 }
               },
-              "queryRef": "_Medidas.Taxas no Faturamento Faturado",
-              "nativeQueryRef": "Taxas no Faturamento Faturado",
-              "displayName": "Taxas no Faturado"
+              "queryRef": "_Medidas.% SUS no Faturamento Faturado",
+              "nativeQueryRef": "% SUS no Faturamento Faturado",
+              "displayName": "% SUS no Faturado (ignora convênio)"
             }
           ]
         }
@@ -149,7 +149,7 @@
               }
             ],
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-2ab40b92-986a-c689-5e24-d29b90bb9a7d",
+            "id": "field-6369a837-2101-5614-b0ea-af51faa18755",
             "order": 0
           }
         },
@@ -163,7 +163,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% vs Ano Anterior (total) Faturamento Faturado"
+                  "Property": "% Crescimento Mesmas Unidades Faturamento Faturado"
                 }
               }
             }
@@ -177,8 +177,36 @@
               }
             ],
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-86b1bddc-b909-7052-8d7a-ae4e982e1fa6",
+            "id": "field-835f8ed8-efa3-505f-8937-9791fb0efaf1",
             "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Crescimento Total Faturamento Faturado"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-b0e83232-1a0f-5457-9056-fbdba0fc24d1",
+            "order": 2
           }
         },
         {
@@ -205,7 +233,7 @@
               }
             ],
             "metadata": "_Medidas.Taxas no Faturamento Faturado",
-            "id": "field-9a4759ff-34ef-5807-5956-6fe5c52a92b3",
+            "id": "field-d2a58bb7-10ad-58ff-be91-ba932e8ecc9d",
             "order": 0
           }
         }
@@ -230,7 +258,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-2ab40b92-986a-c689-5e24-d29b90bb9a7d"
+            "id": "field-6369a837-2101-5614-b0ea-af51faa18755"
           }
         },
         {
@@ -245,14 +273,36 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs ano anterior (total)'"
+                  "Value": "'mesmas unid. vs ano'"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-86b1bddc-b909-7052-8d7a-ae4e982e1fa6"
+            "id": "field-835f8ed8-efa3-505f-8937-9791fb0efaf1"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'total vs ano'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-b0e83232-1a0f-5457-9056-fbdba0fc24d1"
           }
         },
         {
@@ -274,7 +324,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Taxas no Faturamento Faturado",
-            "id": "field-9a4759ff-34ef-5807-5956-6fe5c52a92b3"
+            "id": "field-d2a58bb7-10ad-58ff-be91-ba932e8ecc9d"
           }
         }
       ],
@@ -304,6 +354,22 @@
             }
           }
         }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -326,7 +392,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento faturado com variações, faturamento recebido, participação do SUS e taxas no período'"
+                  "Value": "'Faturamento Faturado com variações, Faturamento Recebido, taxas e participação do SUS'"
                 }
               }
             }

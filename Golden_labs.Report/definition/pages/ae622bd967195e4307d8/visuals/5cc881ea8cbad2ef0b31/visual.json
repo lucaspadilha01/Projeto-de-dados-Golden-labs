@@ -5,7 +5,7 @@
     "x": 32,
     "y": 168,
     "z": 6000,
-    "height": 176,
+    "height": 200,
     "width": 1856,
     "tabOrder": 6000
   },
@@ -57,37 +57,7 @@
               },
               "queryRef": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
               "nativeQueryRef": "% Crescimento Mesmas Unidades Faturamento Faturado",
-              "displayName": "% Cresc. Mesmas Unidades: Faturado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "% Crescimento Mesmas Unidades Atendimentos"
-                }
-              },
-              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-              "nativeQueryRef": "% Crescimento Mesmas Unidades Atendimentos",
-              "displayName": "% Cresc. Mesmas Unidades: Atend."
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "% Crescimento Mesmas Unidades Exames Realizados"
-                }
-              },
-              "queryRef": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
-              "nativeQueryRef": "% Crescimento Mesmas Unidades Exames Realizados",
-              "displayName": "% Cresc. Mesmas Unidades: Exames"
+              "displayName": "% Crescimento Mesmas Unidades: Faturado"
             },
             {
               "field": {
@@ -115,14 +85,14 @@
             "maxTiles": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "4L"
                 }
               }
             },
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "4L"
                 }
               }
             },
@@ -180,7 +150,7 @@
               }
             ],
             "metadata": "_Medidas.% Meta Faturamento",
-            "id": "field-68402add-9e15-0fd0-24d7-25eab5a653d9",
+            "id": "field-9c38f1e2-ebcd-540b-806f-b303c85fe6c9",
             "order": 0
           }
         },
@@ -208,8 +178,36 @@
               }
             ],
             "metadata": "_Medidas.% Meta Faturamento",
-            "id": "field-330099c4-6c82-42e2-d139-32c69d5958a4",
+            "id": "field-eb1df037-12c6-5d5d-a099-f7c78681d508",
             "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Falta para a Meta Faturamento"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.% Meta Faturamento",
+            "id": "field-a7dd1117-271d-5a91-9ebe-f013bae8fa38",
+            "order": 2
           }
         },
         {
@@ -236,7 +234,7 @@
               }
             ],
             "metadata": "_Medidas.% Meta Atendimentos",
-            "id": "field-5aab437d-fadc-7fce-fadd-c15802d92d0a",
+            "id": "field-ec0314a4-54e1-570a-824a-c761266e9175",
             "order": 0
           }
         },
@@ -264,7 +262,7 @@
               }
             ],
             "metadata": "_Medidas.% Meta Atendimentos",
-            "id": "field-a3e6bc52-981c-addf-dd75-8090e9eceff6",
+            "id": "field-17632cd2-476f-55bb-9e8b-5ecb58f0faad",
             "order": 1
           }
         },
@@ -278,7 +276,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Faturamento Faturado Mesmas Unidades"
+                  "Property": "% Crescimento Mesmas Unidades Atendimentos"
                 }
               }
             }
@@ -292,7 +290,7 @@
               }
             ],
             "metadata": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
-            "id": "field-705dc360-d1f8-a820-5484-c8f892679a7f",
+            "id": "field-964c7285-7bc5-5cdd-8a3d-f82702b2ade4",
             "order": 0
           }
         },
@@ -306,7 +304,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Faturamento Faturado Mesmas Unidades Ano Anterior"
+                  "Property": "% Crescimento Mesmas Unidades Exames Realizados"
                 }
               }
             }
@@ -320,7 +318,7 @@
               }
             ],
             "metadata": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
-            "id": "field-018cf436-0a7a-aac3-a16c-d64c071f28b8",
+            "id": "field-9dc75c76-8eb7-55eb-a761-d5283e44954e",
             "order": 1
           }
         },
@@ -334,7 +332,7 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Atendimentos Mesmas Unidades"
+                  "Property": "% vs Ano Anterior (total) Atendimentos"
                 }
               }
             }
@@ -347,93 +345,9 @@
                 }
               }
             ],
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-            "id": "field-9713dfdc-129d-5a18-bb42-03fb867532a1",
+            "metadata": "_Medidas.% Crescimento Total Faturamento Faturado",
+            "id": "field-6101dcb2-31c6-5554-963c-f37f27482a9d",
             "order": 0
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Atendimentos Mesmas Unidades Ano Anterior"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-            "id": "field-2f37b726-f93e-ff94-d493-47e2129389cd",
-            "order": 1
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Exames Realizados Mesmas Unidades"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
-            "id": "field-01ddc56d-c3d6-2374-e702-e89ed6aeddd2",
-            "order": 0
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Exames Realizados Mesmas Unidades Ano Anterior"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
-            "id": "field-78f83c2f-7a92-9c65-f1b8-ace992d51c78",
-            "order": 1
           }
         }
       ],
@@ -457,7 +371,7 @@
           },
           "selector": {
             "metadata": "_Medidas.% Meta Faturamento",
-            "id": "field-68402add-9e15-0fd0-24d7-25eab5a653d9"
+            "id": "field-9c38f1e2-ebcd-540b-806f-b303c85fe6c9"
           }
         },
         {
@@ -479,7 +393,29 @@
           },
           "selector": {
             "metadata": "_Medidas.% Meta Faturamento",
-            "id": "field-330099c4-6c82-42e2-d139-32c69d5958a4"
+            "id": "field-eb1df037-12c6-5d5d-a099-f7c78681d508"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Falta'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Meta Faturamento",
+            "id": "field-a7dd1117-271d-5a91-9ebe-f013bae8fa38"
           }
         },
         {
@@ -501,7 +437,7 @@
           },
           "selector": {
             "metadata": "_Medidas.% Meta Atendimentos",
-            "id": "field-5aab437d-fadc-7fce-fadd-c15802d92d0a"
+            "id": "field-ec0314a4-54e1-570a-824a-c761266e9175"
           }
         },
         {
@@ -523,7 +459,7 @@
           },
           "selector": {
             "metadata": "_Medidas.% Meta Atendimentos",
-            "id": "field-a3e6bc52-981c-addf-dd75-8090e9eceff6"
+            "id": "field-17632cd2-476f-55bb-9e8b-5ecb58f0faad"
           }
         },
         {
@@ -538,14 +474,14 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Atual'"
+                  "Value": "'Atendimentos'"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
-            "id": "field-705dc360-d1f8-a820-5484-c8f892679a7f"
+            "id": "field-964c7285-7bc5-5cdd-8a3d-f82702b2ade4"
           }
         },
         {
@@ -560,14 +496,14 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ano anterior'"
+                  "Value": "'Exames Realizados'"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Medidas.% Crescimento Mesmas Unidades Faturamento Faturado",
-            "id": "field-018cf436-0a7a-aac3-a16c-d64c071f28b8"
+            "id": "field-9dc75c76-8eb7-55eb-a761-d5283e44954e"
           }
         },
         {
@@ -582,80 +518,14 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Atual'"
+                  "Value": "'Atendimentos'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-            "id": "field-9713dfdc-129d-5a18-bb42-03fb867532a1"
-          }
-        },
-        {
-          "properties": {
-            "titleContentType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'custom'"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ano anterior'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Atendimentos",
-            "id": "field-2f37b726-f93e-ff94-d493-47e2129389cd"
-          }
-        },
-        {
-          "properties": {
-            "titleContentType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'custom'"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Atual'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
-            "id": "field-01ddc56d-c3d6-2374-e702-e89ed6aeddd2"
-          }
-        },
-        {
-          "properties": {
-            "titleContentType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'custom'"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ano anterior'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.% Crescimento Mesmas Unidades Exames Realizados",
-            "id": "field-78f83c2f-7a92-9c65-f1b8-ace992d51c78"
+            "metadata": "_Medidas.% Crescimento Total Faturamento Faturado",
+            "id": "field-6101dcb2-31c6-5554-963c-f37f27482a9d"
           }
         }
       ],
@@ -723,7 +593,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Percentual da meta com o realizado e a meta do período, crescimento contra o ano anterior nas mesmas unidades e crescimento total'"
+                  "Value": "'Percentual da meta com realizado e meta, crescimento de mesmas unidades e crescimento total'"
                 }
               }
             }

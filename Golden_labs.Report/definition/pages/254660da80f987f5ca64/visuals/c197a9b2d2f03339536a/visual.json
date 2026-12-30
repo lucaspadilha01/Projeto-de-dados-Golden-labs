@@ -70,7 +70,8 @@
                 }
               },
               "queryRef": "_Medidas.Faturamento Faturado",
-              "nativeQueryRef": "Faturamento Faturado"
+              "nativeQueryRef": "Faturamento Faturado",
+              "displayName": "Faturado"
             },
             {
               "field": {
@@ -84,7 +85,8 @@
                 }
               },
               "queryRef": "_Medidas.Faturamento Recebido",
-              "nativeQueryRef": "Faturamento Recebido"
+              "nativeQueryRef": "Faturamento Recebido",
+              "displayName": "Recebido"
             }
           ]
         }
@@ -127,6 +129,77 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#BFC5CD'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Faturamento Faturado"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -135,8 +208,47 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Título Convênios"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Faturado e Recebido por convênio'"
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recebido segue o prazo do contrato; até abr/2025 é parcial.'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -149,7 +261,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento faturado e recebido por convênio, com o prazo de pagamento e o status do contrato'"
+                  "Value": "'Faturamento Faturado e Recebido por convênio, com prazo e status'"
                 }
               }
             }
