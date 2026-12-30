@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `1659341`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `33d8044`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -696,7 +696,7 @@ CALCULATE (
 
 **O que é:** Variação de Pacientes Atendidos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
-**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO · **Página:** Visão Geral; Pacientes · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Só com um único mês selecionado; com mais de um, fica vazia. Fica vazia com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
@@ -710,7 +710,7 @@ CALCULATE (
 
 **O que é:** Variação de Pacientes Novos contra o mês anterior, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no mês passado?<br>
-**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO · **Página:** Visão Geral; Pacientes · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Só com um único mês selecionado; com mais de um, fica vazia. Fica vazia com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
@@ -815,7 +815,7 @@ RETURN
 
 **O que é:** Variação de Pacientes Atendidos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
-**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO · **Página:** Visão Geral; Pacientes · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34). Fica vazia com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
@@ -835,7 +835,7 @@ RETURN
 
 **O que é:** Variação de Pacientes Novos contra o mesmo período do ano anterior, com a empresa inteira, incluindo unidades novas, até o mesmo dia se o mês estiver aberto<br>
 **Pergunta que responde:** Estamos melhor ou pior que no ano passado?<br>
-**Dono:** CEO · **Página:** Visão Geral · **Formato:** `+0.0%;-0.0%;0.0%`<br>
+**Dono:** CEO · **Página:** Visão Geral; Pacientes · **Formato:** `+0.0%;-0.0%;0.0%`<br>
 **Exceções:** Fica vazia quando o período inclui 2025, porque não há dados de 2024 para comparar (mesma proteção da M34). Fica vazia com menos de 10 pacientes no grupo (LGPD)
 
 ```dax
