@@ -47,6 +47,13 @@
         "outspace": [{ "color": { "solid": { "color": "#F3F8FA" } }, "transparency": 0 }]
       }
     },
+    "cardVisual": {
+      "*": {
+        "value": [{ "$id": "default", "fontFamily": "Segoe UI Semibold", "fontSize": 28, "fontColor": { "solid": { "color": "#004D56" } } }],
+        "outline": [{ "$id": "default", "show": false }],
+        "borderCustom": [{ "$id": "default", "show": false }]
+      }
+    },
     "lineChart": {
       "*": {
         "labels": [{ "show": false }],
