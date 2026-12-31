@@ -1,62 +1,93 @@
 # Golden Labs: painel de gestão em Power BI
 
-Painel de gestão único para o **Golden Labs**, um laboratório de análises clínicas **fictício** do Rio de Janeiro. O objetivo é que a diretoria olhe sempre o mesmo número e pare de discutir qual planilha está certa.
+Um laboratório com 9 unidades, coleta em domicílio, 16 planos de convênio e uma diretoria que passava as reuniões discutindo qual planilha estava certa. Este projeto troca as planilhas por **um painel único, com cada número definido por escrito**.
 
-O projeto usa Power BI no formato PBIP, com versionamento em Git e GitHub e apoio do Claude Code.
+> [!NOTE]
+> Projeto de portfólio. O laboratório, as pessoas e os dados são fictícios.
 
-## Sumário
+![Página Visão Geral: faturamento, atendimentos, ticket médio e pacientes, com a comparação contra a meta](Docs/imagens/visao-geral.png)
 
-- [O negócio](#o-negócio)
-- [Situação do projeto](#situação-do-projeto)
-- [Números de confiança](#números-de-confiança)
-- [Documentação](#documentação)
-- [Como abrir o projeto](#como-abrir-o-projeto)
-- [Dados](#dados)
-- [Estrutura do repositório](#estrutura-do-repositório)
-- [Pendências](#pendências)
-- [Fora do escopo](#fora-do-escopo)
-
-## O negócio
-
-- **9 unidades:** Centro, Copacabana, Botafogo, Tijuca, Barra da Tijuca, Méier, Campo Grande, Niterói (Icaraí) e **Recreio**, inaugurada em março de 2026.
-- **Coleta domiciliar:** uma equipe que vai até a casa do paciente.
-- **Cerca de 60 mil atendimentos por ano**, de pacientes particulares e de 16 convênios, incluindo o SUS.
-
-O painel responde a perguntas como:
-
-- Quanto faturamos e quanto vamos receber?
-- Quantos pacientes atendemos, e quantos são novos?
-- Que unidade está batendo a meta?
-- Os laudos estão saindo no prazo?
-
-## Situação do projeto
-
-O modelo semântico, as medidas e o tema estão prontos. As páginas estão em construção:
-
-| Página | Para quem | Situação |
-|---|---|---|
-| Visão Geral | CEO | Montada, em validação |
-| Financeiro | CFO (só diretoria) | Montada, em validação |
-| Unidades e Metas | Diretoria e gerentes | Montada, em validação |
-| Pacientes | Diretoria e marketing | Montada, em validação |
-| Laudos | Diretoria e operação | Montada, em validação |
-
-## Números de confiança
-
-- **Critério de aceite:** Faturamento Faturado de 2025 = **R$ 4.237.874,85**, o fechamento contábil da CFO. O modelo bate com esse valor, como registra a [auditoria de 30/12/2026](<Silver/auditoria/2026-12-30 auditoria.md>).
-- **Período dos dados:** 02/01/2025 a 10/12/2026. Dezembro de 2026 está incompleto.
-
-## Documentação
-
-| Documento | O que tem |
+| O que tem aqui | Quanto |
 |---|---|
-| [Visão geral da documentação](Docs/README.md) | Ponto de partida e índice |
-| [Modelo](Docs/modelo.md) | Diagrama, tabelas, relacionamentos e colunas calculadas |
-| [Medidas](Docs/medidas.md) | O que cada medida significa, quando não usar e o DAX |
-| [Relatório](Docs/relatorio.md) | As páginas: o que existe e o que falta |
-| [Ata da reunião](<Silver/2026-12-14 Reunião diretoria - painel de gestão - ata.md>) | Definições e decisões da diretoria |
-| [Catálogo de medidas](Silver/catalogo-de-medidas.csv) | Fonte da verdade das medidas |
-| [Regras do projeto](CLAUDE.md) | Regras de negócio, arquitetura e convenções |
+| Linhas de atendimento analisadas | 502.962, de janeiro de 2025 a dezembro de 2026 |
+| Modelo | Esquema estrela, com 2 tabelas fato, 5 dimensões e calendário |
+| Medidas DAX | 81, todas documentadas |
+| Páginas | 5, cada uma para um público |
+| Conferência | Faturamento de 2025 igual ao fechamento contábil: **R$ 4.237.874,85** |
+
+**Ferramentas:** Power BI (PBIP, TMDL e PBIR), DAX, Power Query, Git e GitHub, com o Claude Code como assistente.
+
+## As páginas
+
+O título de cada página e de quase todos os gráficos é uma medida: ele diz a conclusão e muda com os filtros. O laranja marca o ponto que pede atenção ou separa a segunda linha de um gráfico.
+
+### Visão Geral
+
+**Para o CEO: estamos no ritmo da meta?** É a página da imagem acima.
+
+- **Cartões:** quanto o laboratório faturou, quantas visitas recebeu, quanto cada visita rende e quantas pessoas atendeu.
+- **Botões:** comparam os gráficos com a meta, com o ano anterior ou com os dois.
+- **Barras:** quanto falta, em reais, para cada unidade chegar à meta.
+
+### Financeiro
+
+**Para a CFO: quanto faturamos e quando esse dinheiro entra?**
+
+![Página Financeiro: faturado e recebido por mês, previsão de recebimento e tabela por convênio](Docs/imagens/financeiro.png)
+
+- **Faturado e Recebido:** o Faturado conta na data do atendimento. O Recebido conta quando o convênio deve pagar, em até 120 dias.
+- **Recebido Previsto:** o que ainda vai entrar dos atendimentos já feitos, mês a mês.
+- **Tabela:** o peso e o prazo de pagamento de cada convênio.
+
+### Unidades e Metas
+
+**Para a diretoria: quem está batendo a meta e quem está crescendo?**
+
+![Página Unidades e Metas: percentual da meta, falta para a meta e crescimento por unidade](Docs/imagens/unidades-e-metas.png)
+
+- **% da meta:** no mês em andamento, a meta é proporcional aos dias úteis que já passaram.
+- **Crescimento de mesmas unidades:** compara só as unidades que existiam nos dois anos. A unidade inaugurada em 2026 fica fora, para não inflar o resultado.
+- **Faturamento ao lado de atendimentos:** separa o crescimento que veio de mais visitas do que veio de preço.
+
+### Pacientes
+
+**Para a diretoria e o marketing: quem atendemos e de onde vem quem é novo?**
+
+![Página Pacientes: atendidos e novos por mês, faixa etária e bairros](Docs/imagens/pacientes.png)
+
+- **Três contagens separadas:** cadastrados (a base toda), atendidos (vieram no período) e novos (cadastrados e atendidos no período).
+- **Faixa etária:** a idade no dia do atendimento, não a de hoje.
+- **Bairros:** onde moram os pacientes novos. Grupos com menos de 10 pessoas não aparecem, por privacidade.
+
+### Laudos
+
+**Para a operação: os resultados saem no prazo?**
+
+![Página Laudos: percentual no prazo, laboratório interno e de apoio, setores e pendentes](Docs/imagens/laudos.png)
+
+- **% no prazo:** conta em dias úteis, sem sábados nem feriados do Rio de Janeiro.
+- **Interno e Apoio:** separa os exames feitos no laboratório dos enviados a um parceiro.
+- **Pendentes:** ficam fora do percentual, mas aparecem à parte.
+
+## Como foi construído
+
+1. **Reunião e ata.** A [transcrição](<Bronze/2026-12-14 Reunião diretoria - painel de gestão.md>) virou uma [ata](<Silver/2026-12-14 Reunião diretoria - painel de gestão - ata.md>) em que cada regra aponta para o minuto da fala.
+2. **Catálogo de medidas.** Cada número foi definido no [catálogo](Silver/catalogo-de-medidas.csv) antes de existir no Power BI.
+3. **Modelo e medidas.** O esquema estrela e o DAX saem do catálogo. A [documentação do modelo](Docs/modelo.md) traz o diagrama.
+4. **Páginas.** Cada uma começou por um [plano](_brief/) com o público e a pergunta a responder.
+5. **Auditoria.** Uma [lista fixa de regras](.claude/skills/auditoria-modelo/SKILL.md) verifica o modelo e o relatório, e os totais são recalculados direto dos arquivos de origem. A [última auditoria](<Silver/auditoria/2026-12-30 auditoria 2.md>) terminou sem erros.
+
+O Claude Code trabalhou com regras escritas no [CLAUDE.md](CLAUDE.md) e com [instruções próprias para cada etapa](.claude/skills/), que fazem parte deste repositório.
+
+## Decisões que mudam os números
+
+| Situação | O que o painel faz |
+|---|---|
+| "Faturamento" pode significar duas coisas | O termo nunca aparece sozinho: é sempre Faturado ou Recebido |
+| A tabela de preços dá cerca de 40% a mais que o cobrado | Usa só o valor cobrado no atendimento |
+| Dezembro de 2026 só tem dados até o dia 10 | Compara com os mesmos dias do ano ou do mês anterior |
+| Uma visita pode ter vários exames | Conta visitas, não linhas da tabela |
+| Um convênio encerrado teve movimento em 2025 | O histórico inclui os contratos encerrados |
 
 ## Como abrir o projeto
 
@@ -71,63 +102,27 @@ Você precisa do Power BI Desktop e do Git, no Windows.
 2. Abra `Golden_labs.pbip` no Power BI Desktop.
 3. Em **Transformar dados → Editar parâmetros**, troque `Pasta_Dataset` pelo caminho completo da pasta `02.Dataset` no seu computador, com a barra `\` no final.
 4. Clique em **Atualizar**.
-5. Confira o critério de aceite: Faturamento Faturado de 2025 = R$ 4.237.874,85.
+5. Confira: o Faturamento Faturado de 2025 deve ser R$ 4.237.874,85.
 
 > [!IMPORTANT]
 > Feche o Power BI Desktop antes de editar os arquivos do projeto. Ao salvar, ele sobrescreve o que foi mudado por fora.
 
-## Dados
+## O que tem em cada pasta
 
-Os arquivos ficam em `02.Dataset/`.
-
-| Arquivo | O que tem |
+| Pasta | Conteúdo |
 |---|---|
-| `f_atendimento.csv` | Cada item (exame ou taxa) de cada atendimento |
-| `f_meta.csv` | A meta mensal de cada unidade |
-| `d_paciente.csv` | Os pacientes (sem nome nem documento) |
-| `d_unidade.csv` | As unidades |
-| `d_recepcionista.csv` | A equipe de recepção |
-| `d_convenio.csv` | Os convênios e planos |
-| `d_procedimento.csv` | O catálogo de exames e taxas |
-| `feriados_rj.csv` | Os feriados do Rio de Janeiro |
+| [02.Dataset](02.Dataset/) | Os dados, em CSV |
+| [Bronze](Bronze/) | A transcrição da reunião |
+| [Silver](Silver/) | Ata, catálogo de medidas, matriz do modelo e auditorias |
+| [Golden_labs.SemanticModel](Golden_labs.SemanticModel/) | O modelo de dados e as medidas |
+| [Golden_labs.Report](Golden_labs.Report/) | As páginas e o tema visual |
+| [Docs](Docs/README.md) | Documentação do [modelo](Docs/modelo.md), das [medidas](Docs/medidas.md) e do [relatório](Docs/relatorio.md) |
+| [_brief](_brief/) | O plano de cada página |
+| [.claude/skills](.claude/skills/) | As instruções usadas pelo Claude Code em cada etapa |
 
-**Privacidade (LGPD):** a regra do projeto é mostrar só dados agregados, com no mínimo 10 pacientes por grupo.
+## Limites e próximos passos
 
-## Estrutura do repositório
-
-```text
-.
-├── Golden_labs.pbip              # abre o projeto no Power BI Desktop
-├── Golden_labs.SemanticModel/    # modelo semântico (TMDL)
-│   └── definition/
-│       ├── model.tmdl            # configurações e lista de tabelas
-│       ├── relationships.tmdl    # relacionamentos
-│       ├── expressions.tmdl      # parâmetros e consultas
-│       └── tables/               # um arquivo por tabela
-├── Golden_labs.Report/           # relatório (PBIR)
-│   ├── definition/
-│   │   ├── report.json           # configurações e tema
-│   │   └── pages/                # uma pasta por página, um arquivo por visual
-│   └── StaticResources/          # temas
-├── 02.Dataset/                   # dados em CSV
-├── Bronze/                       # transcrição da reunião
-├── Silver/                       # ata, bus matrix, catálogo e auditoria
-├── Docs/                         # documentação gerada a partir do projeto
-├── _brief/                       # plano aprovado das páginas
-├── .claude/skills/               # instruções de trabalho do Claude Code
-├── CLAUDE.md                     # regras do projeto
-└── AGENTS.md                     # aponta para o CLAUDE.md
-```
-
-## Pendências
-
-- Conferir as cinco páginas com as áreas.
-- Conferir à mão uma amostra do % Laudos no Prazo, que é critério de aceite.
-- Confirmar com a CFO se as medidas de faturamento, atendimentos e exames também devem ficar vazias em grupos com menos de 10 pacientes. Hoje, só as de pacientes e de laudos ficam.
-- Definir quem responde pela meta da Coleta Domiciliar.
-
-## Fora do escopo
-
-- Bot de WhatsApp (fase 2)
-- Acesso por unidade para os gerentes (segunda entrega)
-- Glosa, atraso de operadora e baixa real: o Faturamento Recebido é previsão pelo contrato
+- O Faturamento Recebido é uma previsão pelo prazo do contrato, não o dinheiro que entrou de fato.
+- Falta conferir à mão uma amostra dos laudos no prazo.
+- Ficaram para uma segunda fase um assistente no WhatsApp e o acesso separado por unidade para os gerentes.
+- As pendências completas estão na [documentação](Docs/README.md#pendências).

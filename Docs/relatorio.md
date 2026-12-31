@@ -1,6 +1,6 @@
 # Relatório
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `abd4e2e`. Não edite à mão: gere de novo.
 
 **Situação:** as cinco páginas aprovadas estão montadas.
 
@@ -9,6 +9,8 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 ## Páginas que existem
 
 ### Visão Geral
+
+![Página Visão Geral](imagens/visao-geral.png)
 
 **Para quem:** CEO
 
@@ -31,9 +33,11 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 - A comparação com o ano anterior fica vazia quando o período inclui 2025, porque não há dados de 2024.
 - O ano inicial é fixo: em 2027, é preciso trocar a seleção e salvar.
 
-**Falta:** a variação de Pacientes Novos e a dos % da meta contra o mês e o ano anteriores (M39, M40, M41, M46, M47 e M48), que estavam na versão anterior da página.
+**Falta:** a variação contra o mês e o ano anteriores de Pacientes Novos (M39 e M46, que estão na página Pacientes) e dos % da meta (M40, M41, M47 e M48, que não estão em nenhuma página).
 
 ### Financeiro
+
+![Página Financeiro](imagens/financeiro.png)
 
 **Para quem:** CFO (só diretoria)
 
@@ -61,6 +65,8 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 
 ### Unidades e Metas
 
+![Página Unidades e Metas](imagens/unidades-e-metas.png)
+
 **Para quem:** Diretoria. Os gerentes entram na segunda entrega
 
 **Filtros:** Ano, Mês, Unidade e Convênio. Abre em 2026, com todos os meses.
@@ -84,6 +90,8 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 **Falta:** nada do que o catálogo prevê para esta página.
 
 ### Pacientes
+
+![Página Pacientes](imagens/pacientes.png)
 
 **Para quem:** Diretoria e marketing
 
@@ -109,6 +117,8 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 **Falta:** nada do que o catálogo prevê para esta página.
 
 ### Laudos
+
+![Página Laudos](imagens/laudos.png)
 
 **Para quem:** Diretoria e operação
 

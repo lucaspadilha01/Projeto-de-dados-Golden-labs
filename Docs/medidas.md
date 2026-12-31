@@ -1,6 +1,6 @@
 # Dicionário de medidas
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `abd4e2e`. Não edite à mão: gere de novo.
 
 O texto vem de `Silver/catalogo-de-medidas.csv` e o DAX vem do TMDL, que é o que roda de verdade. As medidas ficam na tabela `_Medidas`, nas mesmas pastas usadas aqui.
 
@@ -1693,4 +1693,4 @@ RETURN
 
 ## Divergências entre catálogo e modelo
 
-Nenhuma. As 56 linhas do catálogo estão no modelo com o mesmo DAX, e o modelo não tem nada fora do catálogo.
+Nenhuma. As 89 linhas do catálogo (81 medidas, 4 colunas calculadas e 4 itens do grupo de cálculo) estão no modelo com o mesmo DAX, e o modelo não tem nada fora do catálogo.
