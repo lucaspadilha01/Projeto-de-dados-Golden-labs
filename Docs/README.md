@@ -25,7 +25,6 @@ O Golden Labs é um laboratório de análises clínicas (fictício) do Rio de Ja
 ## Pendências
 
 - **Medidas pendentes no catálogo:** nenhuma.
-- **Visão Geral:** decidir se as variações de Pacientes Novos e dos % da meta voltam para a página. Cinco medidas ficaram sem uso.
 - **Laudos:** falta o registro da amostra do % Laudos no Prazo conferida à mão, que é critério de aceite.
 - **Mapa em Pacientes:** a ata pede mapa por cidade e bairro, e a página usa barras. Falta a confirmação da diretoria.
 - **Grupos com menos de 10 pacientes:** as medidas de pacientes e de laudos ficam vazias. Falta confirmar com a CFO se as de faturamento, atendimentos e exames também devem ficar.

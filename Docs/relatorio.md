@@ -20,7 +20,7 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 |---|---|---|
 | Caixa de texto | Título Visão Geral (M50) | A conclusão da página, que muda com os filtros, e os avisos |
 | Cartão | Última Data com Dados | Até que dia vão os dados |
-| Cartão com 4 indicadores | Faturamento Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos | % da meta, variação contra o mês e o ano anteriores e Pacientes Novos |
+| Cartão com 5 indicadores | Faturamento Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos, Pacientes Novos | Todos trazem a variação contra o mês e o ano anteriores. Faturado e Atendimentos trazem o % da meta, com a variação dele, e o crescimento de mesmas unidades |
 | Botões | Comparar os gráficos com | Meta, Ano anterior ou Ambos. Só mudam os dois gráficos de linha. Abre em Meta |
 | Linha | Título Faturamento Faturado por Mês (M53) | Faturado contra a meta do período, o ano anterior (total) ou os dois |
 | Linha | Título Atendimentos por Mês (M54) | Atendimentos contra a meta do período, o ano anterior (total) ou os dois |
@@ -33,7 +33,7 @@ O tema Golden Labs já está registrado: cores, fontes e bordas vêm dele, e nã
 - A comparação com o ano anterior fica vazia quando o período inclui 2025, porque não há dados de 2024.
 - O ano inicial é fixo: em 2027, é preciso trocar a seleção e salvar.
 
-**Falta:** a variação contra o mês e o ano anteriores de Pacientes Novos (M39 e M46, que estão na página Pacientes) e dos % da meta (M40, M41, M47 e M48, que não estão em nenhuma página).
+**Falta:** nada do que o catálogo prevê para esta página.
 
 ### Financeiro
 

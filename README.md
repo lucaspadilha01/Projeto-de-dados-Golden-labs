@@ -25,7 +25,7 @@ O título de cada página e de quase todos os gráficos é uma medida: ele diz a
 
 **Para o CEO: estamos no ritmo da meta?** É a página da imagem acima.
 
-- **Cartões:** quanto o laboratório faturou, quantas visitas recebeu, quanto cada visita rende e quantas pessoas atendeu.
+- **Cartões:** quanto o laboratório faturou, quantas visitas recebeu, quanto cada visita rende, quantas pessoas atendeu e quantas são novas.
 - **Botões:** comparam os gráficos com a meta, com o ano anterior ou com os dois.
 - **Barras:** quanto falta, em reais, para cada unidade chegar à meta.
 
