@@ -47,6 +47,6 @@ Vale sobre o que está acima quando houver diferença. Branch `teste/paginas-ski
 - **Cor:** cinza como base e laranja só no item citado no título.
 - **Medidas novas:** aprovadas no catálogo, de M49 a M81.
 - **Ano anterior nos gráficos:** é o total da empresa, com o Recreio, e o mês aberto vai até o mesmo dia.
-- **Página nova:** "Visão Geral (skill)", ao lado da original, para comparação. Uma das duas sai antes da publicação.
-- **Conteúdo:** quatro cartões com % da meta e variações, duas linhas contra a meta, o ano anterior ou ambos (escolha por botões) e a falta para a meta por unidade em R$.
+- **Página escolhida:** a versão nova ficou como "Visão Geral" em 30/12/2026, e a original foi removida.
+- **Conteúdo:** cinco cartões com % da meta e variações, duas linhas contra a meta, o ano anterior ou ambos (escolha por botões) e a falta para a meta por unidade em R$.
 - **Tema:** linhas retas e nome ao lado de cada linha, em todas as páginas.

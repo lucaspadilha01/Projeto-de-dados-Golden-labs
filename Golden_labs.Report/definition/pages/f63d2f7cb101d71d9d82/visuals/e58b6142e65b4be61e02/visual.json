@@ -5,7 +5,7 @@
     "x": 32,
     "y": 168,
     "z": 6000,
-    "height": 216,
+    "height": 264,
     "width": 1856,
     "tabOrder": 6000
   },
@@ -70,6 +70,20 @@
               },
               "queryRef": "_Medidas.Pacientes Atendidos",
               "nativeQueryRef": "Pacientes Atendidos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pacientes Novos"
+                }
+              },
+              "queryRef": "_Medidas.Pacientes Novos",
+              "nativeQueryRef": "Pacientes Novos"
             }
           ]
         }
@@ -82,14 +96,14 @@
             "maxTiles": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "5L"
                 }
               }
             },
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "5L"
                 }
               }
             },
@@ -147,8 +161,64 @@
               }
             ],
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-44713239-33bf-5e96-8544-65e8bf7e5134",
+            "id": "field-a11e93ef-a856-5cb5-b082-c18753dd0f71",
             "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Mês Anterior % Meta Faturamento"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-8c72ca46-18dc-5aa6-804d-553e039bdd04",
+            "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Ano Anterior (total) % Meta Faturamento"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-ca4eec44-8c40-54d0-b25b-fee2536537b5",
+            "order": 2
           }
         },
         {
@@ -175,8 +245,8 @@
               }
             ],
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-05d31dbc-8ae8-5d4d-b4b0-e07e0a7efca5",
-            "order": 1
+            "id": "field-235c7578-563a-5128-a3a5-4c3953e64f4b",
+            "order": 3
           }
         },
         {
@@ -203,8 +273,8 @@
               }
             ],
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-0621fbc8-3429-5c21-a4a7-7741cb3d8018",
-            "order": 2
+            "id": "field-a3cf4ea5-696d-5110-bc1e-3e221037596c",
+            "order": 4
           }
         },
         {
@@ -231,8 +301,64 @@
               }
             ],
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-707914ea-7d36-58c5-ba55-ef5f1cba824a",
+            "id": "field-e6a2fdb4-0aec-5b84-866e-e721f5acb60b",
             "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Mês Anterior % Meta Atendimentos"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Atendimentos",
+            "id": "field-83fa443f-c1c6-5e53-b1ad-b6f5dc361ed0",
+            "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Ano Anterior (total) % Meta Atendimentos"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Atendimentos",
+            "id": "field-68ac125c-877c-5c13-a2df-a95a055558ca",
+            "order": 2
           }
         },
         {
@@ -259,8 +385,8 @@
               }
             ],
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-d1875fd5-8fc4-537f-8505-7d36a5e9d43e",
-            "order": 1
+            "id": "field-cb8dad84-0177-5834-b66f-6f35e311db11",
+            "order": 3
           }
         },
         {
@@ -287,8 +413,8 @@
               }
             ],
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-fa29ddad-b8dc-53d3-a339-a963805985e0",
-            "order": 2
+            "id": "field-73c6128d-dd00-5e43-8f8f-7b5d7318846c",
+            "order": 4
           }
         },
         {
@@ -315,7 +441,7 @@
               }
             ],
             "metadata": "_Medidas.Ticket Médio",
-            "id": "field-d87ae422-4ec0-532d-b156-fc4c287487cb",
+            "id": "field-6d6961a8-5a33-5ea4-8a03-891aad56a5e1",
             "order": 0
           }
         },
@@ -343,36 +469,8 @@
               }
             ],
             "metadata": "_Medidas.Ticket Médio",
-            "id": "field-a0f0797d-5d91-55cd-b691-67b813100aff",
+            "id": "field-fb42dd28-5daa-5983-9978-2894906a3552",
             "order": 1
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Pacientes Novos"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-408707bf-849a-5dcf-8fa3-feb1900658c3",
-            "order": 0
           }
         },
         {
@@ -399,8 +497,8 @@
               }
             ],
             "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-e8cea425-bc50-5dfa-b4a4-94ae007bd2c9",
-            "order": 1
+            "id": "field-1345d773-1b7e-5f56-813c-a1db3339057d",
+            "order": 0
           }
         },
         {
@@ -427,8 +525,64 @@
               }
             ],
             "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-7141a27f-b8b2-5c0d-9ca1-6c9ec95220a7",
-            "order": 2
+            "id": "field-01f1ad8b-de64-5e31-aca0-87dfc9fe9941",
+            "order": 1
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Mês Anterior Pacientes Novos"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Pacientes Novos",
+            "id": "field-ddce2c7f-b5d0-5392-b18e-31ab82d52de0",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% vs Ano Anterior (total) Pacientes Novos"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Medidas.Pacientes Novos",
+            "id": "field-ab195400-b358-58ad-b5b9-1d106211afd6",
+            "order": 1
           }
         }
       ],
@@ -452,7 +606,51 @@
           },
           "selector": {
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-44713239-33bf-5e96-8544-65e8bf7e5134"
+            "id": "field-a11e93ef-a856-5cb5-b082-c18753dd0f71"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% meta vs mês ant.'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-8c72ca46-18dc-5aa6-804d-553e039bdd04"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% meta vs ano (total)'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Faturamento Faturado",
+            "id": "field-ca4eec44-8c40-54d0-b25b-fee2536537b5"
           }
         },
         {
@@ -474,7 +672,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-05d31dbc-8ae8-5d4d-b4b0-e07e0a7efca5"
+            "id": "field-235c7578-563a-5128-a3a5-4c3953e64f4b"
           }
         },
         {
@@ -489,14 +687,14 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'mesmas unidades vs ano ant.'"
+                  "Value": "'mesmas unid. vs ano'"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Medidas.Faturamento Faturado",
-            "id": "field-0621fbc8-3429-5c21-a4a7-7741cb3d8018"
+            "id": "field-a3cf4ea5-696d-5110-bc1e-3e221037596c"
           }
         },
         {
@@ -518,7 +716,51 @@
           },
           "selector": {
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-707914ea-7d36-58c5-ba55-ef5f1cba824a"
+            "id": "field-e6a2fdb4-0aec-5b84-866e-e721f5acb60b"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% meta vs mês ant.'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Atendimentos",
+            "id": "field-83fa443f-c1c6-5e53-b1ad-b6f5dc361ed0"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% meta vs ano (total)'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Atendimentos",
+            "id": "field-68ac125c-877c-5c13-a2df-a95a055558ca"
           }
         },
         {
@@ -540,7 +782,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-d1875fd5-8fc4-537f-8505-7d36a5e9d43e"
+            "id": "field-cb8dad84-0177-5834-b66f-6f35e311db11"
           }
         },
         {
@@ -555,14 +797,14 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'mesmas unidades vs ano ant.'"
+                  "Value": "'mesmas unid. vs ano'"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Medidas.Atendimentos",
-            "id": "field-fa29ddad-b8dc-53d3-a339-a963805985e0"
+            "id": "field-73c6128d-dd00-5e43-8f8f-7b5d7318846c"
           }
         },
         {
@@ -584,7 +826,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Ticket Médio",
-            "id": "field-d87ae422-4ec0-532d-b156-fc4c287487cb"
+            "id": "field-6d6961a8-5a33-5ea4-8a03-891aad56a5e1"
           }
         },
         {
@@ -606,29 +848,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Ticket Médio",
-            "id": "field-a0f0797d-5d91-55cd-b691-67b813100aff"
-          }
-        },
-        {
-          "properties": {
-            "titleContentType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'custom'"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Pacientes Novos'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-408707bf-849a-5dcf-8fa3-feb1900658c3"
+            "id": "field-fb42dd28-5daa-5983-9978-2894906a3552"
           }
         },
         {
@@ -650,7 +870,7 @@
           },
           "selector": {
             "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-e8cea425-bc50-5dfa-b4a4-94ae007bd2c9"
+            "id": "field-1345d773-1b7e-5f56-813c-a1db3339057d"
           }
         },
         {
@@ -672,7 +892,51 @@
           },
           "selector": {
             "metadata": "_Medidas.Pacientes Atendidos",
-            "id": "field-7141a27f-b8b2-5c0d-9ca1-6c9ec95220a7"
+            "id": "field-01f1ad8b-de64-5e31-aca0-87dfc9fe9941"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vs mês anterior'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pacientes Novos",
+            "id": "field-ddce2c7f-b5d0-5392-b18e-31ab82d52de0"
+          }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vs ano anterior (total)'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Pacientes Novos",
+            "id": "field-ab195400-b358-58ad-b5b9-1d106211afd6"
           }
         }
       ],
@@ -740,7 +1004,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faturamento Faturado, Atendimentos, Ticket Médio e Pacientes Atendidos, cada um com comparações'"
+                  "Value": "'Faturamento Faturado, Atendimentos, Ticket Médio, Pacientes Atendidos e Pacientes Novos, cada um com comparações'"
                 }
               }
             }

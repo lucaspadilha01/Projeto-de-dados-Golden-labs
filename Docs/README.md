@@ -1,6 +1,6 @@
 # Documentação do painel Golden Labs
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `5e471f9`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `abd4e2e`. Não edite à mão: gere de novo.
 
 ## O projeto
 
@@ -10,7 +10,7 @@ O Golden Labs é um laboratório de análises clínicas (fictício) do Rio de Ja
 
 ## Os números de confiança
 
-**Critério de aceite:** Faturamento Faturado de 2025 = **R$ 4.237.874,85**, o fechamento contábil da CFO. O modelo bate com esse valor. A conferência foi feita no modelo aberto e refeita direto nos CSVs, e está na [auditoria de 30/12/2026](<../Silver/auditoria/2026-12-30 auditoria.md>).
+**Critério de aceite:** Faturamento Faturado de 2025 = **R$ 4.237.874,85**, o fechamento contábil da CFO. O modelo bate com esse valor. A conferência foi feita no modelo aberto e refeita direto nos CSVs, e está na [segunda auditoria de 30/12/2026](<../Silver/auditoria/2026-12-30 auditoria 2.md>).
 
 **Período dos dados:** 02/01/2025 a 10/12/2026. Dezembro de 2026 está incompleto, e as comparações usam só os mesmos dias.
 

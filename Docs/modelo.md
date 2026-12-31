@@ -1,6 +1,6 @@
 # Modelo semântico
 
-> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `91dd0a1` com as mudanças da branch `teste/paginas-skill`. Não edite à mão: gere de novo.
+> Gerado pela skill `documentacao-modelo` em 2026-12-30, a partir do commit `abd4e2e`. Não edite à mão: gere de novo.
 
 ## Diagrama
 
@@ -17,25 +17,25 @@ erDiagram
     "Calendário" ||--o{ f_meta : "Mês"
 ```
 
-Linha pontilhada: relacionamento inativo. `_Medidas` e `Comparação de Período` não aparecem porque não se relacionam com nenhuma tabela, de propósito.
+Linha pontilhada: relacionamento inativo. `_Medidas`, `Comparação de Período` e `Comparar Gráficos` não aparecem porque não se relacionam com nenhuma tabela, de propósito.
 
 ## Tabelas
 
 | Tabela | Tipo | Grão: o que é uma linha | Linhas | Fonte |
 |---|---|---|---|---|
 | `f_atendimento` | Fato | 1 item (exame ou taxa) de um atendimento | 502.962 | `02.Dataset/f_atendimento.csv` |
-| `f_meta` | Fato | 1 mês × unidade | – | `02.Dataset/f_meta.csv` |
-| `d_paciente` | Dimensão | 1 paciente | – | `02.Dataset/d_paciente.csv` |
-| `d_unidade` | Dimensão | 1 unidade | – | `02.Dataset/d_unidade.csv` |
-| `d_recepcionista` | Dimensão | 1 recepcionista | – | `02.Dataset/d_recepcionista.csv` |
-| `d_convenio` | Dimensão | 1 plano de convênio | – | `02.Dataset/d_convenio.csv` |
-| `d_procedimento` | Dimensão | 1 exame ou taxa | – | `02.Dataset/d_procedimento.csv` |
+| `f_meta` | Fato | 1 mês × unidade | 226 | `02.Dataset/f_meta.csv` |
+| `d_paciente` | Dimensão | 1 paciente | 63.615 | `02.Dataset/d_paciente.csv` |
+| `d_unidade` | Dimensão | 1 unidade | 10 | `02.Dataset/d_unidade.csv` |
+| `d_recepcionista` | Dimensão | 1 recepcionista | 83 | `02.Dataset/d_recepcionista.csv` |
+| `d_convenio` | Dimensão | 1 plano de convênio, mais o Particular | 17 | `02.Dataset/d_convenio.csv` |
+| `d_procedimento` | Dimensão | 1 exame ou taxa | 102 | `02.Dataset/d_procedimento.csv` |
 | `Calendário` | Dimensão | 1 dia, de 01/01/2025 a 31/12/2027 | 1.095 | Power Query, com `02.Dataset/feriados_rj.csv` |
 | `_Medidas` | Medidas | Tabela técnica, só para guardar as 81 medidas | 1 | Calculada |
 | `Comparar Gráficos` | Apoio | 1 opção de comparação dos gráficos da Visão Geral, sem relacionamento | 3 | Calculada |
 | `Comparação de Período` | Grupo de cálculo | 1 tipo de comparação | 4 | Grupo de cálculo |
 
-O traço indica contagem não consultada no modelo. As outras foram lidas pelo MCP em 29/12/2026.
+Contagens lidas no modelo aberto, em 30/12/2026.
 
 ## Relacionamentos
 
